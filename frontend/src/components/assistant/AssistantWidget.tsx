@@ -75,6 +75,7 @@ export const AssistantWidget = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const roles = useAuthStore((state) => state.roles);
+  const currentUserId = useAuthStore((state) => state.user?.id ?? "");
   const { refetch } = useAssistantSummary();
 
   const [open, setOpen] = useState(false);
@@ -98,6 +99,18 @@ export const AssistantWidget = () => {
   const [messages, setMessages] = useState<ChatMessage[]>(() => [
     createWelcomeMessage(sampleQuestions),
   ]);
+
+  const sessionKey = `${currentUserId}|${roles.slice().sort().join(",")}`;
+  const prevSessionKeyRef = useRef<string>(sessionKey);
+
+  // Clear in-memory transcript and assistant query cache on logout or user/role change
+  useEffect(() => {
+    if (prevSessionKeyRef.current !== sessionKey) {
+      prevSessionKeyRef.current = sessionKey;
+      queryClient.removeQueries({ queryKey: ["assistant"] });
+      setMessages([createWelcomeMessage(sampleQuestions)]);
+    }
+  }, [queryClient, sampleQuestions, sessionKey]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -394,7 +407,14 @@ export const AssistantWidget = () => {
                           variant="outline"
                           size="sm"
                           disabled={isSubmitting}
-                          onClick={() => void handleQuestion(suggestion)}
+                          onClick={() => {
+                            if (suggestion.includes("<")) {
+                              setInputValue(suggestion);
+                              inputRef.current?.focus();
+                            } else {
+                              void handleQuestion(suggestion);
+                            }
+                          }}
                           className="h-auto whitespace-normal px-2.5 py-1 text-left text-xs"
                         >
                           {suggestion}

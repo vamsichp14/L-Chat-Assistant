@@ -42,7 +42,7 @@ export const ASSISTANT_INTENTS: readonly AssistantIntent[] = [
   {
     id: "USER_GROUP_COUNT",
     label: "User Group Count",
-    sampleQuestion: "How many groups are assigned to john.smith?",
+    sampleQuestion: "How many groups are assigned to <username>?",
     aliases: [],
     requiredRoles: [ROLE_ADMIN],
     parameterized: true,
@@ -52,7 +52,7 @@ export const ASSISTANT_INTENTS: readonly AssistantIntent[] = [
   {
     id: "USER_GROUP_LIST",
     label: "User Groups Assigned",
-    sampleQuestion: "Which groups are assigned to john.smith?",
+    sampleQuestion: "Which groups are assigned to <username>?",
     aliases: [],
     requiredRoles: [ROLE_ADMIN],
     parameterized: true,
@@ -62,7 +62,7 @@ export const ASSISTANT_INTENTS: readonly AssistantIntent[] = [
   {
     id: "USER_PROFILE_LIST",
     label: "User Profiles Assigned",
-    sampleQuestion: "Which profiles are assigned to john.smith?",
+    sampleQuestion: "Which profiles are assigned to <username>?",
     aliases: [],
     requiredRoles: [ROLE_ADMIN],
     parameterized: true,
@@ -72,7 +72,7 @@ export const ASSISTANT_INTENTS: readonly AssistantIntent[] = [
   {
     id: "USER_STATUS",
     label: "User Status",
-    sampleQuestion: "Is john.smith active or disabled?",
+    sampleQuestion: "Is <username> active or disabled?",
     aliases: [],
     requiredRoles: [ROLE_ADMIN],
     parameterized: true,
@@ -82,7 +82,7 @@ export const ASSISTANT_INTENTS: readonly AssistantIntent[] = [
   {
     id: "USER_LICENSE_LIST",
     label: "User Licenses",
-    sampleQuestion: "What licenses does john.smith have?",
+    sampleQuestion: "What licenses does <username> have?",
     aliases: [],
     requiredRoles: [ROLE_SUPERUSER],
     parameterized: true,
@@ -92,7 +92,7 @@ export const ASSISTANT_INTENTS: readonly AssistantIntent[] = [
   {
     id: "USER_LICENSE_EXPIRY",
     label: "User License Expiry",
-    sampleQuestion: "When does john.smith's license expire?",
+    sampleQuestion: "When does <username>'s license expire?",
     aliases: [],
     requiredRoles: [ROLE_SUPERUSER],
     parameterized: true,
@@ -112,7 +112,7 @@ export const ASSISTANT_INTENTS: readonly AssistantIntent[] = [
   {
     id: "GROUP_USER_COUNT",
     label: "Group User Count",
-    sampleQuestion: "How many users are in the Engineering group?",
+    sampleQuestion: "How many users are in the <group> group?",
     aliases: [],
     requiredRoles: [ROLE_ADMIN, ROLE_SUPERUSER],
     parameterized: true,
@@ -122,7 +122,7 @@ export const ASSISTANT_INTENTS: readonly AssistantIntent[] = [
   {
     id: "GROUP_USER_LIST",
     label: "Group User List",
-    sampleQuestion: "Which users belong to the Engineering group?",
+    sampleQuestion: "Which users belong to the <group> group?",
     aliases: [],
     requiredRoles: [ROLE_ADMIN, ROLE_SUPERUSER],
     parameterized: true,

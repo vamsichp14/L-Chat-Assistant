@@ -26,7 +26,24 @@ const POLITE_PREFIXES = [
   "show me ",
   "give me ",
   "get me ",
+  "what is ",
+  "whats ",
 ] as const;
+
+const OPTIONAL_CONNECTOR_WORDS = new Set([
+  "of",
+  "the",
+  "total",
+  "number",
+  "please",
+]);
+
+const SINGULAR_PLURAL_MAP: Readonly<Record<string, string>> = {
+  users: "user",
+  groups: "group",
+  profiles: "profile",
+  licenses: "license",
+};
 
 function getIntentById(id: AssistantIntentId): AssistantIntent {
   return ASSISTANT_INTENTS.find((intent) => intent.id === id)!;
@@ -49,20 +66,38 @@ export function normalizePrompt(input: string): string {
     .replace(/\s+/g, " ")
     .trim();
 
-  for (const prefix of POLITE_PREFIXES) {
-    if (normalized.startsWith(prefix)) {
-      normalized = normalized.slice(prefix.length).trim();
+  let stripped = true;
+  while (stripped) {
+    stripped = false;
+    for (const prefix of POLITE_PREFIXES) {
+      if (normalized.startsWith(prefix)) {
+        normalized = normalized.slice(prefix.length).trim();
+        stripped = true;
+      }
     }
   }
 
   return normalized;
 }
 
-function normalizeAliasPrompt(input: string): string {
-  return normalizePrompt(input)
+/**
+ * Canonicalizes a normalized phrase for strict allow-listed static intent
+ * matching: strips punctuation, removes optional connector words (of, the,
+ * total, number, please), and normalizes singular/plural domain nouns
+ * (user/users, group/groups, profile/profiles, license/licenses).
+ */
+export function canonicalizeStaticIntent(input: string): string {
+  const tokens = normalizePrompt(input)
     .replace(/[^\w\s]/g, " ")
     .replace(/\s+/g, " ")
-    .trim();
+    .trim()
+    .split(" ")
+    .filter(Boolean);
+
+  return tokens
+    .filter((token) => !OPTIONAL_CONNECTOR_WORDS.has(token))
+    .map((token) => SINGULAR_PLURAL_MAP[token] ?? token)
+    .join(" ");
 }
 
 function cleanCapturedValue(raw: string): string {
@@ -173,15 +208,27 @@ export function matchIntentWithParams(
     };
   }
 
-  // 4. What licenses does <username> have
-  const userLicenseListMatch = normalized.match(
-    /^(?:what|which|list|show) licenses (?:does|for|are assigned to) ([a-z0-9._@-]+)(?: have)?$/
-  );
-  if (userLicenseListMatch) {
-    return {
-      intent: getIntentById("USER_LICENSE_LIST"),
-      params: { username: cleanCapturedValue(userLicenseListMatch[1]) },
-    };
+  // 4. Dynamic USER_LICENSE_LIST (arbitrary runtime username — no allow-list)
+  const userLicensePatterns = [
+    // "what license(s) does <user> have", "which license(s) are assigned to <user>",
+    // "list/show license(s) for <user>", "show license(s) assigned to <user>"
+    /^(?:what|which|list|show) licenses? (?:does|for|are assigned to|assigned to) ([a-z0-9._@-]+)(?: have)?$/,
+    // "does <user> have a license / licenses"
+    /^does ([a-z0-9._@-]+) have (?:a |any )?licenses?$/,
+    // "<user>'s license(s)", "show <user>'s license(s)", "list <user>'s license(s)"
+    /^(?:(?:show|list|get) )?([a-z0-9._@-]+)'s licenses?$/,
+  ];
+  for (const pattern of userLicensePatterns) {
+    const match = normalized.match(pattern);
+    if (match) {
+      const candidate = cleanCapturedValue(match[1]);
+      if (candidate && !candidate.includes("/") && !candidate.includes("..")) {
+        return {
+          intent: getIntentById("USER_LICENSE_LIST"),
+          params: { username: candidate },
+        };
+      }
+    }
   }
 
   // 5. When does <username>'s license expire
@@ -242,14 +289,18 @@ export function matchIntentWithParams(
     };
   }
 
-  // 10. Static aggregate summary intents
-  const aliasNormalized = normalizeAliasPrompt(input);
+  // 10. Static aggregate summary intents (canonicalized strict allow-list)
+  const canonicalInput = canonicalizeStaticIntent(input);
+  if (!canonicalInput) {
+    return null;
+  }
+
   for (const intent of ASSISTANT_INTENTS) {
     if (intent.parameterized) {
       continue;
     }
     for (const alias of intent.aliases) {
-      if (aliasNormalized === alias) {
+      if (canonicalInput === canonicalizeStaticIntent(alias)) {
         return { intent, params: {} };
       }
     }

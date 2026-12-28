@@ -148,4 +148,46 @@ class AssistantServiceImplTest {
                         "dual@example.com"));
         assertEquals(org.springframework.http.HttpStatus.BAD_REQUEST, tooWide.getStatus());
     }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void testDynamicRuntimeEndUserLicenseLookupWithoutStaticAllowList() {
+        String runtimeUsername = "runtime.user-991_added_today";
+        com.kpit.limas.dao.entity.User dynamicUser = new com.kpit.limas.dao.entity.User();
+        dynamicUser.setFirstName("Runtime");
+        dynamicUser.setLastName("User");
+        dynamicUser.setEmail(runtimeUsername + "@example.com");
+
+        com.kpit.limas.dao.entity.ProductProfile profile = new com.kpit.limas.dao.entity.ProductProfile();
+        profile.setName("Dynamic-Profile");
+        com.kpit.limas.dao.entity.License license = new com.kpit.limas.dao.entity.License();
+        license.setProductProfile(profile);
+        license.setEnabled(true);
+        license.setExpirationDate(java.util.Date.from(java.time.Instant.parse("2027-06-30T00:00:00Z")));
+
+        TypedQuery<com.kpit.limas.dao.entity.User> userQuery = mock(TypedQuery.class);
+        TypedQuery<com.kpit.limas.dao.entity.License> licenseQuery = mock(TypedQuery.class);
+        TypedQuery<com.kpit.limas.dao.entity.FloatingLicense> floatingQuery = mock(TypedQuery.class);
+
+        when(entityManager.createQuery(anyString(), eq(com.kpit.limas.dao.entity.User.class))).thenReturn(userQuery);
+        when(userQuery.setParameter(anyString(), any())).thenReturn(userQuery);
+        when(userQuery.setMaxResults(2)).thenReturn(userQuery);
+        when(userQuery.getResultList()).thenReturn(java.util.List.of(dynamicUser));
+
+        when(entityManager.createQuery(anyString(), eq(com.kpit.limas.dao.entity.License.class))).thenReturn(licenseQuery);
+        when(licenseQuery.setParameter(anyString(), any())).thenReturn(licenseQuery);
+        when(licenseQuery.getResultList()).thenReturn(java.util.List.of(license));
+
+        when(entityManager.createQuery(anyString(), eq(com.kpit.limas.dao.entity.FloatingLicense.class))).thenReturn(floatingQuery);
+        when(floatingQuery.setParameter(anyString(), any())).thenReturn(floatingQuery);
+        when(floatingQuery.getResultList()).thenReturn(java.util.List.of());
+
+        com.kpit.limas.service.dto.AssistantLicenseListDto result =
+                service.getUserLicenses(runtimeUsername, true, "dual@example.com");
+
+        assertEquals(1, result.getCount());
+        assertEquals("STANDARD", result.getLicenses().get(0).getType());
+        assertEquals("Dynamic-Profile", result.getLicenses().get(0).getProfileName());
+        assertEquals("2027-06-30T00:00:00Z", result.getLicenses().get(0).getExpirationDate());
+    }
 }
