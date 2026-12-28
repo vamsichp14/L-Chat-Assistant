@@ -16,6 +16,9 @@ import lombok.Setter;
 @Setter
 public class AssistantNamedListDto {
 
+    /** Safe numeric resource identifier for assistant deep-link navigation (no UUID/email). */
+    private Long resourceId;
+
     /** Matched subject identifier (sanitized). */
     private String subject;
 

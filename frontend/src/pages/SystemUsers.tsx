@@ -3,6 +3,8 @@ import {
   useMemo,
   useState,
 } from "react";
+import { useAssistantFocus } from "@/hooks/useAssistantFocus";
+import { AssistantFocusNotice } from "@/components/assistant/AssistantFocusNotice";
 import {
   Check,
   ChevronsUpDown,
@@ -1291,6 +1293,17 @@ export default function SystemUsers() {
       refetchSystemUsers,
   } = useSystemUsers();
 
+  const {
+    highlightedId: assistantHighlightedUserId,
+    notFoundMessage: assistantNotFoundMessage,
+    dismissNotFound: dismissAssistantNotFound,
+  } = useAssistantFocus({
+    paramName: "userId",
+    items: apiSystemUsers,
+    isLoading: isSystemUsersLoading,
+    recordLabel: "system user",
+  });
+
   const createSystemUserMutation =
     useCreateSystemUser();
 
@@ -1862,8 +1875,19 @@ export default function SystemUsers() {
           minWidth: "190px",
           sortable: false,
           render: (row) => {
-                        return (
-              <div className="w-full text-center">
+            const isAssistantFocused =
+              row.id !== undefined &&
+              Number(row.id) === assistantHighlightedUserId;
+            return (
+              <div
+                data-assistant-id={row.id}
+                tabIndex={isAssistantFocused ? -1 : undefined}
+                className={`w-full rounded-md text-center transition-all duration-300 ${
+                  isAssistantFocused
+                    ? "ring-2 ring-primary bg-primary/10 px-2 py-1"
+                    : ""
+                }`}
+              >
                 {row.displayName || (
                   <span className="text-black dark:text-white">
                     Not provided
@@ -2304,7 +2328,12 @@ export default function SystemUsers() {
       {!isSystemUsersLoading &&
         !isSystemUsersError && (
           <div className="overflow-hidden rounded-lg border-2 border-violet-500/80 dark:border-violet-400/80 [&_tr]:group [&_tr:hover]:!bg-[rgba(109,69,217,0.14)] dark:[&_tr:hover]:!bg-[rgba(109,69,217,0.28)] [&_tr:hover]:shadow-[inset_3px_0_0_#6D45D9] [&_tr]:transition-colors [&_tr]:duration-150">
-            <DataTable
+            <AssistantFocusNotice
+        message={assistantNotFoundMessage}
+        onDismiss={dismissAssistantNotFound}
+      />
+
+      <DataTable
               data={
                 filteredSystemUsers
               }

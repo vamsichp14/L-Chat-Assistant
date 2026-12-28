@@ -14,6 +14,9 @@ import lombok.Setter;
 @Setter
 public class AssistantUserStatusDto {
 
+    /** Safe numeric SystemUser identifier for assistant deep-link navigation (no UUID/email). */
+    private Long resourceId;
+
     /** Matched display name (e.g. username or first+last name). */
     private String displayName;
 

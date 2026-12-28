@@ -17,6 +17,9 @@ import lombok.Setter;
 @Setter
 public class AssistantLicenseListDto {
 
+    /** Safe numeric User identifier for assistant deep-link navigation (null for date-range queries). */
+    private Long resourceId;
+
     /** Subject label (user display label or expiring date range). */
     private String subject;
 

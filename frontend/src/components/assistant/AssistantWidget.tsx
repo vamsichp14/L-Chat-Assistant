@@ -37,6 +37,7 @@ import {
   type AssistantMetricRow,
   type FormattedAssistantResult,
 } from "./responseFormatter";
+import { buildAssistantDeepLink } from "./deepLinks";
 import type { AssistantIntent } from "./intentCatalog";
 
 interface ChatMessage {
@@ -149,50 +150,88 @@ export const AssistantWidget = () => {
     async (
       intent: AssistantIntent,
       params: AssistantIntentParams
-    ): Promise<FormattedAssistantResult> => {
+    ): Promise<FormattedAssistantResult & { route?: string; routeLabel?: string }> => {
       switch (intent.id) {
         case "USER_GROUP_COUNT":
         case "USER_GROUP_LIST": {
           const data = await assistantApi.getUserGroups(params.username ?? "");
-          return formatNamedListResponse(intent, data);
+          const link = buildAssistantDeepLink(intent.id, data.resourceId, roles);
+          return {
+            ...formatNamedListResponse(intent, data),
+            route: link?.url,
+            routeLabel: link?.label,
+          };
         }
         case "USER_PROFILE_LIST": {
           const data = await assistantApi.getUserProfiles(params.username ?? "");
-          return formatNamedListResponse(intent, data);
+          const link = buildAssistantDeepLink(intent.id, data.resourceId, roles);
+          return {
+            ...formatNamedListResponse(intent, data),
+            route: link?.url,
+            routeLabel: link?.label,
+          };
         }
         case "USER_STATUS": {
           const data = await assistantApi.getUserStatus(params.username ?? "");
-          return formatUserStatusResponse(data);
+          const link = buildAssistantDeepLink(intent.id, data.resourceId, roles);
+          return {
+            ...formatUserStatusResponse(data),
+            route: link?.url,
+            routeLabel: link?.label,
+          };
         }
         case "USER_LICENSE_LIST": {
           const data = await assistantApi.getUserLicenses(params.username ?? "");
-          return formatLicenseListResponse(intent, data);
+          const link = buildAssistantDeepLink(intent.id, data.resourceId, roles);
+          return {
+            ...formatLicenseListResponse(intent, data),
+            route: link?.url,
+            routeLabel: link?.label,
+          };
         }
         case "USER_LICENSE_EXPIRY": {
           const data = await assistantApi.getUserLicenseExpiry(
             params.username ?? ""
           );
-          return formatLicenseListResponse(intent, data);
+          const link = buildAssistantDeepLink(intent.id, data.resourceId, roles);
+          return {
+            ...formatLicenseListResponse(intent, data),
+            route: link?.url,
+            routeLabel: link?.label,
+          };
         }
         case "EXPIRING_LICENSE_LIST": {
           const data = await assistantApi.getExpiringLicenses(
             params.from ?? "",
             params.to ?? ""
           );
-          return formatLicenseListResponse(intent, data);
+          return {
+            ...formatLicenseListResponse(intent, data),
+            route: intent.route,
+            routeLabel: intent.routeLabel,
+          };
         }
         case "GROUP_USER_COUNT":
         case "GROUP_USER_LIST": {
           const data = await assistantApi.getGroupUsers(params.groupName ?? "");
-          return formatGroupUsersResponse(intent, data);
+          const link = buildAssistantDeepLink(intent.id, data.resourceId, roles);
+          return {
+            ...formatGroupUsersResponse(intent, data),
+            route: link?.url,
+            routeLabel: link?.label,
+          };
         }
         default: {
           const summary = await fetchSummaryWithCache();
-          return formatAssistantResponse(intent, summary);
+          return {
+            ...formatAssistantResponse(intent, summary),
+            route: intent.route,
+            routeLabel: intent.routeLabel,
+          };
         }
       }
     },
-    [fetchSummaryWithCache]
+    [fetchSummaryWithCache, roles]
   );
 
   const handleQuestion = useCallback(
@@ -248,8 +287,8 @@ export const AssistantWidget = () => {
           text: formatted.text,
           metrics: formatted.metrics,
           generatedAt: formatted.generatedAt,
-          route: !formatted.isEmpty ? matchedIntent.route : undefined,
-          routeLabel: !formatted.isEmpty ? matchedIntent.routeLabel : undefined,
+          route: !formatted.isEmpty ? formatted.route : undefined,
+          routeLabel: !formatted.isEmpty ? formatted.routeLabel : undefined,
           isError: false,
         });
       } catch (error) {
@@ -386,16 +425,24 @@ export const AssistantWidget = () => {
                   )}
 
                   {message.route && message.routeLabel && (
-                    <Button
-                      type="button"
-                      variant="link"
-                      size="sm"
-                      onClick={() => handleOpenRoute(message.route!)}
-                      className="mt-1 h-auto px-0 py-0 text-xs"
+                    <a
+                      href={message.route}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        handleOpenRoute(message.route!);
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key === " ") {
+                          event.preventDefault();
+                          handleOpenRoute(message.route!);
+                        }
+                      }}
+                      aria-label={`${message.routeLabel} for this record`}
+                      className="mt-1.5 inline-flex items-center text-xs font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
                     >
                       {message.routeLabel}
                       <ExternalLink className="ml-1 h-3 w-3" aria-hidden="true" />
-                    </Button>
+                    </a>
                   )}
 
                   {message.suggestions && message.suggestions.length > 0 && (

@@ -17,6 +17,9 @@ import lombok.Setter;
 @Setter
 public class AssistantGroupUsersDto {
 
+    /** Safe numeric Group identifier for assistant deep-link navigation (no UUID). */
+    private Long resourceId;
+
     /** Matched group name. */
     private String groupName;
 

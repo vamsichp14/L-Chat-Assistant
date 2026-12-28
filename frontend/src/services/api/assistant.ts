@@ -12,6 +12,7 @@ export interface AssistantSummaryResponse {
 }
 
 export interface AssistantNamedListResponse {
+  resourceId?: number | null;
   subject: string;
   count: number;
   items: string[];
@@ -20,6 +21,7 @@ export interface AssistantNamedListResponse {
 }
 
 export interface AssistantUserStatusResponse {
+  resourceId?: number | null;
   displayName: string;
   enabled: boolean;
   status: "ACTIVE" | "DISABLED" | string;
@@ -36,6 +38,7 @@ export interface AssistantLicenseItem {
 }
 
 export interface AssistantLicenseListResponse {
+  resourceId?: number | null;
   subject: string;
   count: number;
   nearestExpirationDate: string | null;
@@ -50,6 +53,7 @@ export interface AssistantGroupUserEntry {
 }
 
 export interface AssistantGroupUsersResponse {
+  resourceId?: number | null;
   groupName: string;
   totalUsers: number;
   users: AssistantGroupUserEntry[];

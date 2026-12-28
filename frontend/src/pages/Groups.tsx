@@ -22,6 +22,8 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Group } from "@/models/usermodel";
+import { useAssistantFocus } from "@/hooks/useAssistantFocus";
+import { AssistantFocusNotice } from "@/components/assistant/AssistantFocusNotice";
 
 interface GroupRow extends Group {
   level: number;
@@ -40,6 +42,23 @@ export default function Groups() {
   const [groupDialogOpen, setGroupDialogOpen] = useState(false);
   const [editingGroup, setEditingGroup] = useState<Group | null>(null);
   const [parent, setParent] = useState<Group | null>(null);
+
+  const {
+    highlightedId: assistantHighlightedGroupId,
+    notFoundMessage: assistantNotFoundMessage,
+    dismissNotFound: dismissAssistantNotFound,
+  } = useAssistantFocus({
+    paramName: "groupId",
+    items: userGroups,
+    isLoading: loading,
+    recordLabel: "group",
+    onFocusRecord: (group) => {
+      if (group.parent?.id) {
+        setExpandedIds((prev) => new Set([...prev, group.parent!.id]));
+      }
+      setSearchValue(group.name);
+    },
+  });
 
   const toggleExpand = (id: number) => {
     setExpandedIds((prev) => {
@@ -217,7 +236,13 @@ export default function Groups() {
 
         return (
           <div
-            className="flex items-center gap-3"
+            data-assistant-id={row.id}
+            tabIndex={assistantHighlightedGroupId === row.id ? -1 : undefined}
+            className={`flex items-center gap-3 rounded-md transition-all duration-300 ${
+              assistantHighlightedGroupId === row.id
+                ? "ring-2 ring-primary bg-primary/10 px-2 py-1"
+                : ""
+            }`}
             style={{ paddingLeft: `${row.level * 2}rem` }}
           >
             {hasChildren ? (
@@ -339,6 +364,11 @@ export default function Groups() {
           {t("groups.addGroup")}
         </Button>
       </div>
+
+      <AssistantFocusNotice
+        message={assistantNotFoundMessage}
+        onDismiss={dismissAssistantNotFound}
+      />
 
       <DataTable
         data={flattenedGroups}

@@ -1,6 +1,8 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Download, Lock, Mail, Plus, Edit, Trash2, Search, Filter, Check, ChevronDown, ChevronUp, Laptop, Hourglass, Wrench, X } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
+import { useAssistantFocus } from "@/hooks/useAssistantFocus";
+import { AssistantFocusNotice } from "@/components/assistant/AssistantFocusNotice";
 import { UserDialog } from "@/components/dialogs/UserDialog";
 import { Button } from "@/components/ui/button";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
@@ -588,6 +590,20 @@ export default function UsersAndLicenses() {
       setSelectedUser(users.find((user) => user.id === selectedUser.id));
     }
   }, [selectedUser, users]);
+
+  const {
+    highlightedId: assistantHighlightedUserId,
+    notFoundMessage: assistantNotFoundMessage,
+    dismissNotFound: dismissAssistantNotFound,
+  } = useAssistantFocus({
+    paramName: "userId",
+    items: users,
+    isLoading: usersQuery.isLoading,
+    recordLabel: "user",
+    onFocusRecord: (user) => {
+      setSelectedUser(user);
+    },
+  });
   const handleEditLicense = (licenseWithUser: License) => {
     // Edit saves a license-only PUT /users built from the selected user's
     // licenses, so no full-user fetch is needed and the dialog opens at once.
@@ -1430,6 +1446,15 @@ const handleDeleteUser = async (user: User) => {
         </h1>
       </div>
 
+      {assistantNotFoundMessage && (
+        <div className="mt-3 flex-shrink-0">
+          <AssistantFocusNotice
+            message={assistantNotFoundMessage}
+            onDismiss={dismissAssistantNotFound}
+          />
+        </div>
+      )}
+
       <div className="grid grid-cols-1 lg:grid-cols-[30%_70%] gap-6 flex-1 min-h-0 mt-4">
         {/* Left Panel - Users — flex column: toolbar, scrollable cards, pagination */}
         <div className="flex flex-col min-h-0 min-w-0">
@@ -1909,11 +1934,16 @@ const handleDeleteUser = async (user: User) => {
                     return (
                     <Card
                       key={user.id}
+                      data-assistant-id={user.id}
+                      tabIndex={Number(user.id) === assistantHighlightedUserId ? -1 : undefined}
                       className={cn(
                         "hover:shadow-md transition-all cursor-pointer",
                         userDisabled && "opacity-60",
-                        selectedUser?.id === user.id &&
-                          "ring-2 ring-primary shadow-md"
+                        (selectedUser?.id === user.id ||
+                          Number(user.id) === assistantHighlightedUserId) &&
+                          "ring-2 ring-primary shadow-md",
+                        Number(user.id) === assistantHighlightedUserId &&
+                          "bg-primary/5"
                       )}
                       onClick={() => {
                         if (userDisabled) return;

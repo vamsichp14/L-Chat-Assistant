@@ -118,7 +118,7 @@ public class AssistantServiceImpl implements IassistantService {
                 .sorted(String.CASE_INSENSITIVE_ORDER)
                 .toList();
 
-        return buildNamedList(systemUser.getUserName(), names);
+        return buildNamedList(systemUser.getId(), systemUser.getUserName(), names);
     }
 
     @Override
@@ -130,13 +130,14 @@ public class AssistantServiceImpl implements IassistantService {
                 .sorted(String.CASE_INSENSITIVE_ORDER)
                 .toList();
 
-        return buildNamedList(systemUser.getUserName(), names);
+        return buildNamedList(systemUser.getId(), systemUser.getUserName(), names);
     }
 
     @Override
     public AssistantUserStatusDto getSystemUserStatus(final String username) {
         final SystemUser systemUser = resolveUniqueSystemUser(username);
         final AssistantUserStatusDto dto = new AssistantUserStatusDto();
+        dto.setResourceId(systemUser.getId());
         dto.setDisplayName(formatSystemUserDisplayName(systemUser));
         dto.setEnabled(systemUser.isEnabled());
         dto.setStatus(systemUser.isEnabled() ? "ACTIVE" : "DISABLED");
@@ -152,7 +153,7 @@ public class AssistantServiceImpl implements IassistantService {
             final String callerEmail) {
         final User user = resolveUniqueScopedEndUser(username, hasFullAccess, callerEmail);
         final List<AssistantLicenseItemDto> items = fetchUserLicenseItems(user);
-        return buildLicenseList(formatEndUserDisplayName(user), items);
+        return buildLicenseList(user.getId(), formatEndUserDisplayName(user), items);
     }
 
     @Override
@@ -166,7 +167,7 @@ public class AssistantServiceImpl implements IassistantService {
                         AssistantLicenseItemDto::getExpirationDate,
                         Comparator.nullsLast(String::compareTo)))
                 .toList();
-        return buildLicenseList(formatEndUserDisplayName(user), items);
+        return buildLicenseList(user.getId(), formatEndUserDisplayName(user), items);
     }
 
     @Override
@@ -189,6 +190,7 @@ public class AssistantServiceImpl implements IassistantService {
                 .getResultList();
 
         final AssistantGroupUsersDto dto = new AssistantGroupUsersDto();
+        dto.setResourceId(group.getId());
         dto.setGroupName(group.getName());
         dto.setTotalUsers(totalUsers != null ? totalUsers : 0L);
         dto.setUsers(users.stream()
@@ -229,7 +231,7 @@ public class AssistantServiceImpl implements IassistantService {
         final String label = from + " to " + to;
 
         if (!hasFullAccess && !hasText(callerEmail)) {
-            return buildLicenseList(label, List.of());
+            return buildLicenseList(null, label, List.of());
         }
 
         final List<License> standardLicenses = hasFullAccess
@@ -282,7 +284,7 @@ public class AssistantServiceImpl implements IassistantService {
                 AssistantLicenseItemDto::getExpirationDate,
                 Comparator.nullsLast(String::compareTo)));
 
-        return buildLicenseList(label, combined);
+        return buildLicenseList(null, label, combined);
     }
 
     private SystemUser resolveUniqueSystemUser(final String rawUsername) {
@@ -426,8 +428,9 @@ public class AssistantServiceImpl implements IassistantService {
         return items;
     }
 
-    private AssistantNamedListDto buildNamedList(final String subject, final List<String> allItems) {
+    private AssistantNamedListDto buildNamedList(final Long resourceId, final String subject, final List<String> allItems) {
         final AssistantNamedListDto dto = new AssistantNamedListDto();
+        dto.setResourceId(resourceId);
         dto.setSubject(subject);
         dto.setCount(allItems.size());
         dto.setTruncated(allItems.size() > MAX_LIST_RESULTS);
@@ -436,8 +439,9 @@ public class AssistantServiceImpl implements IassistantService {
         return dto;
     }
 
-    private AssistantLicenseListDto buildLicenseList(final String subject, final List<AssistantLicenseItemDto> allItems) {
+    private AssistantLicenseListDto buildLicenseList(final Long resourceId, final String subject, final List<AssistantLicenseItemDto> allItems) {
         final AssistantLicenseListDto dto = new AssistantLicenseListDto();
+        dto.setResourceId(resourceId);
         dto.setSubject(subject);
         dto.setCount(allItems.size());
         dto.setTruncated(allItems.size() > MAX_LIST_RESULTS);
