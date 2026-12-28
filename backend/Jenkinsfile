@@ -1,0 +1,83 @@
+@Library('kpit-jenkins-pipelines@3.x.x-latest') _
+kpitMavenPipeline(
+        jenkinsAgentLabel: 'linuxPune',
+        mavenId: 'mvn_3.9',
+        jdkId: 'jdk_21',
+        developmentBranch: 'development',
+        opensourceScan: true,
+		enableVulnerabilityCheck: true,
+		enableLicenseComplianceCheck: true,
+		cronSchedule: '0 23 * * *',
+        postDeploymentHook: {
+            def pom = readMavenPom()
+            def projectVersion = pom.getVersion()
+            def artifactId = pom.getArtifactId()
+            def parentRepoPath = "kpit_external_platform_snapshot"
+            // Adjust parentRepoPath if not a SNAPSHOT version
+            if (!projectVersion.endsWith("-SNAPSHOT")) {
+                parentRepoPath = "kpit_external_platform"
+            }
+            docker.withRegistry('https://artifactory.diagnostics.kpit.com', 'Artifactory-DevopsDiagnostics') {
+                //pull base docker image from internal artifactory
+                def kpitBackendBaseImage = docker.image('docker-central/com/kpit/diagnostics/kpit-backend-base:snapshot-latest')
+                kpitBackendBaseImage.pull()
+            
+            def imageName = 'bin-docker-repo.diagnostics.kpit.com' +'/'+ parentRepoPath + '/' + artifactId +':'+projectVersion
+            docker.withRegistry('https://bin-docker-repo.diagnostics.kpit.com', 'Artifactory-DevopsDiagnostics') {
+                def dockerImage = docker.build(imageName, '.')
+                /* Push the image to the Registry */
+                dockerImage.push()
+                /* Make last image as latest */
+                def latestTag = 'latest'
+                /* If snapshot build */
+                if (env.BRANCH_NAME == 'development'){
+                    latestTag = 'snapshot-'+latestTag
+                }
+                dockerImage.push(latestTag)
+              }
+              
+              }
+            
+        },
+		postReportingHook: { sonarCmd ->
+            def sonarFailed = false
+            try {
+                withSonarQubeEnv('Sonar-DE') {
+                    withMaven(maven: MAVEN_ID, jdk: JDK_ID, publisherStrategy: 'EXPLICIT') {
+                        execCmd 'mvn -e -Dsonar.java.spotbugs.reportPaths=target/spotbugsXml.xml -Dsonar.java.pmd.reportPaths=target/pmd.xml -Dsonar.java.checkstyle.reportPaths=target/checkstyle-result.xml -Dsonar.junit.reportPaths=target/surefire-reports/ -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml sonar:sonar'
+                    }
+                }
+            } catch (e) {
+                echo "[WARNING] SonarQube execution failed: ${e.getMessage()}"
+                sonarFailed = true
+            }
+            // ── LIMAS 3.0 Automation (feature branch only, dry-run) ───────
+            if (env.BRANCH_NAME == 'feature/PDMAINT-2750_build-error') {
+                stage('LIMAS Automation - Dry Run') {
+                    echo "[LIMAS] Triggering dry-run on Windows VM ${env.BRANCH_NAME}"
+                    withCredentials([usernamePassword(
+                        credentialsId: '1ad445f8-880a-4822-a230-36b8075427bb',
+                        usernameVariable: 'ANSIBLE_USER',
+                        passwordVariable: 'ANSIBLE_PASSWORD'
+                    )]) {
+                        ansiblePlaybook(
+                            installation: 'ansible2',
+                            playbook: 'ansible/ansible-playbook.yml',
+                            inventory: 'ansible/inventory.ini',
+                            extraVars: [
+                                ansible_user: env.ANSIBLE_USER,
+                                ansible_password: env.ANSIBLE_PASSWORD,
+                                limas_mode: 'dry-run'
+                            ]
+                        )
+                    }
+                }
+            }
+
+            if (sonarFailed) {
+                currentBuild.result = 'UNSTABLE'
+                echo '[WARNING] Build marked UNSTABLE due to SonarQube failure'
+            }
+        }
+			
+)

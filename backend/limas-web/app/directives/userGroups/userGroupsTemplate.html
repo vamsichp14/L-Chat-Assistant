@@ -1,0 +1,26 @@
+<div>
+	<!-- Search filter and Expand/Collapse all buttons -->
+	<div class="row" style="margin:5px 0 5px 10px" >
+	   	<button id="idExpandAll" class="btn btn-info" type="button" ng-click="expandAll()">Expand all</button>
+	   	<button id="idCollapseAll" class="btn btn-info " type="button" ng-click="collapseAll()">Collapse all</button>
+	</div>
+	
+<div style="background:white; margin: 0 12px 5px 12px;    padding: 4px 0 1px 0;">
+	
+		<div ng-hide="showSearchInput === 'false'" class="row" style="flow:left; margin:0 10px 10px 10px" >
+		    <input  type="text" class="form-control" style="width:100%; color:black" placeholder="Search" ng-model="usergroupfilter"/>
+		 </div>
+		
+		<div ng-if="readonly === 'false'" ui-tree="options" data-empty-placeholder-enabled="true" id="{{treeid}}" ng-style="{'height':'{{groupsectionheight}}' }" style="overflow:auto">
+			<ol ui-tree-nodes ng-model="userGroups" collapsed="true">
+		        <li ng-repeat="node in userGroups" ui-tree-node  data-collapsed="true" ng-include="'directives/userGroups/renderUserGroup.html'" ng-show="userGroupFilterFn(node)"></li>
+		     </ol>
+		</div>
+		<div ng-if="readonly === 'true'" ui-tree="options" id="{{treeid}}" collapsed="true" data-drag-enabled="false" data-nodrop-enabled="false" ng-style="{'height':'{{groupsectionheight}}' }" style="overflow: auto">
+			<ol ui-tree-nodes ng-model="userGroups" >
+		        <li ng-repeat="node in userGroups" ui-tree-node data-collapsed="true" ng-include="'directives/userGroups/renderUserGroup.html'" ng-show="userGroupFilterFn(node)"></li>
+		     </ol>
+		
+		</div>	
+	</div>
+</div>	

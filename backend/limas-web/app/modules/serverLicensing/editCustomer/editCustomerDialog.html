@@ -1,0 +1,156 @@
+<div ng-include="'directives/userGroups/addUserGroup/addUserGroupDialog.html'" ></div>
+<div ng-include="'modules/systemUsers/editSystemUser/editSystemUserDialog.html'" ></div>
+
+<div class="modal fade" ng-controller="editCustomerCtrl"  id="editCustomerCtrl" data-backdrop="static" >
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header-kpit">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                <h4 class="modal-title">Edit customer</h4>
+            </div>
+            	
+  
+            
+            <div class="modal-body" >
+            
+            
+             <form class="form-horizontal" name="customerEditForm" novalidate>
+			  <fieldset>
+			    <validated-input id="editCustomerName" type="text" form="customerEditForm" model-element="customer.name" label="Customer name"></validated-input>
+			    <validated-input id="editServerHardwareID" type="text" form="customerEditForm" model-element="customer.serverHardwareId" label="Server Hardware ID"></validated-input>
+				<div class="form-group" ng-show="userID == null">
+				<label class="col-md-3 control-label">Server type</label>
+			      <div class="col-md-9">
+			        <form name="radioForm">
+			          <label>
+			            <input type="radio"  ng-model="serverType.name" value="Standard" >
+			            Standard
+			          </label>
+			          <label>
+			            <input type="radio"  ng-model="serverType.name" value="FullLicense">
+			            Full License
+			          </label>
+			          <label>
+			            <input type="radio"  ng-model="serverType.name" value="Hybrid">
+			            Hybrid
+			          </label>
+			       </form>
+				</div>			    
+			    </fieldset>
+		    </form>
+		
+             <form ng-if="customerID"  class="form-horizontal" name="customerEditForm2" novalidate>
+			  <fieldset>
+						<div class="form-group"
+							ng-show="userID == null && serverType.name != 'Standard'">
+							<label for="editCustomerGroups" class="col-md-3 control-label">User
+								Group</label>
+							<div class="col-md-9">
+								<table class="table table-striped table-condensed table-hover ">
+									<thead>
+										<tr>
+											<th style="border: 0">
+												<button id="addUserGroupButton"
+													class="btn btn-flat btn-small pull-right"
+													 data-toggle="modal"
+													data-target="#addUserGroupCtrl"
+													data-customer-id="{{customer.id}}" data-toggle="tooltip"
+													data-placement="bottom" title="Create new user group">
+													<i class="fa fa-plus fa-lg action-icon"></i>
+												</button>
+											</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr
+											ng-repeat="group in customer.userGroups
+													 | orderBy:sortType:sortReverse">
+											<td>
+												<div class="form-group col-md-9"
+													ng-show="userID == null && serverType.name != 'Standard'"
+													ng-class="{'has-error' : customerEditForm2.input{{$index}}.$invalid}">
+														<input disabled
+														type="text" name="input{{$index}}" id="input{{$index}}"
+														class="form-control"
+														ng-model="customer.userGroups[$index].name" required>
+												</div>
+											</td>
+											<td>
+												<button ng-if="customer.userGroups" id="editUserGroupButton"
+													type="button" class="btn btn-info btn-sm"
+													data-toggle="modal" data-target="#addUserGroupCtrl"
+													data-group-id="{{customer.userGroups[$index].id}}"
+													data-customer-id="{{customer.id}}" data-toggle="tooltip"
+													data-placement="bottom" title="Edit user group">
+													<i class="fa fa-pencil fa-lg"></i>
+												</button>
+												<button ng-if="customer.userGroups" id="deleteUserGroupButton"
+													type="button" class="btn btn-info btn-sm"
+													data-toggle="tooltip" data-placement="bottom"
+													title="Delete user group"
+													ng-click="deleteGroup(customer.userGroups[$index])">
+													<i class="fa fa-trash fa-lg"></i>
+												</button>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+
+						<div class="form-group" ng-show="userID == null && serverType.name != 'Standard' && customer.userGroups.length != 0">
+			      <label for="editCustomerSystemUser" class="col-md-3 control-label">System User</label>
+			
+			      <div ng-if="customer.systemUser" class="col-md-6">
+			        <input  disabled type="text" class="form-control" id="editCustomerSystemUser" ng-model="customer.systemUser.userName">
+			      </div>
+			      
+			      <div class="col-md-3" >
+				      <a ng-if="!customer.systemUser" id="addSystemUserButton" type="button" class="btn btn-info btn-sm"
+					     data-toggle="modal" data-target="#editSystemUserCtrl"  data-customer-id="{{customer.id}}"
+					     data-toggle="tooltip" data-placement="bottom" title="Create new system user">
+						  <i class="fa fa-plus fa-lg"></i>
+					  </a>
+				      <a ng-if="customer.systemUser" id="editSystemUserButton" type="button" class="btn btn-info btn-sm"
+					     data-toggle="modal" data-target="#editSystemUserCtrl" data-admin-id="{{customer.systemUser.id}}"  data-customer-id="{{customer.id}}"
+					     data-toggle="tooltip" data-placement="bottom" title="Edit system user">
+						  <i class="fa fa-pencil fa-lg"></i>
+					  </a>
+				      <a ng-if="customer.systemUser" id="deleteSystemUserButton" type="button" class="btn btn-info btn-sm"
+					     data-toggle="tooltip" data-placement="bottom" title="Delete system user"
+					     ng-click="deleteSystemUser(customer)">
+						  <i class="fa fa-trash fa-lg"></i>
+					  </a>
+				  </div>			      
+			    </div>
+
+			    </fieldset>
+			    </form>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelButtonAddCustomer" type="button" class="btn btn-default" data-dismiss="modal" ng-click="cancelSettings()">Cancel</button>
+                <button id="applyButtonAddCustomer" type="button" class="btn btn-info" data-dismiss="modal" ng-click="applySettings()" ng-disabled="pwError || customerEditForm.$invalid || customerEditForm2.$invalid">Apply</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+ <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+      
+
+      
+      //triggered when modal 'editUserCtrl' is about to be shown
+      $('#editCustomerCtrl').on('show.bs.modal', function(e) {
+
+          //get data-id attribute of the clicked element
+          var customerId = $(e.relatedTarget).data('customer-id');
+          angular.element('#editCustomerCtrl').scope().setCustomerID(customerId);
+
+      });
+    
+  </script>  

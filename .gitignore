@@ -1,0 +1,25 @@
+# Dependencies & builds
+node_modules/
+dist/
+target/
+build/
+.angular/
+
+# IDE & OS
+.metadata/
+.settings/
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
+
+# Archives & local dumps
+*.zip
+/limas_dev.sql
+lint-result.xml
+
+# Env / local secrets
+.env
+.env.local
+.env.*.local

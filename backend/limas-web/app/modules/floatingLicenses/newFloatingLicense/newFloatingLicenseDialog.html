@@ -1,0 +1,196 @@
+<div ng-controller="newFloatingLicenseCtrl"  id="newFloatingLicenseCtrl" class="modal fade" data-backdrop="static">   
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header-kpit">
+            	<h3>New floating license for user group '{{selectedUserGroup.name}}'</h3>
+                <h4 class="js-title-step"></h4>
+            </div>
+            <div class="modal-body">
+                <div class="row hide" data-step="1" data-title="Select profile">
+                    <legend>Profile:</legend>
+					<single-select options="profiles" selections="selectedProfile"></single-select>
+		            
+                </div>
+
+                <div class="row hide" data-step="2" data-title="Select role">
+                    <legend>Role:</legend>
+		            <single-select options="profileRoles" selections="selectedRole"></single-select>
+		            
+                </div>
+
+
+                <div class="row hide" data-step="3" data-title="Number of floating licenses">
+                    <div class="col-md-12">
+                        <div class="form-group">
+				            <label for="select" class="col-lg-3 control-label">Set number of floating licenses</label>
+				            <div class="col-lg-9">
+				                <input type="number" class="form-control" ng-model="selectedNumberOfLicenses">
+				            </div>
+				        </div>
+                    </div>
+                </div>
+                <div class="row hide" data-step="4" data-title="Checkout time (in hours)">
+                    <div class="col-md-12">
+                        <div class="form-group">
+				            <label for="select" class="col-lg-3 control-label">Set default checkout time (in hours)</label>
+				            <div class="col-lg-4">
+				                <input type="number" class="form-control" ng-model="maxCheckoutTimeInHours">
+				            </div>
+				            <div class="checkbox form-group pull-right col-lg-5">
+								<label>
+									<input ng-model="availableForCheckout" type="checkbox"> Available for checkout
+								</label>
+							</div>
+				        </div>
+                    </div>
+                    <div ng-if="availableForCheckout" class="col-md-12">
+                    	<div class="floatingCheckoutTimeSection"></div>
+						<div class="form-group">
+							<div class="col-lg-3 control-label">
+								<strong>Checkout Time</strong>
+							</div>
+							<div class="col-lg-3">
+								<button  id="addCheckoutTime"
+									class="btn btn-flat btn-small" 
+									style="margin:0 0 0 10px"
+									ng-click="appendDateInput()"
+									data-toggle="tooltip" data-placement="bottom" title="Add custom checkout time">
+									<i class="fa fa-plus fa-lg action-icon"></i>
+								</button>
+							</div>
+							<div class="col-lg-12">
+								<p> Accepts only valid and unique integers. Invalid numbers or empty text will be ignored!</p>
+							</div>
+							<div class="col-lg-12" id="addCheckoutTime">
+								<div id="dateInput">
+								</div>
+							</div>
+                		</div>
+               		 </div>
+               		</div>
+                
+				<div class="row hide" data-step="5" data-title="Expiration dates">
+                    <div class="col-md-12">
+                        <div class="form-group">
+				            <label for="select" class="col-lg-3 control-label">Expiration</label>
+				            <div class="col-lg-9">
+								<input type="date" class="fwd" id="inputExpiration" ng-model="selectedExpiration" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;">
+								<!-- <date-input id="inputExpiration" modelelement="selectedExpiration" btncolor="black"> -->
+				            </div>
+				        </div>
+						<div class="form-group">
+				            <label for="select" class="col-lg-3 control-label">Maintenance</label>
+				            <div class="col-lg-9">
+								<input type="date" class="fwd" id="inpuMaintenance" ng-model="selectedMaintenance" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;">
+								<!-- <date-input id="inpuMaintenance" modelelement="selectedMaintenance" btncolor="black"> -->
+				            </div>
+				        </div>				        
+                    </div>
+                </div>   
+                
+                <div class="row hide" data-step="6" data-title="Summary">
+                    <div class="col-md-12">
+	
+                    
+						<!-- LICENSE -->
+						<div class="panel panel-info">
+						  <div class="panel-heading">
+						    <h3 class="panel-title">License details</h3>
+						  </div>
+						  <div class="panel-body">
+						  	<div class="row">
+								<p class="col-lg-4 col-xs-6 list-group-item-text">Profile</p> 
+								<p class="col-lg-8 col-xs-6 list-group-item-text">{{getSelectedProfile().name}}</p>
+							</div>
+						  	<div class="row">
+								<p class="col-lg-4 col-xs-6 list-group-item-text">Role</p> 
+								<p class="col-lg-8 col-xs-6 list-group-item-text">{{ getSelectedRole().name}}</p>
+							</div>
+						  	<div class="row">
+								<p class="col-lg-4 col-xs-6 list-group-item-text">Number of licenses</p> 
+								<p class="col-lg-8 col-xs-6 list-group-item-text">{{ selectedNumberOfLicenses}}</p>
+							</div>
+						  	<div class="row">
+								<p class="col-lg-4 col-xs-6 list-group-item-text">Default checkout time (in hours)</p> 
+								<p class="col-lg-8 col-xs-6 list-group-item-text">{{ maxCheckoutTimeInHours}}</p>
+							</div>
+							<div class="row">
+								<p class="col-lg-4 col-xs-6 list-group-item-text">Available for checkout</p> 
+								<p class="col-lg-8 col-xs-6 list-group-item-text" ng-if="availableForCheckout">Yes</p>
+								<p class="col-lg-8 col-xs-6 list-group-item-text" ng-if="!availableForCheckout">No</p>
+							</div>
+							<div class="row" ng-if="availableForCheckout">
+								<p class="col-lg-4 col-xs-6 list-group-item-text">Available checkout times</p> 
+								<p class="col-lg-8 col-xs-6 list-group-item-text" ng-show="checkoutTimeCollection.length">
+									<span style="margin-right: 5px;" ng-repeat="checkoutTime in checkoutTimeCollection">{{ checkoutTime }} day(s)</span>
+								</p>
+								<p class="col-lg-8 col-xs-6 list-group-item-text" ng-show="!checkoutTimeCollection.length">
+									<span style="margin-right: 5px;">No checkout times</span>
+								</p>
+							</div>
+						  	<div class="row">
+								<p class="col-lg-4 col-xs-6 list-group-item-text">Expiration</p> 
+								<p class="col-lg-8 col-xs-6 list-group-item-text">{{ selectedExpiration.toString('yyyy-MM-dd')}}</p>
+							</div>
+						  	<div class="row">
+								<p class="col-lg-4 col-xs-6 list-group-item-text">Maintenance</p> 
+								<p class="col-lg-8 col-xs-6 list-group-item-text">{{selectedMaintenance.toString('yyyy-MM-dd')}}</p>
+							</div>
+						  </div>
+						</div>                    
+                    </div>
+                </div>  
+                
+                         
+            </div>
+            
+            <div class="modal-footer modal-footer-kpit">
+                <button type="button" class="btn btn-default js-btn-step pull-left" data-orientation="cancel" data-dismiss="modal"></button>
+                <button type="button" class="btn btn-info js-btn-step" data-orientation="previous"></button>
+                <button type="button" class="btn btn-info js-btn-step" data-orientation="next" ng-disabled="hasErrors()"></button>
+            </div>
+          
+        </div>
+    </div>
+</div>    
+      <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+      
+      $('#newFloatingLicenseCtrl').on('show.bs.modal', function(e) {
+
+          //get data-id attribute of the clicked element
+          var userGroupId = $(e.relatedTarget).data('usergroup-id');
+          var customerId = $(e.relatedTarget).data('customer-id');
+
+          if (userGroupId)
+          	angular.element('#newFloatingLicenseCtrl').scope().setUserGroupID(userGroupId);
+          
+          if (customerId)
+            angular.element('#newFloatingLicenseCtrl').scope().setCustomerID(customerId);
+          
+
+      });
+      
+      $('#newFloatingLicenseCtrl').modalSteps({
+    	  btnCancelHtml: 'Cancel',
+    	  btnPreviousHtml: 'Previous',
+    	  btnNextHtml: 'Next',
+    	  btnLastStepHtml: 'Complete',
+    	  disableNextButton: false,
+    	  completeCallback: function(){ angular.element('#newFloatingLicenseCtrl').scope().createNewFloatingLicense(); },
+    	  callbacks: {
+  	        '1':  function(){ angular.element('#newFloatingLicenseCtrl').scope().setStep(1); },
+  	        '2':  function(){ angular.element('#newFloatingLicenseCtrl').scope().setStep(2); },
+  	        '3':  function(){ angular.element('#newFloatingLicenseCtrl').scope().setStep(3); },
+  	        '4':  function(){ angular.element('#newFloatingLicenseCtrl').scope().setStep(4); },
+  	        '5':  function(){ angular.element('#newFloatingLicenseCtrl').scope().setStep(5); },
+  	        '6':  function(){ angular.element('#newFloatingLicenseCtrl').scope().setStep(6); }
+  	    }
+      });
+      
+      
+     </script>

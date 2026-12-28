@@ -1,0 +1,123 @@
+<a data-toggle="collapse"
+   data-target="#specificHelpFloatingLicenses">
+		<h3>Floating Licenses</h3>
+</a>
+<div id="#specificHelpFloatingLicenses" class="row collapse in" style="margin-left:5px; margin-top:10px">
+	<h4>Overview</h4>
+	<blockquote>
+		<small>
+		The 'Floating Licenses' page presents the user groups of the system with their floating licenses. A floating license is based
+		on a Profile and a Profile Role and has an expiration and maintenance date. The number of floating licenses sets the 
+		maximum number of users of the user group which can request a floating license in parallel. The 'max. checkout time' specificies
+		the longes period for which a license can be granted to a user.
+		</small>
+	</blockquote>	
+	
+	
+	<h4>User Group selection</h4>
+	<blockquote>
+		<small>The user groups shown in the content area depend on the currently active user group. 
+		The active user group can be selected in the top most section of the content area. 
+		Use the expand/collapse button to the right of the user group icon to show/hide the list of user groups groups. When closed, it
+		is possible to navigate through the user groups using the 'bread crump' next to the user group icon. 
+		</small>
+		<small>
+		Use the expand/collapse button to the left of each User Group name to show/hide the child groups. 
+		</small>		
+		<small>
+		When hovering over a User Group, the following actions are faded in: create new child group ('+' icon), edit user 
+		group (pencil icon).
+		 <br><cite >Note: deleting the root group is prohibited!</cite>
+		</small>
+		<small>
+		Use the search input field to filter user groups.	
+		</small>
+		<small>
+		Click on a user group to set it as the currently active one.
+		</small>
+		<small>
+		The path of the currently active user group is shown next to the group icon. You can set a new active user group by
+		clicking on one the path members. Navigation to a child group is possible by clikcing on the '>' icon on the right side of an
+		entry in the group path. This opens a dropdown menu which shows the child groups of the entry.
+		</small>
+		<br>
+		<small>
+		Select the 'Show subgroup users' checkbox to show not only the users in the current user group but also the users in all 
+		child groups.
+		</small>
+	</blockquote>
+	
+	
+	<h4>Content</h4>
+	<blockquote>
+		<small>Shows all user groups in the currently active user group. A user group is presented in 2 sections: user group details and
+		floating licenses:</small>
+		<h5>User group details</h5>
+		<small>This section lists the user group name and the number of child groups. 
+		The top line of the section shows the user group path in which the user group is contained.
+		</small>
+		
+		<h5>Floating licenses</h5>
+		<small>This section shows the floating licenses of a group. The licenses are organized in a table with a column for each assigned Profile. 
+		A floating license shows the Profile role, number of floating licenses, max. checkout time, expiration
+		and maintenance date. Expired licenses are shown in grey color - active ons in blue color.
+		</small>
+		<small>Only selected licenses can be edited (e.g. prolong expiration - see section Action for more details). A selected license
+		is marked with orange color. To select a license, either click on the license or click on the table column.
+		Click on the corner element of the tab le to select all licenses of the group.
+		</small>
+		
+		<small>
+		License details can be viewed by clicking in the 'i' button on the right side of a license. A tooltip pops up which shows
+		all the feature and feature versions which are part of the license.
+		</small>
+		
+		<small>
+		New licenses can be added by using the '+' button on the right side of the license section.
+		A wizard guides through the process of license creation.
+		</small>
+		
+	</blockquote>
+			
+	<h4>Filters</h4>
+	<blockquote>	
+		<h5>Group filters</h5>
+		<small>Selects groups which matches the filter criterias: groups with licenses, groups without licenses, all groups. 
+		</small>
+		<h5>Floating license filters</h5>
+		<small>Selects floating licenses which matches the filter criterias: profiles, expiration date and maintenance date. 
+		</small>
+	</blockquote>
+ 			
+
+	<h4>Licenses Actions</h4>
+	<blockquote>
+		<h5>Toggle license matrix</h5>
+		<small>Reorganizes the license matrix by switching profiles between rows to columns</small>
+		<h5>Select all</h5>
+		<small>Selects all licenses which are currently visible i.e. which matches the current filter criterias. It is important
+		to note that a selected license is automatically deselected when the filter criterias changes and the license does no longer 
+		match the criterias.
+		</small>
+		<h5>Clear selections</h5>
+		<small>Deselects all licenses.
+		</small>
+		<h5>Prolong expiration date</h5>
+		<small>Expiration date can be set to a new date or prolonged for a number of days. Clicking on the apply button
+		affects all selected licenses. If the settings shall be valid for maintenance date, too, ensure to have the checkbox 
+		'synchronize with maintenance date' enabled.
+		</small>
+		<h5>Prolong maintenance date</h5>
+		<small>If checkbox 'synchronize with maintenance date' is not set, the maintenance date can be set to a new date or 
+		prolonged for a number of days. Clicking on the apply button
+		affects all selected licenses.
+		</small>
+		<h5>Number of licenses</h5>
+		<small>Modify the number of licenses granted to the group.
+		</small>
+		<h5>Max. checkout time</h5>
+		<small>Modify the maximum number of hours for which a user can checkout a license. This allows a user
+		to use a floating license offline for a specific period of time.
+		</small>		
+	</blockquote>	
+</div>

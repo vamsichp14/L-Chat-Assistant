@@ -1,0 +1,26 @@
+
+<div ng-controller="dbMigrationCtrl">
+
+	<form class="form-horizontal" name="databaseForm" novalidate>
+		<fieldset>
+	
+		   <legend style="padding-top:5px">Database settings</legend>
+		   
+			<div class="form-group">	
+			   <label for="dbTypeSelect" class="col-md-3 control-label">Type</label>
+						
+			     <div class="col-md-9">
+			       <select ng-options="db.id as db.value for db in databases" ng-model="databaseSettings.type"></select>
+			     </div>
+			</div>
+		   <validated-input id="hostname" type="text" form="databaseForm" model-element="databaseSettings.hostname" label="Hostname"></validated-input>
+		   <validated-input id="port" type="number" form="databaseForm" model-element="databaseSettings.port" label="Database port"></validated-input>
+		   <validated-input id="dbName" type="text" form="databaseForm" model-element="databaseSettings.dbName" label="Database name"></validated-input>
+		   <validated-input id="loginName" type="text" form="databaseForm" model-element="databaseSettings.loginName" label="Login name"></validated-input>
+		   <validated-input id="pwd" type="password" form="databaseForm" model-element="databaseSettings.password" label="Password"></validated-input>			    
+	   </fieldset>
+   </form>
+   
+    <button type="button" class="btn btn-info pull-right" ng-click="applyDbSettings()" 
+      ng-disabled="databaseForm.$invalid">Apply</button>
+</div>

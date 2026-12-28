@@ -1,0 +1,401 @@
+<div ng-controller="newLicenseCtrl"  id="newLicenseCtrl" class="modal fade"  data-backdrop="static">   
+    <div class="modal-dialog" style="width:80%; min-height:80%">
+        <div class="modal-content">
+            <div class="modal-header-kpit">
+            	<h3>New license request for Hardware ID: '{{request.hardwareId}}'</h3>
+                <h4 class="js-title-step"></h4>
+            </div>
+            <div class="modal-body">
+  
+                <div class="row hide" data-step="1" data-title="Confirm user details">
+                    <div class="col-md-12">
+	                    <div ng-if="isFileImport" class="form-group">             
+	                        	<input style="display:inline" type="file" id="file" name="file" file-model="setSelectedFile"/>
+	                        	<span ng-show="selectedFile != null">
+	                        		<a   ng-click="import()" 
+	                        			data-toggle="tooltip" data-placement="bottom" title="Import license request">
+	                        			<i class="fa fa-download fa-2x"></i>
+	                        		</a>
+	                        	</span>
+	                    </div>
+						<div class="row" style="padding:20px">	
+						<div class="col-md-6">
+							<form ng-if="request" class="form-horizontal"  name="licenseRequestForm" id="licenseRequestFormID" 
+								style="background: #0089cd;  border-bottom: solid 10px #d7df00; color:white; padding: 10px">
+								<fieldset>
+									<legend style="color:white">User details from license request</legend>
+
+									<div class="form-group" ng-class="{ 'has-error' : licenseRequestForm.email.$invalid && !licenseRequestForm.email.$pristine }">
+										<label for="inputeditMail" class="col-lg-3 control-label" style="color:white">eMail</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="inputeditMail" name="email" ng-model="request.email" pattern="^[a-zA-Z0-9\u00E4\u00F6\u00FC\u00C4\u00D6\u00DC\u00DF_!#$%&'*+/=?`{|}~^-]+(?:\.[a-zA-Z0-9\u00E4\u00F6\u00FC\u00C4\u00D6\u00DC\u00DF_!#$%&'*+/=?`{|}~^-]*[a-zA-Z0-9]+)*@[a-zA-Z0-9\u00E4\u00F6\u00FC\u00C4\u00D6\u00DC\u00DF-]+(?:\.[a-zA-Z0-9\u00E4\u00F6\u00FC\u00C4\u00D6\u00DC\u00DF-]+)*$" style="color:white">
+											<p ng-show="licenseRequestForm.email.$invalid && !licenseRequestForm.email.$pristine" class="help-block">Please enter a valid email (e.g., name@domain.com)</p>
+										</div>
+									</div>	
+
+									<div class="form-group">
+										<label for="inputFirstName" class="col-lg-3 control-label" style="color:white">First name</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="inputFirstName" ng-model="request.firstName" 
+												ng-style="getUserDetailStyle('firstName')">
+										</div>
+										<div class="col-lg-1" style="padding:0" ng-if="user">
+											<a data-toggle="tooltip" data-placement="right" title="Overtake settings" ng-click="overtakeProperty('firstName')">
+												<i class="fa fa-arrow-circle-o-right fa-lg" style="color:white"></i>
+											</a>
+										</div>
+									</div>
+									<div class="form-group">
+										<label for="inputSecondName" class="col-lg-3 control-label" style="color:white">Second name</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="inputSecondName" ng-model="request.lastName"  
+												ng-style="getUserDetailStyle('lastName')">
+										</div>
+										<div class="col-lg-1" style="padding:0" ng-if="user">
+											<a data-toggle="tooltip" data-placement="right" title="Overtake settings" ng-click="overtakeProperty('lastName')">
+												<i class="fa fa-arrow-circle-o-right fa-lg" style="color:white"></i>
+											</a>
+										</div>
+									</div>		
+									<div class="form-group">
+										<label for="inputCompany" class="col-lg-3 control-label" style="color:white">Company</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="inputCompany" ng-model="request.company"  
+												ng-style="getUserDetailStyle('company')">
+										</div>
+										<div class="col-lg-1" style="padding:0" ng-if="user">
+											<a data-toggle="tooltip" data-placement="right" title="Overtake settings" ng-click="overtakeProperty('company')">
+												<i class="fa fa-arrow-circle-o-right fa-lg" style="color:white"></i>
+											</a>
+										</div>
+									</div>								        
+									<div class="form-group">
+										<label for="inputContact" class="col-lg-3 control-label" style="color:white">Contact person</label>
+										<div class="col-lg-8">
+											<input type="text"  class="form-control" id="inputContact" ng-model="request.contact"  
+												ng-style="getUserDetailStyle('contact')">
+										</div>
+										<div class="col-lg-1" style="padding:0" ng-if="user">
+											<a data-toggle="tooltip" data-placement="right" title="Overtake settings" ng-click="overtakeProperty('contact')">
+												<i class="fa fa-arrow-circle-o-right fa-lg" style="color:white"></i>
+											</a>
+										</div>
+									</div>	
+									<div class="form-group">
+										<label for="inputLocale" class="col-lg-3 control-label" style="color:white">Locale</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="inputLocale" ng-model="request.local"  
+												ng-style="getUserDetailStyle('local')">
+										</div>
+										<div class="col-lg-1" style="padding:0" ng-if="user">
+											<a data-toggle="tooltip" data-placement="right" title="Overtake settings" ng-click="overtakeProperty('local')">
+												<i class="fa fa-arrow-circle-o-right fa-lg" style="color:white"></i>
+											</a>
+										</div>
+									</div>
+									<div class="form-group">
+										<label for="inputLocale" class="col-lg-3 control-label" style="color:white">GDPR Consent</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="inputGdprConsentStatus" ng-model="request.gdprConsentStatus"  
+												ng-style="getUserDetailStyle('gdprConsentStatus')">
+										</div>
+										<div class="col-lg-1" style="padding:0" ng-if="user">
+											<a data-toggle="tooltip" data-placement="right" title="Overtake settings" ng-click="overtakeProperty('gdprConsentStatus')">
+												<i class="fa fa-arrow-circle-o-right fa-lg" style="color:white"></i>
+											</a>
+										</div>
+									</div>
+									<div ng-if="request.reasonofRequest !='' && request.reasonofRequest != null" class="form-group">
+										<label for="inputReasonofRequest" class="col-lg-3 control-label" style="color:white">Reason of request</label>
+										<div class="col-lg-8" ng-switch="request.reasonofRequest">
+											<input type="text" class="form-control" id="inputReasonofRequest" value="KPIT ORDER NUMBER"  
+												ng-style="getUserDetailStyle('reasonofRequest')" ng-switch-when="1">
+											<input type="text" class="form-control" id="inputReasonofRequest" value="TRIAL LICENSE"   
+												ng-style="getUserDetailStyle('reasonofRequest')" ng-switch-when="2">
+											<input type="text" class="form-control" id="inputReasonofRequest" value="SYSTEM/PC CHANGED"   
+												ng-style="getUserDetailStyle('reasonofRequest')" ng-switch-when="3">
+											<input type="text" class="form-control" id="inputReasonofRequest" value="OTHER REQUESTS"   
+												ng-style="getUserDetailStyle('reasonofRequest')" ng-switch-when="4">
+										</div>
+										<div class="col-lg-1" style="padding:0" ng-if="user">
+											<a data-toggle="tooltip" data-placement="right" title="Overtake settings" ng-click="overtakeProperty('reasonofRequest')">
+												<i class="fa fa-arrow-circle-o-right fa-lg" style="color:white"></i>
+											</a>
+										</div>
+									</div>
+									<div ng-if="request.orderNumber !='' && request.orderNumber != null" class="form-group">
+										<label for="inputOrderNumber" class="col-lg-3 control-label" style="color:white">Order number</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="inputOrderNumber" ng-model="request.orderNumber"  
+												ng-style="getUserDetailStyle('orderNumber')">
+										</div>
+										<div class="col-lg-1" style="padding:0" ng-if="user">
+											<a data-toggle="tooltip" data-placement="right" title="Overtake settings" ng-click="overtakeProperty('orderNumber')">
+												<i class="fa fa-arrow-circle-o-right fa-lg" style="color:white"></i>
+											</a>
+										</div>
+									</div>
+									<div ng-if="request.otherRequestComments !='' && request.otherRequestComments != null" class="form-group">
+										<label for="inputOtherRequestComments" class="col-lg-3 control-label" style="color:white">Other request comments</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="inputOtherRequestComments" ng-model="request.otherRequestComments"  
+												ng-style="getUserDetailStyle('otherRequestComments')">
+										</div>
+										<div class="col-lg-1" style="padding:0" ng-if="user">
+											<a data-toggle="tooltip" data-placement="right" title="Overtake settings" ng-click="overtakeProperty('otherRequestComments')">
+												<i class="fa fa-arrow-circle-o-right fa-lg" style="color:white"></i>
+											</a>
+										</div>
+									</div>									        							        
+								</fieldset>
+							</form>
+						</div>
+
+						<div class="col-md-6">	
+							<form ng-if="user" class="form-horizontal"  name="userForm" id="userFormID" 
+									style="background: #0089cd;  border-bottom: solid 10px #d7df00; color:white; padding: 10px">
+								<fieldset>
+									<legend style="color:white">Existing user details</legend>
+									<div class="form-group">
+										<label for="inputMail" class="col-lg-3 control-label" style="color:white">eMail</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputMail" ng-model="user.email" style="color:white">
+										</div>
+									</div>
+
+									<div class="form-group">
+										<label for="inputFirstName" class="col-lg-3 control-label" style="color:white">First name</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputFirstName" ng-model="user.firstName" style="color:white">
+										</div>
+									</div>
+									<div class="form-group">
+										<label for="inputSecondName" class="col-lg-3 control-label" style="color:white">Second name</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputSecondName" ng-model="user.lastName" style="color:white">
+										</div>
+									</div>		
+									<div class="form-group">
+										<label for="inputCompany" class="col-lg-3 control-label" style="color:white">Company</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputCompany" ng-model="user.company" style="color:white">
+										</div>
+									</div>								        
+									<div class="form-group">
+										<label for="inputContact" class="col-lg-3 control-label" style="color:white">Contact person</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true"  class="form-control" id="inputContact" ng-model="user.contact" style="color:white">
+										</div>
+									</div>	
+									<div class="form-group">
+										<label for="inputLocale" class="col-lg-3 control-label" style="color:white">Locale</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputLocale" ng-model="user.local" style="color:white">
+										</div>
+									</div>
+									<div class="form-group">
+										<label for="inputGdprConsentStatus" class="col-lg-3 control-label" style="color:white">GDPR Consent</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputGdprConsentStatus" ng-model="user.gdprConsent.status" style="color:white">
+										</div>
+									</div>
+									<div class="form-group">
+										<label for="inputDeliveryNote" class="col-lg-3 control-label" style="color:white">Order number</label>
+										<div class="col-lg-8">
+									    	<input type="text" ng-disabled="true" class="form-control" id="inputDeliveryNote" ng-model="user.deliveryNote" style="color:white">
+										</div>
+									</div>								        							        
+								</fieldset>
+							</form>
+						</div>
+
+						</div>
+                    </div>
+                </div>
+                
+               <div  class="row hide" data-step="2" data-title="Select user group">     
+               		<div ng-show="!user" class="form-group">   
+               			<user-groups treeid="groupTreeNewUser" 
+               						readonly="true"  class="col-lg-12"  selected="selectedUserGroup" usergroupfilter="usergroupfilter"></user-groups>          
+                    </div>
+               		<div ng-show="user"  class="form-group">   
+               			<user-groups treeid="groupTreeExistingUser" 
+               						readonly="true"  class="col-lg-12" disable-selections="true" selected="selectedUserGroup" usergroupfilter="usergroupfilter"></user-groups>          
+                    </div>
+                </div>                
+
+
+                <div class="row hide" data-step="3" data-title="Select profile">
+                	<div class="col-md-12">
+                	 <div >
+	                	 <form class="form-horizontal" name="profileForm">
+							<fieldset ng-disabled="profiles.length == 0">
+			                    <legend ng-if="request.featureName">Select profiles and roles for requested feature '{{request.featureName}} (version {{request.featureVersion ? request.featureVersion : 'unknown'}})':</legend>
+								<legend ng-if="!request.featureName">Select profiles and roles (Note: no feature set in request):</legend>
+			
+			                    <div class="form-group" >
+						           	<label class="col-lg-3 control-label">Profiles</label>
+						            <div class="col-lg-9" style="padding-top:7px">
+						               <select ng-options="profile as profile.name for profile in profiles | orderBy:'name'" ng-model="selectedProfile" style="min-width:200px; "></select>
+						            </div>
+						        </div>
+						        
+						        <div class="form-group" >
+						           	<label class="col-lg-3 control-label">Roles</label>
+						            <div class="col-lg-9" style="padding-top:7px">
+						               <select ng-options="role as role.name for role in selectedProfile.profileRoles" ng-model="selectedRole" style="min-width:200px;"></select>
+						            </div>
+						        </div>
+					            
+			                    <div class="form-group">
+						           	<label for="select" class="col-lg-3 control-label">Expiration</label>
+						            <div class="col-lg-9">
+										<input type="date" class="fwd" id="inputExpiration" ng-model="selectedExpiration" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;">
+										<!-- <date-input id="inputExpiration" modelelement="selectedExpiration" btncolor="black"> -->
+						            </div>
+						        </div>
+								<div class="form-group">
+						            <label for="select" class="col-lg-3 control-label">Maintenance</label>
+						            <div class="col-lg-9">
+										<input type="date" class="fwd" id="inputMaintenance" ng-model="selectedMaintenance" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;">
+					  					<!-- <date-input id="inputMaintenance" modelelement="selectedMaintenance" btncolor="black"> -->
+						            </div>
+						        </div>				     
+						</fieldset>
+						
+						<button class="btn btn-info pull-right"  ng-disabled="errorStatus" ng-click="addProfileSetting()">Add</button>
+						</form>    
+						
+					 </div>
+					 
+					<legend style="border-top:solid 1px">Selected profiles</legend>          
+					<span ng-include="'modules/dashboard/newLicense/profilesTable.html'"></span>
+
+					<div ng-if="user && user.licenses && user.licenses.length > 0" style="margin-top:50px">					          
+						<legend style="border-top:solid 1px">Assigned profiles</legend>          
+						<span ng-include="'modules/dashboard/newLicense/existingProfilesTable.html'"></span>
+					</div>
+
+
+                  </div>
+		            
+                </div>
+                
+
+                
+                <div class="row hide" data-step="4" data-title="Summary">
+                    <div class="col-md-12">
+	
+						<!-- USER DETAILS -->
+						<div class="panel panel-info">
+						  <div class="panel-heading">
+						    <h3 class="panel-title" style="color:white">User details</h3>
+						  </div>
+						  <div class="panel-body" style="background:white">
+						  	<div class="row">
+								<p class="col-lg-3 col-xs-6 list-group-item-text">User name</p> 
+								<p class="col-lg-9 col-xs-6 list-group-item-text" >{{ request.userName}}</p>
+							</div>
+						  	<div class="row">
+								<p class="col-lg-3 col-xs-6 list-group-item-text" >First name</p> 
+								<p class="col-lg-9 col-xs-6 list-group-item-text">{{ request.firstName}}</p>
+							</div>
+						  	<div class="row">
+								<p class="col-lg-3 col-xs-6 list-group-item-text" >Second name</p> 
+								<p class="col-lg-9 col-xs-6 list-group-item-text">{{ request.lastName}}</p>
+							</div>
+						  	<div class="row">
+								<p class="col-lg-3 col-xs-6 list-group-item-text">Company</p> 
+								<p class="col-lg-9 col-xs-6 list-group-item-text">{{request.company}}</p>
+							</div>
+						  	<div class="row">
+								<p class="col-lg-3 col-xs-6 list-group-item-text">eMail</p> 
+								<p class="col-lg-9 col-xs-6 list-group-item-text">{{request.email}}</p>
+							</div>
+						  	<div class="row">
+								<p class="col-lg-3 col-xs-6 list-group-item-text">Contact person</p> 
+								<p class="col-lg-9 col-xs-6 list-group-item-text">{{request.contact}}</p>
+							</div>
+						  	<div class="row">
+								<p class="col-lg-3 col-xs-6 list-group-item-text">Locale</p> 
+								<p class="col-lg-9 col-xs-6 list-group-item-text">{{request.local}}</p>
+							</div>
+						  </div>
+						</div>                    
+                    
+						<!-- USER GROUP -->
+						<div class="panel panel-info">
+						  <div class="panel-heading">
+						    <h3 class="panel-title" style="color:white">User group</h3>
+						  </div>
+						  <div class="panel-body" style="background:white">
+						  	<div class="row">
+								<p class="col-lg-3 col-xs-6 list-group-item-text" >User group</p> 
+								<p class="col-lg-9 col-xs-6 list-group-item-text" >{{selectedUserGroup.name}}</p>
+							</div>
+						  </div>
+						</div>                                        
+                    
+                    
+						<!-- LICENSE -->
+						<div class="panel panel-info">
+						  <div class="panel-heading">
+						    <h3 class="panel-title" style="color:white">Selected profiles</h3>
+						  </div>
+						  <div class="panel-body" style="background:white">
+						  	<div class="row">
+								<span ng-include="'modules/dashboard/newLicense/profilesTable.html'"></span>
+							</div>
+						 
+						  </div>
+						</div>                    
+
+         
+				        
+                    </div>
+                </div>  
+            </div>
+            
+            <div class="modal-footer modal-footer-kpit">
+                <button type="button" class="btn btn-info js-btn-step pull-left" data-orientation="cancel" data-dismiss="modal"></button>
+                <button type="button" class="btn btn-info js-btn-step" data-orientation="previous"></button>
+                <button ng-disabled="hasErrors()" type="button" class="btn btn-info js-btn-step" data-orientation="next"></button>
+            </div>
+          
+        </div>
+    </div>
+</div>    
+      <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+      
+      $('#newLicenseCtrl').modalSteps({
+    	  btnCancelHtml: 'Cancel',
+    	  btnPreviousHtml: 'Previous',
+    	  btnNextHtml: 'Next',
+    	  btnLastStepHtml: 'Complete',
+    	  disableNextButton: false,
+    	  completeCallback: function(){ angular.element('#newLicenseCtrl').scope().createNewLicense(); },
+    	  callbacks: {
+    	        '1':  function(){ angular.element('#newLicenseCtrl').scope().setStep(1); },
+    	        '2':  function(){ angular.element('#newLicenseCtrl').scope().setStep(2); },
+    	        '3':  function(){ angular.element('#newLicenseCtrl').scope().setStep(3); },
+    	        '4':  function(){ angular.element('#newLicenseCtrl').scope().setStep(4); }
+    	    }
+      });
+      
+      //triggered when modal 'newLicenseCtrl' is about to be shown
+      $('#newLicenseCtrl').on('show.bs.modal', function(e) {
+
+  	      $('.modal .modal-body').css('min-height', $(window).height() * 0.5);
+    	  
+          //get data-id attribute of the clicked element
+          var requestId = $(e.relatedTarget).data('request-id');
+          angular.element('#newLicenseCtrl').scope().setRequestID(requestId);
+      });
+      
+      
+     </script>

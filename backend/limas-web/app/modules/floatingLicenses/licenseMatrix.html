@@ -1,0 +1,62 @@
+<div class="row-content" style=" width:100%" >
+
+	<!-- Floating LICENSES-->
+	<table class="table">
+		<!-- header -->
+		<thead >
+			<tr>
+				<td
+					ng-repeat="floatingLicenseForHeader in getFloatingLicenses(userGroup)| orderBy: 'productProfile.name'"
+					style="cursor:pointer;  white-space: nowrap; border-bottom:0"
+					ng-mousedown="userGroup.isCustomerConfig != true && toggleSelectedState(floatingLicenseForHeader)"
+					class="licenseheader_top row_unselected"
+					data-toggle="tooltip" data-placement="top" title="Profile: {{floatingLicenseForHeader.productProfile.name}}">
+					<label>{{floatingLicenseForHeader.productProfile.name}}</label>
+						
+				</td>
+			</tr>
+		</thead>
+		<!-- /header -->
+		<tbody>
+			<!-- iterate over profiles -->
+			<tr  class="license_matrix_row">
+
+				<!-- LICENSE -->
+				<td ng-repeat="floatingLicense in getFloatingLicenses(userGroup) | orderBy: 'productProfile.name'"
+					style="padding:0;">
+
+					<div 
+					     ng-class="getLicenseColor(floatingLicense)"   
+						 ng-show="isLicenseFiltered(floatingLicense) == false"
+						 ng-click="(isLicensingServer || userGroup.isCustomerConfig != true) && toggleSelectedState(floatingLicense, $event)"
+						 style="cursor:pointer">
+					
+						<p data-toggle="tooltip" data-placement="top" title="User role: {{floatingLicense.profileRole.name}}"
+						style="margin:0; white-space: nowrap;">{{floatingLicense.profileRole.name}}
+							<a ng-click="setActiveTooltip(floatingLicense)"  
+							class="pull-right"
+							tooltip-trigger="'none'" 
+							tooltip-is-open="tooltipToShow == floatingLicense" 
+							tooltip-placement="bottom" 
+							uib-tooltip-template="'modules/floatingLicenses/tooltip.html'" 
+							tooltip-class="profileTooltip"
+							tooltip-append-to-body="true">
+								<i class="fa fa-info" style="color: white; cursor:pointer; margin-right:5px"></i>
+							</a>
+						</p>
+						<p style="margin:0">Number of licenses: {{floatingLicense.numberOfLicenses}}</p>
+						<p style="margin:0">Def. checkout time: {{floatingLicense.maxCheckoutTimeInHours}}h</p>
+						<p style="margin:0" ng-if="floatingLicense.availableForCheckout">Avail. for checkout: Yes</p>
+						<p style="margin:0" ng-if="!floatingLicense.availableForCheckout">Avail. for checkout: No</p>
+						<span id="expirationDate"><i class="fa fa-hourglass-half" data-toggle="tooltip" data-placement="bottom" title="Expiration date"> </i> {{dateToUtcString(floatingLicense.expirationDate)}}</span>	
+						<span id="maintenanceDate"><i class="fa fa-wrench" data-toggle="tooltip" data-placement="bottom" title="Maintenance date"> </i> {{dateToUtcString(floatingLicense.maintenanceDate)}}</span>
+					</div>
+				</td>
+				<!-- /LICENSE -->
+
+			</tr>
+			<!-- /iterate over profiles -->
+		</tbody>
+	</table>
+</div>
+<!-- /Floating LICENSES-->

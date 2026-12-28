@@ -1,0 +1,52 @@
+<div class="modal fade" ng-controller="addUserGroupCtrl"  id="addUserGroupCtrl"  style="z-index:9999" data-backdrop="static">
+    <div class="modal-dialog" style="width:80%">
+        <div class="modal-content">
+            <div class="modal-header-kpit">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                <h4 class="modal-title">Create user group</h4>
+            </div>
+            	
+  
+            
+            <div class="modal-body">
+            
+            
+             <form class="form-horizontal" name="groupEditForm" novalidate>
+			  <fieldset>
+			    <validated-input id="addUserGroupName" type="text" form="groupEditForm" model-element="groupName" ng-model="groupName" label="Name" ng-required></validated-input>
+ 		      </fieldset>
+			 </form>
+			   
+			   
+
+			   
+            </div>
+            <div class="modal-footer">
+                <button id="cancelButtonAddGroup" type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button id="applyButtonAddGroup" type="button" class="btn btn-info" data-dismiss="modal" ng-click="applySettings()" ng-disabled="groupEditForm.$invalid||(groupName.length==0 || groupName=='')">Apply</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+ <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+      
+
+      
+      //triggered when modal 'editFeatureCtrl' is about to be shown
+      $('#addUserGroupCtrl').on('show.bs.modal', function(e) {
+
+          //get data-id attribute of the clicked element
+          var groupID = $(e.relatedTarget).data('group-id');
+          var parentID = $(e.relatedTarget).data('parent-id');
+          var customerID = $(e.relatedTarget).data('customer-id');
+          angular.element('#addUserGroupCtrl').scope().initialize(groupID, parentID, customerID);
+
+      });
+
+  </script>  

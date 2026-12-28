@@ -1,0 +1,145 @@
+<!-- DIALOG CURRENTLY NOT USED   div ng-include="'modules/features/updateDetails/updateDetailsDialog.html'" ></div-->
+<div ng-include="'modules/features/editFeature/editFeatureDialog.html'" ></div>
+<div ng-include="'modules/features/editVersion/editVersionDialog.html'" ></div>
+<div ng-include="'modules/features/editAccessLevel/editAccessLevelDialog.html'" ></div>
+<div ng-include="'modules/features/uploadFileDialog/uploadFileDialog.html'" ></div>
+
+<div class="row" > 
+
+<div class="col-md-2 sidebar-index">
+	<div class=" pull-left affix" >
+		<!-- NAVIGATION -->
+		<nav class="navbar navbar-default navbar-fixed-left kpit-background" 
+			style="height=100%"> 
+
+			<!-- Brand and toggle get grouped for better mobile display -->
+			<div class="navbar-header">
+				<button type="button" class="navbar-toggle" data-toggle="collapse"
+					data-target=".navbar-responsive-collapse-filter">
+					<span class="sr-only">Toggle navigation</span> <span
+						class="icon-bar"></span> <span class="icon-bar"></span> <span
+						class="icon-bar"></span>
+				</button>
+
+			</div>
+
+			<!-- Keep this row to ensure that the first filter does not overlap with the header -->
+			<div class="row"></div>
+			<!-- -->
+
+			<!-- Collect the nav links, forms, and other content for toggling -->
+			<div
+				class="navbar-collapse collapse navbar-responsive-collapse-filter">
+
+					<button class="btn  btn-sm pull-right btn-info" style="color:black" type="button" ng-click="clearFilter()">Clear all</button>
+				 	<br/>
+				    <h4 style="color:black"><abbr title="Use filters to qualify the presented features">Filters</abbr></legend></h4>
+
+				<form style="margin-top: 16px;padding: 10px 15px;" style="padding:0px" >
+							
+					<div class="form-group-kpit">
+						<input type="text" class="form-control fs-m"
+							placeholder="Feature" ng-model="featureFilter" name="featureFilter">
+					</div>
+					
+					
+					<div class="form-group-kpit">
+						<single-select id="updateFilterId" options="updateFilters" selections="updateFilter"></single-select>
+					</div>	
+				
+				</form>				
+
+
+			</div>
+			<!-- /.navbar-collapse -->
+		</nav>
+		<!-- /NAVIGATION -->
+		
+		
+		
+	</div>
+</div>
+
+<div class="col-md-8 mainarea-index">
+
+	<!-- LIST_GROUP -->
+	<div class="list-group">
+		<div ui-tree="options" id="feature-tree-root" style="position:relative; overflow:auto">
+			<ol ui-tree-nodes ng-model="features" >
+				<li ng-repeat="node in features | filter:featureFilterFn" ui-tree-node collapsed="true" ng-include="'modules/features/renderFeature.html'"
+				    style="margin-bottom:20px">
+				</li>
+			</ol>
+		</div>
+	
+	
+	</div>
+
+
+</div>
+
+<div class="col-md-2 sidebar-index">
+	<div class="pull-right affix" style="width:100%">
+		<!-- NAVIGATION -->
+		<nav class="navbar navbar-default navbar-fixed-right kpit-background" 
+			style="height=100%">
+
+
+			<!-- Brand and toggle get grouped for better mobile display -->
+			<div class="navbar-header">
+				<button type="button" class="navbar-toggle" data-toggle="collapse"
+					data-target=".navbar-responsive-collapse-actions">
+					<span class="sr-only">Toggle navigation</span> <span
+						class="icon-bar"></span> <span class="icon-bar"></span> <span
+						class="icon-bar"></span>
+				</button>
+			</div>
+
+			<!-- Keep this row to ensure that the first filter does not overlap with the header -->
+			<div class="row"></div>
+			<!-- -->
+
+			<!-- Collect the nav links, forms, and other content for toggling -->
+			<div
+				class="navbar-collapse collapse navbar-responsive-collapse-actions" >
+					
+				    <h4 style="color:black"><abbr title="Use the actions bar to create new features">Actions</abbr></legend></h4>
+
+					<br/>
+					<form class="navbar-form">
+
+						<h4 style="color:black">Features</h4>
+
+						<div class="input-group">
+							<a id="addFeaturesButton" type="button" class="btn btn-info btn-sm" ng-if="!isactionFlag"
+						       	 data-toggle="modal" data-target="#editFeatureCtrl" data-toggle="tooltip" data-placement="bottom" title="Create new root feature">
+						        Add feature
+						     </a>
+							 <a id="addFeaturesButton" type="button" class="btn btn-info btn-sm" ng-if="isactionFlag" ng-disabled="isactionFlag"
+						       	 data-placement="bottom" title="Create new root feature">
+						        Add feature
+						     </a>
+						</div>
+						<br>
+					</form>
+
+
+			</div>
+			<!-- /.navbar-collapse -->
+		</nav>
+		<!-- /NAVIGATION -->
+	</div>
+</div>
+
+
+</div>
+
+
+ <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+ </script>
+

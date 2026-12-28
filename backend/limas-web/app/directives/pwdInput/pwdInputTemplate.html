@@ -1,0 +1,21 @@
+ <form class="form-horizontal" name="pwdEditForm">
+    <fieldset>
+	<validated-input id="editPassword" type="password" form="pwdEditForm" model-element="password" label="Password"></validated-input>
+   	<div id="pwCriteriaErrorDivID" ng-show="pwCriteriaError" class="form-group">
+    	<div class="col-md-9 col-md-offset-3">
+	    	<label   class="control-label" style="font-size:10px; color:red">
+					Password criterias not fullfilled: {{readableCriteria}}
+			</label>
+		</div>
+   	</div>
+   	
+   	<validated-input id="editPasswordRepeat" type="password" form="pwdEditForm" model-element="pwRepeat" label="Password (repeat)"></validated-input>
+   	<div id="pwMatchErrorDivID" ng-show="pwMatchError" class="form-group">
+    	<div class="col-md-9 col-md-offset-3">
+	    	<label id="pwMatchErrorLabelID" class="control-label" style="font-size:10px; color:red">
+					Passwords do not match
+			</label>
+		</div>
+   	</div>
+  </fieldset>
+ </form>

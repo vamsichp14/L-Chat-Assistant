@@ -1,0 +1,1341 @@
+/* app css stylesheet */
+
+
+body {
+	background-color: #969696;
+	height:100%;
+    color: rgb(74, 74, 74);
+    font-family: Verdana, 'Lucida Sans', Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: normal;
+    font-style: normal;
+    outline: none;	
+}
+
+[ng\:cloak], [ng-cloak], [data-ng-cloak], [x-ng-cloak], .ng-cloak, .x-ng-cloak {
+  display: none !important;
+}
+
+.pagination>.active>a, .pagination>.active>a:focus, .pagination>.active>a:hover, .pagination>.active>span, .pagination>.active>span:focus, .pagination>.active>span:hover {
+    z-index: 0;
+    color: #fff;
+    cursor: default;
+    background-color: #D7DF00;
+    border-color: #D7DF00;
+}
+
+.pagination {
+	margin:0;
+}
+
+
+/* Slider used by user and floating license pages for user group selection box*/
+.rzslider .rz-pointer {
+    top: -7px;
+    z-index: 3;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    background-color: #0089cd;
+    -webkit-border-radius: 16px;
+    -moz-border-radius: 16px;
+    border-radius: 8px;
+}
+
+.rzslider .rz-pointer:after {
+    position: absolute;
+    top: 6px;
+    left: 5px;
+    width: 6px;
+    height: 6px;
+    background: #D7DF00;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    border-radius: 4px;
+    content: '';
+}
+/* END Slider */
+
+/* Panels */
+[class*="panel-"] > .panel-heading {
+	background: white;
+	color: black;
+}
+
+
+.mainarea-index {
+    z-index: 1;
+}
+
+.sidebar-index {
+    z-index: 2;
+}
+
+
+
+.panel-heading a:after {
+    font-family:'Glyphicons Halflings';
+    content:"\e114";
+    float: right;
+    color: white;
+}
+.panel-heading a.collapsed:after {
+    content:"\e080";
+}
+
+.panel-body {
+	background-color: white;
+}
+/* END Panels */
+
+
+
+.dateinput-parent {
+  position: relative;
+}
+.dateinput-parent .dropdown-menu {
+   left: auto !important;
+   right: 0px;
+ }
+
+.no-padding-right {
+	padding-right: 0;
+}
+
+.no-padding-left {
+	padding-left: 0;
+}
+
+.list-group-item:first-child {
+    border-top-left-radius: 0px;
+    border-top-right-radius: 0px;
+}
+
+
+.btn.btn-fab-kpit {
+    margin: 0;
+    padding: 5px;
+    font-size: 20px;
+    width: 30px;
+    height: 30px;
+}
+
+blockquote small:before {
+	content: ''
+}
+
+blockquote {
+	border-left: 5px solid #D7DF00;
+}
+
+/* Modals */
+.modal-body {
+    position: relative;
+    padding: 15px;
+    word-wrap: break-word;
+}
+
+
+.modal {
+  text-align: center;
+  padding: 0!important;
+}
+
+.modal:before {
+  content: '';
+  display: inline-block;
+  height: 100%;
+  vertical-align: middle;
+  margin-right: -4px; /* Adjusts for spacing */
+}
+
+.modal-dialog {
+  display: inline-block;
+  text-align: left;
+  vertical-align: middle;
+}
+/* END Modals */
+
+/* overide color setings for info buttons -> assign pure white color */
+.btn-info:not(.btn-link):not(.btn-flat) {
+  background-color: #D7DF00;
+	color:black;
+	font-family: Verdana, 'Lucida Sans', Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* overide color setings for primary buttons -> assign pure white color */
+.btn-primary:not(.btn-link):not(.btn-flat) {
+  background-color: #D7DF00;
+	color:black;
+	font-family: Verdana, 'Lucida Sans', Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: normal;
+    font-style: normal;
+}
+
+.btn-primary:not(.btn-link):not(.btn-flat):hover {
+  background-color: #0089cd;
+	color:white;
+	font-family: Verdana, 'Lucida Sans', Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+
+/* Specify styling for tooltip contents */
+.tooltip.helpTooltip .tooltip-inner {
+  color: #880000;
+  background-color: #ffff66;
+  box-shadow: 0 6px 12px rgba(0,0,0,.175);
+ }
+
+.btn-small {
+	padding:2px 2px 2px 2px;
+	margin:0
+}
+
+.list-group .list-group-item {
+	background:white; 
+	padding: 5px 16px 10px 16px;
+	margin:0 0 3px 0;
+	overflow-x: auto;
+	border: 0;
+	border-radius: 0;
+    z-index: 1;
+}
+
+
+.togglebutton {
+	color: black;
+}
+
+
+.action-icon {
+	color: #607D8B; 
+}
+
+.entity-detail {
+	color: #607D8B;
+}
+
+
+
+.tooltip.profileTooltip .tooltip-inner {
+  
+  max-width: 1000px;
+  overflow: auto;
+  background: white;
+  color:black;
+}
+
+
+
+.popover {
+  position: absolute;
+  z-index: 100;
+}
+
+.centered {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  /* bring your own prefixes */
+  transform: translate(-50%, -50%);
+  color:white;
+  border-bottom:solid 5px #D7DF00;
+}
+
+
+
+/* Login */
+.login {
+	padding:40px 40px 10px 40px;
+	width:450px;
+}
+
+
+
+.login .form-control {
+    margin:8px 0 8px 0;
+    color: black;
+}
+
+
+.login .form-control:focus {
+  background-image: linear-gradient(#D7DF00, #D7DF00), linear-gradient(#d2d2d2, #d2d2d2);
+}
+/* END Login */
+
+
+.breadcrumb>li+li:before {
+    padding: 0 5px;
+    color: #ccc;
+    content: " ";
+}
+
+
+.sidebar-nav .navbar .navbar-collapse {
+    padding: 0;
+    max-height: none;
+  }
+  .sidebar-nav .navbar ul {
+    float: none;
+  }
+  .sidebar-nav .navbar ul:not {
+    display: block;
+  }
+  .sidebar-nav .navbar li {
+    float: none;
+    display: block;
+  }
+  .sidebar-nav .navbar li a {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+
+/* Dialogs */
+.dialog-header-error { 
+    background-color: #d2322d;
+    color: white; 
+}
+
+.dialog-header-error h4  { color: #ffffff; }
+
+
+.dialog-header-notify { background-color: #007fba; }
+.dialog-header-confirm { background-color: #007fba; }
+.dialog-header-error span, .dialog-header-error h4,
+.dialog-header-wait span, .dialog-header-wait h4,
+.dialog-header-confirm span, .dialog-header-confirm h4 { color: #ffffff; }
+/* END Dialogs */
+
+/* Colors */
+.white-background {
+	background: white;
+}
+
+.kpit-background {
+	background: #ffffff;
+}
+
+.kpit-yellow-background {
+	background: #D7DF00;
+	color: white;
+}
+
+.kpit-yellow-color {
+	color: #D7DF00;
+}
+.white-color {
+	color: white;
+}
+
+.black-color {
+	color: black;
+}
+/* END Colors */
+
+
+a, a:hover, a:focus {
+    color: #D7DF00;
+    cursor: pointer;
+}
+
+/* overrides from material design for checkboxes*/
+.checkbox input[type=checkbox]:checked + .checkbox-material .check:before, .checkbox-default input[type=checkbox]:checked + .checkbox-material .check:before {
+    color: #D7DF00;
+}  
+
+.togglebutton label input[type=checkbox]:checked + .toggle:after, .togglebutton-default label input[type=checkbox]:checked + .toggle:after {
+    background-color: #D7DF00;
+}
+
+
+/* overrides from material design for dropdown-menus used in navbars*/
+.navbar .navbar-form date-input  .dropdown-menu {
+	background: white;
+}
+
+.navbar .navbar-form .dropdown-menu {
+	background: #0089cd;
+}
+
+.navbar .navbar-form .dropdown-menu li > a {
+	color: white;
+}
+
+.navbar .navbar-form .dropdown-menu li > a.hover {
+	color: #D7DF00;
+}
+
+.navbar.navbar .dropdown-menu li > a:hover, .navbar-default.navbar .dropdown-menu li > a:hover, .navbar.navbar .dropdown-menu li > a:focus, .navbar-default.navbar .dropdown-menu li > a:focus {
+    color: black;
+}
+
+/* overrides from material design for form-control used in navbars*/
+.navbar .navbar-form .form-control {
+    border-color: inherit;
+    color: black;
+    margin:8px 0 8px 0;
+}
+.navbar .navbar-form .form-control .ng-pristine {
+	color: #D7DF00;
+}
+.navbar .navbar-form .form-control .ng-dirty {
+	color: white;
+}
+
+.navbar .navbar-form .form-control:focus {
+  background-image: linear-gradient(#D7DF00, #D7DF00), linear-gradient(#d2d2d2, #d2d2d2);
+}
+
+.navbar .navbar-form .form-control-wrapper .floating-label {
+  color: #607D8B;
+}
+  
+.navbar .navbar-form .form-control:focus ~ .floating-label {
+  color: #607D8B;
+}
+
+.icon-bar {
+	color: #000000;
+}  
+/* overrides from material design for form-control used in panel bodies*/
+.panel-body .form-control {
+    border-color: inherit;
+    color: black;
+    margin:8px 0 8px 0;
+}
+
+.panel-body .form-control .ng-pristine {
+	color: #D7DF00;
+}
+
+.panel-body .form-control .ng-dirty {
+	color: white;
+}
+
+.panel-body .form-control:focus {
+  background-image: linear-gradient(#D7DF00, #D7DF00), linear-gradient(#d2d2d2, #d2d2d2);
+}
+
+.panel-body .form-control-wrapper .floating-label {
+  color: #D7DF00;
+}
+  
+.panel-body .form-control:focus ~ .floating-label {
+  color: #D7DF00;
+}
+/* end overrides from material design */
+
+
+
+.navbar.navbar, .navbar-default.navbar {
+    background-color: white;
+    color: rgba(255, 255, 255, 0.84);
+}
+
+.footer {
+    background-color:#D7DF00;
+	bottom:0;
+  	position:fixed;
+    padding:0px;
+    width:100%;
+    color:black;
+    padding: 5px 5px 5px 5px;
+    z-index: 1;
+}
+
+.menu {
+  list-style: none;
+  border-bottom: 0.1em solid black;
+  margin-bottom: 2em;
+  padding: 0 0 0.5em;
+}
+
+.menu:before {
+  content: "[";
+}
+
+.menu:after {
+  content: "]";
+}
+
+.menu > li {
+  display: inline;
+}
+
+.menu > li:before {
+  content: "|";
+  padding-right: 0.3em;
+}
+
+.menu > li:nth-child(1):before {
+  content: "";
+  padding: 0;
+}
+
+
+/**
+ * Progress bar for file upload
+ */
+form .progress {
+    line-height: 30px;
+}
+
+.progress {
+    
+    display: inline-block;
+    width: 100%;
+    border: solid 1px black;
+    height: 30px;
+    
+}
+
+.progress div {
+    background: #D7DF00;
+    width: 0;
+    height: 50px;
+    line-height: 30px;
+    padding-left: 10px;
+    font-style: italic;    
+}
+
+/* FEATURE MATIRX */
+.profile_matrix_row {
+    width: auto;
+    padding: 1px;
+    height: auto;
+    display: table;
+    margin-right: 10px;
+    position:absolute; 
+    left:0px
+}
+
+.profile_matrix_feature {
+    height: 60px;
+    width: 250px;
+    float: left;
+    margin: 0 2px 0 0;
+    text-align: center;
+    color: white; 
+    line-height: 30px;
+}
+
+.profile_matrix_version {
+    height: 60px;
+    width: 100px;
+    float: left;
+    margin: 0 2px 0 0;
+    text-align: center;
+    color: white; 
+    line-height: 60px;
+    overflow:auto;
+    background-color: #0089cd;
+}
+
+/* LICENSE MATIRX */
+.license_matrix_row {
+    width: auto;
+    padding: 1px;
+    height: auto;
+    display: table;
+    margin-right: 10px;
+    
+    left:0px
+}
+
+
+.licenseheader_top {
+    height: 30px;
+    width: 250px;
+    float: left;
+    margin: 1px 1px 0 0;
+    text-align: center;
+    color: white; 
+    line-height: 30px;
+}
+              
+ 
+ 
+.licenseheader_side {
+    height: 60px;
+    width: 250px;
+    float: left;
+    margin: 1px 1px 0 0;
+    text-align: center;
+    color: white; 
+    line-height: 60px;
+}
+
+.licenseheader_corner {
+    height: 30px;
+    width: 250px;
+    float: left;
+    margin: 1px 1px 0 0;
+    text-align: center;
+    color: white; 
+    line-height: 30px;
+}
+
+.license {
+    height: 60px;
+    width: 250px;
+    float: left;
+    margin: 1px 1px 0 0;
+    text-align: center;
+    color: black; 
+    line-height: 30px;
+}
+
+.floatinglicenseheader_side {
+    height: 105px;
+    width: 250px;
+    float: left;
+    margin: 1px 1px 0 0;
+    text-align: center;
+    color: white; 
+    line-height: 90px;
+}
+
+
+
+.floatinglicense {
+    height: 105px;
+    width: 250px;
+    float: left;
+    margin: 1px 1px 0 0;
+    text-align: center;
+    color: black; 
+    overflow:auto;
+    padding-top: 10px;
+}
+        
+
+/**       .license:hover {
+            background-color: darkgray;
+            color: white;
+        }
+**/
+    .access_level_font_color {
+        color:  #D7DF00;
+    }
+
+   .access_level_color {
+        background-color:  #D7DF00;
+        color: black;
+        min-width: 150px
+    }
+
+    .feature_version_font_color {
+        color:  #D7DF00;
+    }
+
+    .feature_version_color {
+        background-color:  #D7DF00;
+        color: black;
+        min-width: 150px
+    }
+
+
+   .row_unselected {
+        background-color: #607D8B;
+        color: white;
+    }
+    
+    .row_selected {
+        background-color: #03a9f4;
+    }
+
+   .license_expired {
+        background-color: #9E9E9E;
+    }
+
+   .license_unselected {
+        background-color: #D7DF00;
+    }
+    
+    .license_selected {
+        background-color: #FF8434;
+   
+    }
+/* /LICENSE MATIRX */    
+    
+
+/* Tree classes */
+
+.angular-ui-tree-empty{
+    border: none;
+    min-height: 0;
+    background-color: 0;
+    background-image: 0;
+    background-image: 0;
+    background-image: 0;
+    background-size: 0;
+    background-position: 0;	
+}
+
+.ui-tree {
+    position:relative;
+    max-height:600px; 
+    overflow:auto; 
+    padding:20px
+}
+
+.angular-ui-tree-handle {
+    color: #7c9eb2;
+    padding: 0px 10px;
+	font-size: 12px;
+	font-stretch: normal;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: 300;
+    color: #555;
+    cursor: auto;
+}
+
+.tree-node-color {
+    color: black;
+    padding: 2px;
+}
+
+
+.tree-node-color-selected {
+    color: black;
+    background: #BDD9E6;
+    border: solid 1px #BDD9E6;
+    padding: 2px;
+    
+}
+
+.tree-node-color-active {
+    color: black;
+    background: #CFEBF9;
+    border: solid 1px #BDD9E6;
+    padding: 2px;
+    
+}
+
+.tree-node-color-match-filter {
+    color: #F44336;
+    padding: 2px;
+}
+
+
+.tree-node-content {
+    height: 20px;
+    line-height: 20px;
+    margin-bottom:10px;
+}
+
+
+.angular-ui-tree-nodes .angular-ui-tree-nodes {
+    padding-left: 35px;
+}
+
+.angular-ui-tree-placeholder {
+    background: #f0f9ff;
+    border: 2px dashed #bed2db;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+tr.angular-ui-tree-empty {
+    height:100px
+}
+
+.group-title {
+    background-color: #687074 !important;
+    color: #FFF !important;
+}
+
+
+/* --- Tree --- */
+
+.group-tree-background {
+	background: #2E5061;
+}
+
+.group-tree-background-active {
+	background: #D7DF00;
+}
+
+.tree-node-features {
+	background:  white;
+	color:black;
+}
+
+.tree-node-features-disabled {
+	background:  #9e9e9e;
+}
+
+.tree-node-features-edit {
+    background: #0089cd;
+}
+
+.tree-handle-features {
+    padding: 30px;
+    background: #428bca;
+    color: #FFF;
+    margin-right: 10px;
+}
+
+.tree-node-features-content-root {
+    margin-bottom:10px;
+}
+.tree-node-features-content {
+    margin-bottom:10px;
+    vertical-align: middle;
+}
+
+
+.nodrop {
+    background-color: #f2dede;
+}
+
+
+.tree-handle {
+    padding: 10px;
+    background: #428bca;
+    color: #FFF;
+    margin-right: 10px;
+}
+
+.form-control-wrapper .floating-label {
+	font-size:13px;
+}
+ button.dropdown-toggle.btn.btn-info {
+     padding:6px 27px 6px 27px; 
+	text-align:center;
+	overflow:hidden;
+} 
+
+/* Overrides to style modal dialog */
+.label-success {
+    background-color: #D7DF00;
+}               
+
+.modal-header-kpit {
+    background-color: #D7DF00;
+    border-bottom: none;
+    padding-top: 2px;
+    padding-right: 24px;
+    padding-bottom: 10px;
+    padding-left: 24px;
+    color:black;    
+
+}
+
+.modal-content .modal-footer-kpit {
+    background: #D7DF00;
+    padding:10px;
+}
+
+.modal-content .modal-body {
+	padding-top:16px;
+}
+form.navbar-form.navbar-right {
+	margin:2px 0 0 0;
+}
+.navbar-collapse {
+    padding:0px 2px 0px 5px; 
+}
+button.btn.btn-sm.btn-info.pull-right {
+	padding: 5px 15px;
+	}
+@media screen and (max-width:1900px) {
+	div.pull-left.affix {
+		width: 15.3333%;
+	}
+	div.form-control-wrapper {
+		width: 100%;
+		overflow: hidden;
+	}
+	div.form-group-kpit {
+	    width:95%;
+	}
+	form.navbar-form.navbar-left {
+		width: 70%;
+		text-align: right;
+	}
+	div.navbar-collapse.collapse.navbar-responsive-collapse-filter {
+		width: 100%;
+	}
+	.navbar .navbar-form .form-control {
+		margin: 2px 0 2px 0;
+	}	
+}
+
+@media screen and (max-width:1310px) {
+	 button.dropdown-toggle.btn.btn-info {
+	 padding:6px 27px 6px 27px; 
+	}
+} 
+ @media screen and (min-width:1085px) and (max-width:1335px) {
+	 button.dropdown-toggle.btn.btn-info {
+	 padding:6px 15px 6px 15px; 
+	}
+}
+ 
+@media screen and (max-width:1136px) {
+	div.a {
+		width: 105%;
+	}
+	button.dropdown-toggle.btn.btn-info {
+	 padding:6px 10px 6px 10px; 
+	}
+}
+
+@media screen and (min-width:992px) and (max-width:1085px) {
+	div.a {
+		width: 116%;
+		text-align: left;
+	}
+	div.list-group-item {
+		padding: 0px;
+		font-size: 11px;
+	}
+	button.dropdown-toggle.btn.btn-info {
+	 padding:6px 6px 6px 6px; 
+	}
+}
+
+@media screen and (min-width:767px) and (max-width:992px) {
+	div.a {
+		width: 116%;
+		text-align: left;
+	}
+	a.link-tab-kpit {
+        font-size: 12px;
+        margin-left: 9px !important;         
+    }
+    
+    .a{
+        text-align: left;
+        width: 65% !important;
+    }
+    .nav li a{
+        padding: 16px 3px !important;        
+    }
+
+    .nav-links{
+        width: 65% !important;
+    }
+
+    .nav-icons{
+        margin: 2px 0 0 0 !important;
+        padding-top: 0 !important;
+    }
+
+    .user-licenese-container .mainarea-index{
+        display: flex;
+        justify-content: center;
+    }
+    
+    .left-filter{
+        width: 20% !important;
+    }
+
+    .user-groups-container{
+        width: 60% !important;
+        left: 170px;
+    }
+
+    .user-licenese-container .mainarea-index .list-group{
+        width: 60%;
+        margin-left: 38px;
+    }
+
+    .user-license-actions{
+        bottom: 370px;
+    }
+
+    #settingsDropDown a{
+        padding: 4px 8px 4px 4px !important;
+    }
+
+    #importLicenseRequestButton{
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+    #importGdprConsentDiv{
+        margin: -5px 10px 0 0 !important;
+    }
+    .custom-panel-body{
+        padding: 15px 2px;
+    }
+    #collapsePresentation .input-group button, #collapseLicenses .input-group button, .floating-configs-button{
+        min-width: 125px !important;
+        padding-left: 5px !important;
+        padding-right: 5px !important;
+        margin-right: 1px;
+        margin-left: 1px;        
+    }
+    #extendLicenseFormID, #expiringLicensFormID{
+        width: 100% !important;
+        height: 100% !important;
+    }
+    .list-group-item{
+        z-index: 1;
+    }
+    #collapseLicenses .input-group button{
+        min-width: 70px !important;
+    }
+    .user-license-actions{
+        left: 637px;
+        top: 72px;        
+    }
+    /*For tool tips*/
+    .tooltip{
+        left: 5% !important;
+        width: 90% ;
+    }
+    .tooltip-inner div:first-child{
+        width: 100% !important;
+    }
+    /*For notification pop-up*/
+    .notifications-container{
+        width: 50% !important;
+    }
+
+	button.dropdown-toggle.btn.btn-info {
+	padding:6px 5px 6px 5px; 
+	}
+}
+
+@media screen and (max-width:870px) {
+	a.link-tab-kpit {
+		padding: 0px;
+	}
+}
+
+@media screen and (max-width:991px) {
+    /* div.affix.pull-right {
+        position: relative;
+    } */
+    div.navbar-collapse.navbar-responsive-collapse-filter.collapse.in {
+        width: 100%;
+    }
+    .licenses-type{
+        display: flex;
+        justify-content: center;
+    }
+    .licenses-type input{
+        margin: 0;
+    }
+    #licensesFilter form{
+        width: 205px;
+    }
+    .filter-panel{
+        width: 64%;
+        margin-left: 245px;
+    }
+}
+
+.user-license-filter-header{
+    display: none;
+}
+
+/* For mobile devices */
+@media only screen and (max-width: 767px){
+    .login{
+        padding: 16px 16px 4px 16px;
+        width: 328px;
+    }
+    .login form fieldset legend img{
+        margin-left: 75px !important;
+    }
+    .nav-links{
+        margin: 0;
+    }
+    .nav-links li{
+       display: block !important; 
+       text-align: left;
+    }
+    .nav-icons{
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        width: 100%;
+        padding: 0 0 3px 0 !important;
+        margin: 0 0 10px 0 !important;
+    }
+    /*For setting dropdown in navbar*/
+    #userSettingsMenuItem{
+        color: #333;
+    }
+    /*For gdpr-import file name in navbar*/
+    #file{
+        width: 100%;
+    }
+
+    .user-licenese-container{
+        display: block;
+        position: initial;
+    }
+    .left-filter{
+        width: 100% !important;
+        position: initial;
+    }
+    .left-filter-clear-all{
+        width: 90%;
+        margin-right: 25px;
+    }
+    .user-licenese-container .left-filter .navbar-responsive-collapse-filter form{
+        border-top: 0;
+        padding: 5px 26px;
+        border-bottom: 0;
+        margin-top: 0 !important;
+    }
+    #profileId .multiselect-parent button{
+        width: 120px;
+    }
+    #stdInputModifiedDate p ul.dropdown-menu, #stdInputCreatedDate p ul.dropdown-menu{
+        position: fixed;
+        width: 100%;
+        left: 0 !important;
+    }
+    /*For date pop-up*/
+    ul.uib-datepicker-popup{
+        left: -7% !important;
+        width: 114%;
+    }
+    ul.uib-datepicker-popup li div.uib-datepicker{
+        width: 100%;
+        overflow-x: auto;        
+    }
+
+    .list-group-item{
+        z-index: 1;
+    }
+    .multiselect-parent{
+        width: 95%;        
+    }    
+    .multiselect-parent button{
+        width: 100%;
+    }
+    #editExpiringFloatingLicenseConfigModalBody, #editExpiringLicenseModalBody, .edit-license-body{
+        padding: 0 !important;
+    }
+    #extendLicenseFormID, #expiringLicensFormID{
+        width: 100% !important;
+        height: 100% !important;
+    }
+    #deleteSelectedUserLicensesButton{
+        margin-left: 20px;
+        padding: 10px;
+    }
+    .user-license-filter-header{
+        display: block;
+        color: #000000 !important;
+        margin: 0;
+    }    
+    .user-licenese-container .left-filter .navbar-collapse h4{
+        display: none;
+    }
+    .user-licenese-container .left-filter nav .form-group-kpit{
+        max-width: 350px !important;
+    }
+    #editUserCtrl .modal-dialog{
+        width: 90%;
+    }
+    .user-groups-container{
+        position: initial;
+        width: 100% !important;
+        margin-top: 0 !important;         
+    }
+    .pagination-box{
+        margin: 0 !important;
+    }
+    .user-licenese-container .mainarea-index .list-group{
+        width: 100%;
+        max-height: 160px;
+        overflow-y: auto;
+        margin-top: 0 !important;
+    }
+    /* #navbar-user-group-tree{
+        height: 150px !important;
+    } */
+    .user-license-actions{
+        position: initial;
+        width: 100% !important;        
+    }
+    .user-license-actions .panel-group .panel-heading a{
+        padding: 20px;
+    }
+    .licenses-type{
+        display: flex;
+        justify-content: end;
+    }
+    .licenses-type input{
+        margin: 0;
+    }
+    #licensesFilter{
+        width: 200px;
+        background: white;
+    }
+    #licensesFilter form{
+        text-align: center;
+    }
+    .filter-panel {
+        width: 100%;
+        margin-left: 5px;
+    }
+    /*For notification pop-up*/
+    .notifications-container{
+        width: 70% !important;
+    }
+    .tooltip{
+        left: 2% !important;
+        width: 95% ;
+    }
+    .tooltip-inner div:first-child{
+        width: 100% !important;
+    }
+}
+
+a:hover {
+	 text-decoration:none;
+}
+/* css to create a division between default and custom checkout times in FL dialog */
+.floatingCheckoutTimeSection {
+	border-bottom-style: dashed;
+	border-width: 1px;
+	margin-top: 5px;
+	margin-bottom: 5px;
+}
+
+.notificationIcon {
+	background-color: #D7DF00;
+	margin-left: 343px;
+	height: 100%;
+}
+
+.link-tab-kpit {
+    padding: 0px 9px 0px 9px;
+    font-size: 15px;
+    /* width: 20px;
+    height: 20px;  */
+    position: relative;
+    line-height: 1.42857143;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.label, .form-group-kpit {
+    color: black;
+}
+
+.labelSettings {
+	color: black;
+}
+
+ .check-disabled-true {
+   color: gray
+}
+
+.check-disabled-false {
+   color: black
+}
+
+.multiselect-parent .dropdown-multiselect {
+    color: white; /* White text */
+    padding: 10px 24px; /* Some padding */
+    cursor: pointer; /* Pointer/hand icon */
+    float: left; /* Float the buttons side by side */
+}
+
+.multiselect-parent .dropdown-menu {
+    color: white; /* White text */
+    padding: 10px 24px; /* Some padding */
+    cursor: pointer; /* Pointer/hand icon */
+    float: left; /* Float the buttons side by side */
+}
+
+
+.panel-heading {
+	padding: 0;
+	border: 0;
+}
+
+.panel-title>a, .panel-title>a:active {
+	display: block;
+	padding: 15px;
+	color: #555;
+	font-size: 12px;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	word-spacing: 3px;
+	text-decoration: none;
+}
+
+.panel-heading  a:before {
+	font-family: 'Glyphicons Halflings';
+	content: "\e114";
+	float: right;
+	transition: all 0.5s;
+}
+
+.panel-heading.active a:before {
+	-webkit-transform: rotate(180deg);
+	-moz-transform: rotate(180deg);
+	transform: rotate(180deg);
+}
+
+.nav-links {
+    width: 80%;
+    text-align: center;
+  }
+
+.nav-icons{
+    display: flex;
+    flex-direction: row-reverse;    
+    text-align: right;
+    margin: 2px 3px 0 0;
+    padding-top: 2px;
+    padding-right: 15px;
+}
+
+.nav-links li,.nav-icons li {
+    float: none;
+    display: inline-block;
+  }
+
+.div-border {
+	border-style: solid;
+  	border-width: medium;
+}
+
+.licenseRequestHistoryTable {
+	overflow-x: scroll;
+	width: 100%;
+}
+
+.hardwreIdTable{
+    overflow-y: auto;
+    max-height:320px;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.wfd {
+    width: 100%;
+}
+
+button[disabled], html input[disabled] {
+    cursor: not-allowed;
+    opacity: .65;
+}
+
+.fs-m {
+    font-size:13px;
+}

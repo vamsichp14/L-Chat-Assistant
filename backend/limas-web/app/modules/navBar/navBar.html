@@ -1,0 +1,129 @@
+<div ng-include="'modules/navBar/updatedCustomerLicense/updatedCustomerLicenseDialog.html'"></div>
+<div ng-include="'modules/navBar/userSettings/userSettingsDialog.html'"></div>
+<div ng-include="'modules/navBar/applicationSettings/applicationSettingsDialog.html'"></div>
+<div ng-include="'modules/help/limasHelpDialog.html'"></div>
+
+
+<!-- NAVIGATION -->
+<nav ng-controller="navBarCtrl"  class="navbar navbar-default navbar-fixed-top kpit-background"  role="navigation">
+
+
+    <!-- Brand and toggle get grouped for better mobile display -->
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-toggle">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" style="font-size:45px; color:white; cursor:default;">
+      	<img src="logo.png" height="75" width="75" style="margin-top: -20px;"/>
+      </a>
+    </div>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div class="navbar-collapse collapse navbar-responsive-collapse" id="navbar-toggle">
+
+      <ul class="nav navbar-left navbar-nav nav-links">
+        <li> <a id="dashbaord"         ng-show="isSuperuserLoggedIn()" ng-style="getButtonStyle('/dashboard')"  class="link-tab-kpit" style="background-color: white; margin-left: 10px;" ng-href="#/dashboard" >Dashboard</a> </li>
+        <li> <a id="reports"           ng-show="isSuperuserLoggedIn()" ng-style="getButtonStyle('/reports')"  class="link-tab-kpit" style="background-color: white; margin-left: 10px;" ng-href="#/reports" >Reports</a> </li>
+        <li> <a id="userLicenses"      ng-show="isSuperuserLoggedIn()" ng-style="getButtonStyle('/userLicenses')"  class="link-tab-kpit" style="background-color: white; margin-left: 10px;" ng-href="#/userLicenses">User Licenses</a> </li>
+        <li> <a id="floatingLicenses"  ng-show="isSuperuserLoggedIn()" ng-style="getButtonStyle('/floatingLicenses')"  class="link-tab-kpit" style="background-color: white; margin-left: 10px;" ng-href="#/floatingLicenses">Floating License Configurations</a> </li>
+        <li> <a id="standardLicenses"  ng-show="isSuperuserLoggedIn() && !isLicensingServer && fullLicenseServer " ng-style="getButtonStyle('/standardLicenses')"  class="link-tab-kpit" style="background-color: white; margin-left: 10px;" ng-href="#/standardLicenses">Standard License Configurations</a> </li>
+        <li> <a id="profiles"          ng-show="isAdminLoggedIn()"     ng-style="getButtonStyle('/profiles')"  class="link-tab-kpit" style="background-color: white;" ng-href="#/profiles">Profiles</a> </li>
+        <li> <a id="features"          ng-show="isAdminLoggedIn()"     ng-style="getButtonStyle('/features')"  class="link-tab-kpit" style="background-color: white; margin-left: 10px;" ng-href="#/features">Features and Updates</a> </li>
+        <li> <a id="systemUsers"       ng-show="isAdminLoggedIn()"     ng-style="getButtonStyle('/systemUsers')" class="link-tab-kpit" style="background-color: white; margin-left: 10px;" ng-href="#/systemUsers">System Users</a> </li>
+        <li> <a id="userGroups"        ng-show="isAdminLoggedIn()"     ng-style="getButtonStyle('/userGroups')" class="link-tab-kpit" style="background-color: white; margin-left: 10px;" ng-href="#/userGroups">User Groups</a> </li>
+        <li> <a id="serverLicensing"   ng-show="isAdminLoggedIn() && isLicensingServer" ng-style="getButtonStyle('/serverLicensing')" class="link-tab-kpit" style="background-color: white; margin-left: 10px;" ng-href="#/serverLicensing">Server Licensing</a> </li>
+      </ul> 
+    
+      <ul class="nav navbar-nav navbar-right nav-icons">
+          <li>
+            <div id="logoutDiv" class=" pull-right" style="margin:10px 0 0 0;padding:0px">
+              <a id="logoutButtonId" ng-click="logout()">
+                  <i class="fa fa-power-off fa-2x"></i>
+              </a>
+            </div>
+        </li>
+        
+        <li>
+           <div id="helpDiv" class=" pull-right" style="margin:10px 10px 0 0; padding-left: 0px">
+              <a data-toggle="modal" data-target="#limasHelpCtrl" data-toggle="tooltip" data-placement="bottom" title="Show application help">
+                <i class="fa fa-question-circle fa-2x"></i>
+              </a>
+          </div>
+        </li>
+        
+        <li>
+          <div id="settingsDropDown" class="btn-group" style="margin:10px 10px 0 0; ">
+            <a href="bootstrap-elements.html" data-target="#" class="btn btn-info dropdown-toggle" 
+                  data-toggle="dropdown" data-toggle="tooltip" data-placement="bottom" title="Application settings"
+                  style="padding: 4px 8px 4px 4px;">
+                  <i class="fa fa-wrench fa-fw"></i><i class="fa fa-caret-down"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li ><a id="userSettingsMenuItem" data-toggle="modal" data-target="#userSettingsCtrl">User settings</a>
+              <li ng-show="isAdminLoggedIn()"><a id="applicationSettingsMenuItem" data-toggle="modal" data-target="#applicationSettingsCtrl">Application settings</a></li>
+            </ul>
+           </div>
+        </li>
+          
+        <li>
+        <div id="importUpdatedCustomerLicenseDiv" class=" pull-right"  ng-show="isAdminLoggedIn() && !isLicensingServer" class="navbar-form navbar-right" style="margin:10px 10px 0 0;">
+          <a id="importUpdatedCustomerLicenseButton" class="pull-right" 
+            data-toggle="modal" data-target="#updatedCustomerLicenseCtrl"  
+            data-toggle="tooltip" data-placement="bottom" title="import updated coustomer license from file">
+            <i class="fa fa-download fa-2x"></i>
+          </a>
+        </div>
+        </li>
+        
+         <li>
+      	<div id="importLicenseDiv" class=" pull-right"  ng-show="isActive('/dashboard')" class="navbar-form navbar-right" style="margin:10px 10px 0 0;">
+            <a id="importLicenseRequestButton" class="pull-right" 
+              data-toggle="modal" data-target="#newLicenseCtrl"  
+              data-toggle="tooltip" data-placement="bottom" title="Import license request from file">
+              <i class="fa fa-download fa-2x"></i>
+            </a>
+          </div>
+        </li>
+       
+        <li>
+          <div id="importGdprConsentDiv" class=" pull-right"  ng-show="isActive('/userLicenses')" class="navbar-form navbar-right" style="margin:10px 10px 0 0;">
+            <a id="importGdprConsentFileButton" class="pull-right" 
+              data-toggle="modal" data-target="#gdprImportCtrl"  
+              data-toggle="tooltip" data-placement="bottom" title="Import GdprConsent from file">
+              <i class="fa fa-download fa-2x"></i>
+            </a>
+          </div>
+        </li>
+
+      </ul>
+
+
+	<div>
+		  
+	</div>	
+	
+
+
+
+
+      
+      
+    </div><!-- /.navbar-collapse -->
+
+<!-- /User Group sheet (collapseable) -->
+
+</nav>
+<!-- /NAVIGATION -->
+
+ <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+      
+      
+  </script> 

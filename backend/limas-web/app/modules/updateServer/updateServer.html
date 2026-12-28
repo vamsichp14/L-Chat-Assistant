@@ -1,0 +1,24 @@
+
+<div ng-controller="updateServerCtrl" style="background-color: white; height: 700px;">
+	
+	<form class="form-horizontal" name="updatesForm" novalidate>
+		<fieldset>
+	
+		   			    
+	   
+	<validated-input id="featureId" type="text" form="updatesForm" model-element="featureId" label="Feature Id"></validated-input>
+	<validated-input id="featureVersion" type="text" form="updatesForm" model-element="featureVersion" label="Feature Version"></validated-input>
+	
+	</fieldset>
+	<div class="row-content" style="position: relative; float:right; margin-right:40px;">
+	<button type="button" class="btn btn-info"
+		ng-click="getUpdates()">Get Updates</button>
+	</div>
+	<div style="margin-top: 150px;width: auto;text-align: justify;">
+		<a href="{{
+				downloadUrl }}" id="downloadUrl" style="margin-left: 20px; color: black;font-size: 15px;"
+			data-toggle="tooltip" data-placement="bottom" [target]="_blank">{{
+				downloadUrl }}</a>
+	</div>
+</form>
+</div>

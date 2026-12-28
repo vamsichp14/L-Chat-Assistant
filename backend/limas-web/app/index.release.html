@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--[if lt IE 7]>      <html lang="en" ng-app="limasApp" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html lang="en" ng-app="limasApp" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html lang="en" ng-app="limasApp" class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html lang="en" ng-app="limasApp" class="no-js"> <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>LIMAS - License Manager</title>
+  <meta name="description" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+ 
+  <link rel="stylesheet" href="public/css/normalize.css">
+  <link rel="stylesheet" href="public/css/main.css">
+  <link rel="stylesheet" href="public/css/bootstrap.min.css">
+  
+    <!-- Include roboto.css to use the Roboto web font, material.css to include the theme and ripples.css to style the ripple effect -->
+   <link href="public/css/roboto.min.css" rel="stylesheet">
+   <link href="public/css/material-fullpalette.min.css" rel="stylesheet">
+   <link href="public/css/ripples.min.css" rel="stylesheet">
+   
+   <link href="public/css/angular-ui-tree.min.css" rel="stylesheet" >
+   <link href="public/css/treeGrid.css" rel="stylesheet">     
+  <link rel="stylesheet" href="public/css/font-awesome.min.css">
+  
+  <link rel="stylesheet" type="text/css" href="public/css/rzslider.min.css"/>
+  
+    <link rel="stylesheet" href="fixed/ngNotificationsBar.min.css" />
+
+  <link rel="stylesheet" href="app.css">
+
+</head>
+<body ng-cloak>
+
+  <!--[if lt IE 7]>
+      <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+  <![endif]-->
+
+
+<div ng-if="!isResetPasswordEnable">
+<div ng-controller="loginCtrl" ng-switch="limasState" >
+	  <div ng-switch-when="0" class="centered white-background">
+	  </div>
+	  <div ng-switch-when="1" class="centered white-background"  style="width:80%; padding:20px;">
+        <div ng-include="'modules/dbConfig/dbConfig.html'"></div>
+      </div>
+	  <div ng-switch-when="2" class="centered kpit-background" style="width:80%; padding:20px;">
+        <div ng-include="'modules/licensedServerConfig/licensedServerConfig.html'"></div>
+      </div>
+      <div ng-switch-when="3" class="centered kpit-background">
+        <div ng-include="'modules/login/login.html'"></div>
+      </div>
+      <div ng-switch-when="4">
+		<!-- NAVIGATION -->
+		<div ng-include="'modules/navBar/navBar.html'" ></div>
+		<!-- /NAVIGATION -->
+		
+		<!-- MAIN CONTAINER -->
+		<div  class="container" style="width:100%; padding-left: 0px;">
+			
+			<div style="margin-top:70px; margin-bottom:25px" ng-view></div>
+				
+			 <footer ng-controller="navBarCtrl" class="footer">
+			 	<div class="row" >
+			 		<div class="col-md-2">
+		        		<p style="margin:0"><i class="fa fa-copyright"></i> KPIT 2018-2021</p>
+		        	</div>
+		        	<div class="col-md-10">
+ 	        			<span class="pull-right">Version {{version}}</span>	
+		        	</div>
+		        </div>
+		    </footer>
+		
+		</div>
+		<!-- /MAIN CONTAINER -->
+      </div>
+    </div>
+</div>
+	<!-- reset Password View start -->
+
+	<div ng-controller="resetPasswordCtrl" ng-if="isResetPasswordEnable">
+
+		<!--     MAIN CONTAINER -->
+		<div class="container" style="width: 100%; padding-left: 0px;">
+			<div class="col-md-1"></div>
+			<div class="col-md-2 col-sm-4"
+				ng-include="'modules/resetPassword/resetPassword.html'"
+				style="width: 32%;"></div>
+			<footer ng-controller="navBarCtrl" class="footer">
+				<div class="row">
+					<div class="col-md-2">
+						<p style="margin: 0">
+							<i class="fa fa-copyright"></i> KPIT 2018-2021
+						</p>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<!-- reset Password View End -->
+
+	<notifications-bar class="notifications" closeIcon="fa fa-check notificationIcon" style="z-index:2000; margin:-50px; position: relative"></notifications-bar>
+
+  <!-- In production use:
+  <script src="//ajax.googleapis.com/ajax/libs/angularjs/x.x.x/angular.min.js"></script>
+  -->
+  
+  <script src="3rdparty/sugar.js"></script>
+  <script src="3rdparty/date.js"></script>
+  <script src="3rdparty/xml2json.min.js"></script>
+
+ <script src="public/js/modernizr-2.8.3.min.js"></script>
+ <script src="public/js/lodash.min.js"></script>
+  <script src="public/js/jquery.min.js"></script>
+   <script src="public/js/underscore-min.js"></script>
+   <script src="public/js/json2.js"></script>
+   
+   	<!-- Load environment variables -->
+  <script src="config/env.js"></script>   
+   
+  <script src="public/js/bootstrap.min.js"></script>
+  <script src="public/js/angular.min.js"></script>
+  <script src="public/js/angular-animate.min.js"></script>
+  <script src="public/js/angular-resource.min.js"></script>
+  <script src="public/js/angular-cookies.min.js"></script>
+  <script src="public/js/angular-translate.min.js"></script>
+  <script src="public/js/angular-sanitize.min.js"></script>  
+  <script src="public/js/angular-messages.min.js"></script>
+  <script src="public/js/angular-route.min.js"></script>
+  <script src="public/js/angular-idle.min.js"></script>
+  <script src="public/js/xlsx.full.min.js"></script>
+
+  <script src="public/js/sha256.min.js"></script>
+  
+    <script type="text/javascript" src="fixed/angularjs-dropdown-multiselect.min.js"></script>
+
+  
+  <!-- jquery-bootstrap-modal-steps -->
+  <script src="public/js/ripples.min.js"></script>
+  <script src="public/js/material.min.js"></script>
+  <script src="public/js/jquery-bootstrap-modal-steps.min.js"></script>
+  
+
+  
+  <script type="text/javascript" src="public/js/ui-bootstrap-tpls.min.js"></script>
+  
+  <script type="text/javascript" src="public/js/angular-ui-tree.min.js"></script>
+
+  <script src="public/js/dialogs-default-translations.min.js"></script>
+  <script src="public/js/dialogs.min.js"></script>
+  
+  <script src="public/js/ng-file-upload.min.js"></script>
+  <script src="public/js/tree-grid-directive.js"></script>
+    
+  <script src="public/js/dirPagination.js"></script>
+  
+  <script src="public/js/rzslider.min.js"></script>
+  <script src="public/js/ngNotificationsBar.min.js"></script>
+
+  <script src="js/model.min.js"></script>
+   <script src="js/limas.min.js"></script>
+  <script src="js/services.min.js"></script>
+  <script src="js/directives.min.js"></script>
+   <script src="js/dashboard.min.js"></script>
+   <script src="js/navBar.min.js"></script>
+   <script src="js/userLicenses.min.js"></script>
+   <script src="js/floatingLicenses.min.js"></script>
+   <script src="js/standardLicenses.min.js"></script>
+   <script src="js/systemUsers.min.js"></script>
+   <script src="js/features.min.js"></script>
+   <script src="js/profiles.min.js"></script>
+   <script src="js/userGroups.min.js"></script>
+   <script src="js/serverLicensing.min.js"></script>
+   <script src="js/reports.min.js"></script>
+   <script src="js/resetPassword.min.js"></script>  
+  <!--  
+   <script src="licensedServerConfig.min.js"></script>  
+	<script src="licensesBaseController.min.js"></script>  
+	<script src="login.min.js"></script>  
+  --> 
+  <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+      
+      
+  </script>  
+  
+ 
+</body>
+</html>

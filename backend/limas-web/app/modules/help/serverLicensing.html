@@ -1,0 +1,85 @@
+<a data-toggle="collapse"
+   data-target="#specificHelpServerLicensing">
+		<h3>Server Licensing</h3>
+</a>
+<div id="#specificHelpServerLicensing" class="row collapse in" style="margin-left:5px; margin-top:10px">
+	<h4>Overview</h4>
+	<blockquote>
+		<small>The 'Server Licensing' page is used to defined server licenses per customer. A server license is of one of the following types:
+			<ul>
+			<li>Standard: all LIMAS features available</li>
+			<li>Full License: LIMAS features limited to the Superuser views e.g. no administrator tasks are allowed. A customer has to be defined
+				with a user group and floating licenses. The customer server will be setup with the group, floating licenses and the 
+				corresponding profiles/features.
+			</li>
+			<li>Hybrid: All LIMAS features available with a predefined set of floating licenses/profiles/features which are read-only.</li>
+			</usl>
+		</small>
+	</blockquote>
+	
+		<h4>Content</h4>
+	<blockquote>
+		<small>Shows all customers with their groups and floating licenses. A customer is presented in 2 sections: customer details and user group with
+		floating licenses:</small>
+		<h5>Customer details</h5>
+		<small>This section lists the customer name, the server type, server hardware id and the assigned system user.
+		</small>
+		<small>
+		Customer details can be edited usein the pencil button on the rith side of the section.
+		</small>
+
+		<h5>User group</h5>
+		<small>This section lists the user group name and the floating licenses. The licenses are organized in a table with a column for each assigned Profile. 
+		A floating license shows the Profile role, number of floating licenses, max. checkout time, expiration
+		and maintenance date. Expired licenses are shown in grey color - active ons in blue color.
+		</small>
+		<small>Only selected licenses can be edited (e.g. prolong expiration - see section Action for more details). A selected license
+		is marked with orange color. To select a license, either click on the license or click on the table column.
+		Click on the corner element of the tab le to select all licenses of the group.
+		</small>
+		
+		<small>
+		License details can be viewed by clicking in the 'i' button on the right side of a license. A tooltip pops up which shows
+		all the feature and feature versions which are part of the license.
+		</small>
+		
+		<small>
+		New licenses can be added by using the '+' button on the right side of the license section.
+		A wizard guides through the process of license creation.
+		</small>
+	</blockquote>
+ 			
+	<h4>Actions</h4>
+	<blockquote>
+		<h5>Add customer</h5>
+		<small>This action creates a new customer. A dialog pops up to enter the customer name, server hardware id and server type.
+		</small>
+		<h5>Toggle license matrix</h5>
+		<small>Reorganizes the license matrix by switching profiles between rows to columns</small>
+		<h5>Select all</h5>
+		<small>Selects all licenses which are currently visible i.e. which matches the current filter criterias. It is important
+		to note that a selected license is automatically deselected when the filter criterias changes and the license does no longer 
+		match the criterias.
+		</small>
+		<h5>Clear selections</h5>
+		<small>Deselects all licenses.
+		</small>
+		<h5>Prolong expiration date</h5>
+		<small>Expiration date can be set to a new date or prolonged for a number of days. Clicking on the apply button
+		affects all selected licenses. If the settings shall be valid for maintenance date, too, ensure to have the checkbox 
+		'synchronize with maintenance date' enabled.
+		</small>
+		<h5>Prolong maintenance date</h5>
+		<small>If checkbox 'synchronize with maintenance date' is not set, the maintenance date can be set to a new date or 
+		prolonged for a number of days. Clicking on the apply button
+		affects all selected licenses.
+		</small>
+		<h5>Number of licenses</h5>
+		<small>Modify the number of licenses granted to the group.
+		</small>
+		<h5>Max. checkout time</h5>
+		<small>Modify the maximum number of hours for which a user can checkout a license. This allows a user
+		to use a floating license offline for a specific period of time.
+		</small>				
+	</blockquote>
+</div>

@@ -1,0 +1,129 @@
+<a data-toggle="collapse"
+   data-target="#specificHelpUserLicenses">
+		<h3>User Licenses</h3>
+</a>
+<div id="#specificHelpUserLicenses" class="row collapse in" style="margin-left:5px; margin-top:10px">
+	<h4>Overview</h4>
+	<blockquote>
+		<small>
+		The 'User Licenses' page presents the users of the system with their user licenses. A user license is based
+		on a Profile and a Profile Role and has an expiration and maintenance date. A single license is always granted 
+		for only one computer identified by its hardware id.
+		</small>
+	</blockquote>	
+	
+	
+	<h4>User Group selection</h4>
+	<blockquote>
+		<small>The user groups shown in the content area depend on the currently active user group. 
+		The active user group can be selected in the top most section of the content area. 
+		Use the expand/collapse button to the right of the user group icon to show/hide the list of user groups groups. When closed, it
+		is possible to navigate through the user groups using the 'bread crump' next to the user group icon. 
+		</small>
+		<small>
+		Use the expand/collapse button to the left of each User Group name to show/hide the child groups. 
+		</small>		
+		<small>
+		When hovering over a User Group, the following actions are faded in: create new child group ('+' icon), edit user 
+		group (pencil icon).
+		 <br><cite >Note: deleting the root group is prohibited!</cite>
+		</small>
+		<small>
+		Use the search input field to filter user groups.	
+		</small>
+		<small>
+		Click on a user group to set it as the currently active one.
+		</small>
+		<small>
+		The path of the currently active user group is shown next to the group icon. You can set a new active user group by
+		clicking on one the path members. Navigation to a child group is possible by clikcing on the '>' icon on the right side of an
+		entry in the group path. This opens a dropdown menu which shows the child groups of the entry.
+		</small>
+		<br>
+		<small>
+		Select the 'Show subgroup users' checkbox to show not only the users in the current user group but also the users in all 
+		child groups.
+		</small>
+	</blockquote>
+	
+	
+	<h4>Content</h4>
+	<blockquote>
+		<small>Shows all users in the currently active user group. A user is presented in 2 sections: user details and
+		user licenses:</small>
+		<h5>User details</h5>
+		<small>By default this section lists the user name, company and mail address. Use the 'i' button next to the
+		user name to show more details of the user such as contact person or language. The icon on the left side of
+		the user name allows to enable or disable a user.</small>
+		<small>Use the pencil icon to edit the user or the trash icon to delete it.</small>
+		<br>
+		<small>The top line of the section shows the user group path in which the user is stored.</small>
+		
+		<h5>User licenses</h5>
+		<small>This section shows the licenses of a user. The licenses are organized in a matrix build by the user's hardware IDs
+		and assigned Profiles. A license is a combination of a Profile and a hardware ID. It shows the Profile role, expiration
+		and maintenance date. Expired licenses are shown in grey color - active ons in blue color.
+		</small>
+		<small>Only selected licenses can be edited (e.g. prolong expiration - see section Action for more details). A selected license
+		is marked with orange color. To select a license, either click on the license or click on the matrix borders.
+		A click on a Profile selects all licenses for that Profile. A click on a hardware ID selects all licenses for that id. Click on the
+		corner element to select all licenses of the user.
+		</small>
+		
+		<small>
+		License details can be viewed by clicking in the 'i' button on the right side of a license. A tooltip pops up which shows
+		all the feature and feature versions which are part of the license.
+		</small>
+
+		<small>
+		To download a user license, click on the download button on the right side of the section.
+		</small>
+		
+		<small>
+		New licenses can be added manually (instead of license requests) by using the '+' button on the right side of the license section.
+		A wizard guides through the process of license creation.
+		</small>
+		
+	</blockquote>
+			
+	<h4>Filters</h4>
+	<blockquote>	
+		<h5>User filters</h5>
+		<small>Selects users which matches the filter criterias: first name, last name, mail, company, contact person, language,
+		enabled/disabled status. 
+		</small>
+		<h5>User license filters</h5>
+		<small>Selects user licenses which matches the filter criterias: profiles, expiration date and maintenance date. 
+		</small>
+	</blockquote>
+ 			
+	<h4>User Actions</h4>
+	<blockquote>
+		<h5>Add User</h5>
+		<small>This action creates a new user. A dialog pops up to enter the user properties.</small>
+	</blockquote>
+	
+	<h4>Licenses Actions</h4>
+	<blockquote>
+		<h5>Toggle license matrix</h5>
+		<small>Reorganizes the license matrix by switching profiles and hardware IDs.</small>
+		<h5>Select all</h5>
+		<small>Selects all licenses which are currently visible i.e. which matches the current filter criterias. It is important
+		to note that a selected license is automatically deselected when the filter criterias changes and the license does no longer 
+		match the criterias.
+		</small>
+		<h5>Clear selections</h5>
+		<small>Deselects all licenses.
+		</small>
+		<h5>Prolong expiration date</h5>
+		<small>Expiration date can be set to a new date or prolonged for a number of days. Clicking on the apply button
+		affects all selected licenses. If the settings shall be valid for maintenance date, too, ensure to have the checkbox 
+		'synchronize with maintenance date' enabled.
+		</small>
+		<h5>Prolong maintenance date</h5>
+		<small>If checkbox 'synchronize with maintenance date' is not set, the maintenance date can be set to a new date or 
+		prolonged for a number of days. Clicking on the apply button
+		affects all selected licenses.
+		</small>
+	</blockquote>	
+</div>

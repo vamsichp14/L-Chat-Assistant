@@ -1,0 +1,136 @@
+<div class="modal fade" ng-controller="dashboardCtrl"  id="extendExpiringFLConfigCtrl" data-backdrop="static">
+    <div class="modal-dialog" style="width:85%">
+        <div class="modal-content">
+            <div class="modal-header-kpit">
+                <h4 class="modal-title">Extend expiring floating license configuration</h4>
+            </div>
+
+
+            <div  id="editExpiringFloatingLicenseConfigModalBody" class="modal-body" ng-click="showTooltip = false" ng-style="showTooltip && {'opacity':'0.5'}">
+				       <div class="row" style="padding:20px">	
+						<div class="col-md-6">
+							<form class="form-horizontal"  name="extendLicenseForm" id="extendLicenseFormID" 
+								style="background: #0089cd;  border-bottom: solid 10px #d7df00; color:white; padding: 10px; height: 425px; width: 500px;">
+								<fieldset>
+									<legend style="color:white">Floating license config details</legend>
+
+									<div class="form-group">
+										<label class="col-lg-3 control-label" style="color:white">eMail</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="licenseEmail" ng-model="licenseDetails.email" style="color:white">
+										</div>
+									</div>	
+
+									<div class="form-group">
+										<label for="inputGroup" class="col-lg-3 control-label" style="color:white">Group</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="licenseName" ng-model="licenseDetails.group" style="color:white">
+										</div>
+									</div>	
+									<div class="form-group">
+										<label for="inputSecondName" class="col-lg-3 control-label" style="color:white">Profile</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="licenseProfile" ng-model="licenseDetails.profile" style="color:white">
+										</div>
+									</div>	
+									<div class="form-group">
+										<label for="inputLocale" class="col-lg-3 control-label" style="color:white">Expiration Date</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="licenseExpirationDate" ng-model="licenseDetails.expirationDate" style="color:white">
+										</div>
+									</div>
+									<div class="form-group">
+										<label for="inputLocale" class="col-lg-3 control-label" style="color:white">Maintenance Date</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="licenseMaintenanceDate" ng-model="licenseDetails.maintenanceDate" style="color:white">
+										</div>
+									</div>									        							        
+								</fieldset>
+							</form>
+						</div>
+
+						<div class="col-md-6">	
+							<form  class="form-horizontal"  name="expiringLicensForm" id="expiringLicensFormID" 
+									style="background: #0089cd;  border-bottom: solid 10px #d7df00; color:white; padding: 10px; width: 500px;">
+								<fieldset>
+									<legend style="color:white">Extend expiration date</legend>
+									<div class="form-group">
+										<label class="col-lg-3 control-label" style="color:white">Expiration date</label>
+						            	<div class="col-lg-6">
+											<input type="date" class="fwd" id="inputExpirationDate" ng-model="expirationDate" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;">
+											<!-- <date-input id="inputExpirationDate" modelelement="expirationDate" btncolor="black" style="color:white"> -->
+						            	</div>
+						            	<span class="input-group-btn col-lg-3">
+					        				<button id="prolongExpirationDateButton" ng-disabled="expirationDate == null" class="btn btn-info btn-sm" type="button" ng-click="prolongExpirationForSelectedFLConfig()">Apply</button>
+					      				</span>
+									</div>
+
+									<div class="form-group">
+										<label class="col-lg-3 control-label" style="color:white">Expiration in days</label>
+										<div class="col-lg-6">
+						            		<input type="number" class="form-control fs-m" placeholder="Number of days" ng-model="expirationDays" style="width: 205px; color: white;">
+						            	</div>
+						           		<span class="input-group-btn col-lg-3">
+					        				<button id="prolongExpirationDaysButton" ng-disabled="expirationDays == null || expirationDays.length == 0" class="btn btn-info btn-sm" type="button" ng-click="prolongFLExpirationDays()">Apply</button>
+					      				</span>
+									</div>
+									<div class="form-group">
+										<div class="col-lg-3"></div>
+										<label class="col-lg-9">
+					            			<input ng-model="synchronizeDates" type="checkbox"> Synchronize with maintenance date
+					          			</label>
+									</div>
+									<legend style="color:white">Extend maintenance date</legend>		
+									<div class="form-group">
+										<label class="col-lg-3 control-label" style="color:white">Maintenance Date</label>
+						            	<div class="col-lg-6">
+											<input type="date" class="fwd" id="inputMaintenanceDate" ng-model="maintenanceDate" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;">
+											<!-- <date-input id="inputMaintenanceDate" modelelement="maintenanceDate" btncolor="black" style="color:white"> -->
+						            	</div>
+						            	<span class="input-group-btn col-lg-3">
+					        				<button id="prolongMaintenanceDateButton" ng-disabled="synchronizeDates || maintenanceDate == null" class="btn btn-info btn-sm" type="button" ng-click="prolongMaintenanceForSelectedFLConfig()">Apply</button>
+					      				</span>
+									</div>								        
+									<div class="form-group">
+										<label class="col-lg-3 control-label" style="color:white">Maintenance in days</label>
+										<div class="col-lg-6">
+						            		<input type="number" ng-disabled="synchronizeDates" class="form-control fs-m col-lg-3" placeholder="Number of days" ng-model="maintenanceDays" style="width: 205px;; color: white;">
+						            	</div>
+						           		<span class="input-group-btn col-lg-3">
+					        				<button id="prolongMaintenanceDaysButton" ng-disabled="synchronizeDates || maintenanceDays == null || maintenanceDays.length == 0" class="btn btn-info btn-sm" type="button" ng-click="prolongFLMaintenanceDays()">Apply</button>
+					      				</span>
+									</div>								        							        
+								</fieldset>
+							</form>
+						</div>
+
+						</div>
+
+            </div>
+            <div class="modal-footer">
+                <button id="cancelButtonEditProfiles" type="button" class="btn btn-default" data-dismiss="modal" ng-click="updateExpiringFLConfigList()">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+ <script>
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+    
+      //triggered when modal 'editProfileCtrl' is about to be shown
+/*       $('#extendExpiringFLConfigCtrl').on('show.bs.modal', function(e) {
+
+		  $('.modal .modal-body').css('min-height', $(window).height() * 0.5);
+
+          //get data-id attribute of the clicked element
+          var floatingLicense = $(e.relatedTarget).data('request-id');
+          angular.element('#extendExpiringFLConfigCtrl').scope().setFloatingLicense(floatingLicense);
+
+      }); */
+
+
+  </script>  

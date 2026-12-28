@@ -1,0 +1,435 @@
+<div ng-include="'modules/userLicenses/editUser/editUserDialog.html'">
+</div>
+<div ng-include="'modules/userLicenses/newUserLicense/newUserLicenseDialog.html'"></div>
+<div ng-include="'modules/userLicenses/confirmAction/confirmActionDialog.html'"></div>
+<div ng-include="'directives/userGroups/addUserGroup/addUserGroupDialog.html'"></div>
+<div ng-include="'modules/userLicenses/offlineGdprImport/gdprImportDialog.html'"></div>
+<div ng-include="'modules/userLicenses/userHardwareIdsImport/userHardwareIdImport.html'"></div>
+<div ng-include="'modules/userLicenses/updateConnectorData/updateConnectorUserDetailsDialog.html'"></div>
+
+<div class="row user-licenese-container">
+
+    <div class="col-md-2 no-padding-right sidebar-index">
+        <div class="affix left-filter" style="width:16%;">
+            <!-- NAVIGATION -->
+            <nav class="navbar navbar-default navbar-fixed-left kpit-background" style="height:100%">
+
+                <!-- Brand and toggle get grouped for better mobile display -->
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-responsive-collapse-filter">
+					<span class="sr-only">Toggle navigation</span> <span
+						class="icon-bar"></span> <span class="icon-bar"></span> <span
+						class="icon-bar"></span>
+				</button>
+                    <h4 class="navbar-brand user-license-filter-header"><abbr title="Use filters to qualify the presented users">Filters</abbr></h4>
+                </div>
+
+                <!-- Keep this row to ensure that the first filter does not overlap with the header -->
+                <div class="row"></div>
+                <!-- -->
+
+                <!-- Collect the nav links, forms, and other content for toggling -->
+                <div class="navbar-collapse collapse navbar-responsive-collapse-filter">
+
+
+                    <br/>
+                    <h4 style="color:black; max-height:0px"><abbr title="Use filters to qualify the presented users">Filters</abbr></legend>
+                    </h4>
+
+                    <form style="margin-top: 16px;padding: 10px 15px;">
+                        <div class="form-group-kpit" style="max-height:33px; max-width:168px">
+                            <single-select id="userStateFilter" options="userStateFilters" selections="userStateFilter"></single-select>
+                        </div>
+
+                        <div class="form-group-kpit" style="max-height:33px; max-width:168px">
+                            <profiles-multi-select id="profilesFilter" selections="profilesFilter"></profiles-multi-select>
+                        </div>
+
+                        <div ng-dropdown-multiselect ng-model="userHardwareIds" selected-model="selectedHardwareIdsList" id="userIdFilter" translation-texts="userHardwareIdText" search-filter="searchUserHardwareIdFilter" options="userHardwareIds" extra-settings="userHardwareIdSettings"
+                            style="color:black">
+                        </div>
+
+                        <div class="form-group-kpit">
+                            <input type="text" class="form-control fs-m" placeholder="First name" ng-model="firstNameFilter" name="firstNameFilter">
+                        </div>
+                        <div class="form-group-kpit">
+
+                            <input type="text" class="form-control fs-m" placeholder="Second name" ng-model="secondNameFilter">
+                        </div>
+
+                        <div class="form-group-kpit">
+                            <input type="text" class="form-control fs-m" placeholder="eMail" ng-model="eMailFilter">
+                        </div>
+
+                        <div class="form-group-kpit">
+                            <input type="text" class="form-control fs-m" placeholder="Company" ng-model="companyFilter">
+                        </div>
+
+                        <div class="form-group-kpit">
+                            <input type="text" class="form-control fs-m" placeholder="Contact person" ng-model="contactPersonFilter">
+                        </div>
+
+                        <div class="form-group-kpit">
+
+                            <input type="text" class="form-control fs-m" placeholder="Language" ng-model="localFilter">
+                        </div>
+
+                        <div class="form-group-kpit">
+                            <input type="text" class="form-control fs-m" placeholder="Delivery Note" ng-model="deliveryNoteFilter">
+                        </div>
+
+                        <div class="form-group-kpit" data-toggle="tooltip" data-placement="bottom" title="Expiration date">
+                            <i class="fa fa-hourglass-half kpit-yellow-color"></i>
+                            <input type="date" class="fwd" id="expirationDateFilter" ng-model="expirationDateFilter" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;">
+                            <!-- <date-input  id="expirationDateFilter" modelelement="expirationDateFilter" appendtobody="true"/>				 -->
+                        </div>
+
+
+                        <div class="form-group-kpit" data-toggle="tooltip" data-placement="bottom" title="Maintenance date filter">
+                            <i class="fa fa-wrench kpit-yellow-color"></i>
+                            <input type="date" class="fwd" id="maintenanceDateFilter" ng-model="maintenanceDateFilter" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;">
+                            <!-- <date-input  id="maintenanceDateFilter" modelelement="maintenanceDateFilter" appendtobody="true"> -->
+                        </div>
+
+                        <div class="form-group-kpit" data-toggle="tooltip" data-placement="bottom" title="Apply filter">
+                            <button class="btn  btn-sm btn-info pull-right" style="color:black" type="button" ng-click="clearFilter()">Clear</button>
+                            <button class="btn  btn-sm btn-info pull-right" style="color:black" type="button" ng-click="applyFilter()">Apply</button>
+                        </div>
+                    </form>
+                </div>
+                <!-- /.navbar-collapse -->
+            </nav>
+            <!-- /NAVIGATION -->
+        </div>
+    </div>
+    <div class="col-md-8 mainarea-index" style="padding-right:7px">
+
+
+        <!-- Navigation bar -->
+        <div class="affix user-groups-container" style="width: 66%; margin-top:-10px; z-index:999">
+            <div style="height:10px; background: #969696"></div>
+            <div style="background: #607D8B">
+                <ul class="breadcrumb dropdown" style=" margin:0; border-radius: 0; background: #607D8B ">
+                    <i class="fa fa-users fa-2x" style="color:white"></i>
+                    <a class="btn btn-flat btn-small" style="color: white;" ng-click="toggleShowUserGroups()" data-toggle="tooltip" data-placement="bottom" title="Show/hide user groups">
+                        <span ng-class="{'glyphicon glyphicon-triangle-right': !globalSettings.showUserGroups,'glyphicon  glyphicon-triangle-bottom': globalSettings.showUserGroups}"></span>
+                    </a>
+                    <li style="position:relative; " ng-show="!globalSettings.showUserGroups" ng-repeat="group in selectedUserGroupPath">
+                        <a ng-click="setSelectedUserGroup(group)">{{group.name}}</a>
+                        <a ng-if="group.children.length > 0" href="bootstrap-elements.html" data-target="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <b class="glyphicon glyphicon-menu-right"></b>
+                        </a>
+                        <div class="dropdown-menu" style="background: #607D8B">
+                            <div ng-repeat="subGroup in group.children" style="padding-left:15px"><a ng-click="setSelectedUserGroup(subGroup)">{{subGroup.name}}</a></div>
+                        </div>
+                    </li>
+
+                    <li class="checkbox pull-right" style="margin:0">
+                        <label style="color:white">
+		  				<input type="checkbox"  ng-model="globalSettings.includeSubgroupUsers" > Show subgroup users
+	  				</label>
+                    </li>
+
+                </ul>
+                <div ng-show="globalSettings.showUserGroups" style="padding:0 0 0 3px; background: #607D8B; border-top: solid #969696 1px;">
+                    <div class="pull-right" style="margin-left: 5px;    margin-right: 13px; width: 30%;">
+                        <rzslider rz-slider-model="globalSettings.groupSectionHeight" rz-slider-options="slider.options"></rzslider>
+
+                        <!-- input type="number" min="1" class="form-control" style=" color: white;" ng-model="globalSettings.groupSectionHeight"/-->
+                    </div>
+
+                    <user-groups treeid="navbar-user-group-tree" readonly="false" nodelete="true" required="true" selected="selectedUserGroup" usergroupfilter="usergroupfilter" groupsectionheight="globalSettings.groupSectionHeight">
+                    </user-groups>
+                </div>
+
+                <div style="background: #607D8B; height: 40px; padding-left: 15px;     padding-top: 3px; border-top: solid #969696 1px">
+
+                    <ul uib-pagination ng-change="pageChanged()" boundary-links="true" boundary-link-numbers="true" rotate="true" class="pagination-sm" max-size="maxSize" total-items="numberOfUsers" items-per-page="globalSettings.numberOfItemsPerPage" ng-model="currentPage"
+                        previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+                    </ul>
+
+                    <div class="pull-right pagination-box" style="margin-left: 5px;    margin-right: 13px; width: 60px;">
+                        <input type="number" min="1" class="form-control" style=" color: white;" ng-model="globalSettings.numberOfItemsPerPage" ng-model-options="{debounce: 1000}" />
+                    </div>
+                    <label class="pull-right" style="color:white; font-weight: normal; margin-top: 5px;"> Items per page:</label>
+                </div>
+            </div>
+            <!-- User Group sheet (collapseable) -->
+
+            <div style="height:10px; background: #969696"></div>
+
+
+
+        </div>
+        <!-- END Navigation bar -->
+
+        <!-- USER LIST -->
+        <div class="list-group" ng-style="getListGroupMarginTop()">
+            <div ng-repeat="user in users" style="margin-bottom:8px">
+
+                <div class="list-group-item" style="padding: 6px 16px 3px 12px;margin: 0 0 -6px 0;">
+
+                    <!-- User Group & Actions -->
+                    <div class="list-group-item-text">
+                        <span style=" margin-right:2px; padding: 0 5px 0 5px">
+							<span class="shadow-z-1  row_unselected" style="padding: 0 2px 0 1px;"  ng-repeat="group in getUserGroup(user)"> {{group}} <span ng-if="($index+1) != getUserGroup(user).length">|</span></span>
+                        <a ng-class="user.enabled ? 'btn btn-sm btn-success btn-fab btn-fab-kpit pull-left' : ' btn btn-sm btn-danger btn-fab btn-fab-kpit pull-left'" style="margin-right:10px;margin: 0;
+								padding: 2px;
+								font-size: 20px;
+								width: 25px;
+								height: 25px;" ng-click="toggleUserActiveState(user)" data-toggle="tooltip" data-placement="bottom" title="Enable/disable user">
+                            <i ng-class="user.enabled ? 'fa fa-check' : 'fa  fa-close'"></i>
+                        </a>
+                        <span style="margin-left:5px"> {{user.firstName}} {{user.lastName}} ({{ user.email }})</span>
+                        <a id="licensesButton" class="btn btn-flat btn-small" style="margin-left:5px" ng-click="toggleShowLicenses(user.id)" data-toggle="tooltip" data-placement="bottom" title="Show/hide licenses">
+                            <i ng-class="{'fa fa-folder-open-o fa-lg action-icon': showLicenses(user.id),'fa fa-folder-o fa-lg action-icon': !showLicenses(user.id)}"></i>
+                        </a>
+                        </span>
+
+                        <button id="userDeleteButton" class="btn btn-flat btn-small pull-right" ng-click="deleteUser(user)" data-toggle="tooltip" data-placement="bottom" title="Delete user">
+							<i class="fa fa-trash fa-lg action-icon"></i>
+						</button>
+                        <button id="userEditButton" class="btn btn-flat btn-small pull-right" data-toggle="modal" data-target="#editUserCtrl" data-user-id="{{user.id}}" ng-click="setUserGroupDropdownWidth()" style="margin-right:5px" data-toggle="tooltip" data-placement="bottom"
+                            title="Edit user">
+							<i class="fa fa-pencil fa-lg action-icon"></i>
+						</button>
+                        <input class=" checkbox pull-right" type="checkbox" ng-click="selectUser(user,$event)" style="height: 17px; width: 17px; margin-right: 5px;">
+
+
+                    </div>
+                    <!-- User Groups & Actions -->
+
+                    <div class="row-content" ng-show="showLicenses(user.id)" style="position:relative;min-height: auto;">
+                        <div class="action-secondary">
+                            <i class="mdi-material-info"></i>
+                        </div>
+                        <div id="userDetails{{user.id}}" ng-show="showLicenses(user.id)" class="row" style="margin-left:0px; margin-top:10px;">
+
+                            <div class="row">
+                                <p class="col-lg-3 col-xs-6 list-group-item-text">Hardware IDs</p>
+                                <p class="col-lg-9 col-xs-6 list-group-item-text"><span ng-repeat="hwid in user.hardwareIds">'{{hwid.hardwareId}}' </span></p>
+                            </div>
+
+                            <div class="row">
+                                <p class="col-lg-3 col-xs-6 list-group-item-text">Language</p>
+                                <p class="col-lg-9 col-xs-6 list-group-item-text">{{ user.local }}</p>
+                            </div>
+
+                            <div class="row">
+                                <p class="col-lg-3 col-xs-6 list-group-item-text">Contact person</p>
+                                <p class="col-lg-9 col-xs-6 list-group-item-text">{{ user.contact }}</p>
+                            </div>
+
+                            <div class="row">
+                                <p class="col-lg-3 col-xs-6 list-group-item-text">GDPR Consent</p>
+                                <p class="col-lg-9 col-xs-6 list-group-item-text">{{ user.gdprConsent.status }}</p>
+                            </div>
+
+                            <div class="row">
+                                <p class="col-lg-3 col-xs-6 list-group-item-text">Delivery Note</p>
+                                <p class="col-lg-9 col-xs-6 list-group-item-text">{{ user.deliveryNote }}</p>
+                            </div>
+
+                        </div>
+                        <!-- /USER DETAILS-->
+                    </div>
+                    <!-- /ROW CONTENT-->
+                </div>
+                <!-- /LIST GROUP ITEM-->
+
+                <div ng-show="showLicenses(user.id)" class="list-group-item">
+                    <div class="list-group-item-text" style="margin-bottom:10px; margin-top:0">
+                        <strong>User licenses</strong>
+                        <button id="addLicenseButton" class="btn btn-flat btn-small pull-right" ng-disabled="!canAddLicenses(user)" data-toggle="modal" data-target="#newUserLicenseCtrl" data-user-id="{{user.id}}" data-toggle="tooltip" data-placement="bottom" title="Create new license">
+							<i class="fa fa-plus fa-lg action-icon"></i>
+						</button>
+						<button id="downloadSelectedUserLicenses" class="btn btn-flat btn-small pull-right" ng-disabled="!user.licenses || user.licenses.length == 0" ng-click="downloadNewLicense(user)" style="margin-right:5px" data-toggle="tooltip" data-placement="bottom" title="Download license file">
+						    <i class="fa fa-cloud-download fa-lg action-icon"></i>
+						</button>
+                        <button id="emailSelectedUserLicenses" class="btn btn-flat btn-small pull-right" ng-disabled="!user.licenses || user.licenses.length == 0 || !mailServerSettingsOk" ng-click="emailLicense(user)" style="margin-right:5px" data-toggle="tooltip" data-placement="bottom"
+                            title="Send license file per mail">
+							<i class="fa fa-envelope-o fa-lg action-icon"></i>
+						</button>
+                        <!--Import user hardwareId Button -->
+                        <button id="importUserHardwareId" class="btn btn-flat btn-small pull-right" data-toggle="modal" style="margin-right:5px" data-target="#userHardwareIdImportCtrl" data-user-id="{{user.id}}" data-toggle="tooltip" data-placement="bottom" title="Import user hardwareIds">
+							<i class="fa fa-upload fa-lg action-icon"></i>
+						</button>
+                    </div>
+                    <div style="overflow-x: auto">
+                        <span ng-show="getNumOfNonFilteredLicenses(user) > 0" ng-include="matrixUrl" />
+                    </div>
+                </div>
+
+            </div>
+            <!-- /NG_REPEAT-->
+
+        </div>
+        <!-- /USER LIST -->
+
+    </div>
+
+    <div class="col-md-2 no-padding-left  no-padding-right sidebar-index">
+        <div class="affix pull-right user-license-actions" style="width:17% ; overflow:auto ; max-height:550px">
+            <div class="panel-group" id="accordion">
+                <div class="panel panel-info" id="presentationPanel">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">
+                            <a data-toggle="collapse" data-parent="#accordion" data-target="#collapsePresentation">
+				           Presentation
+				        </a>
+                        </h4>
+
+                    </div>
+                    <div id="collapsePresentation" class="panel-collapse collapse in">
+                        <div class="panel-body custom-panel-body">
+                            <div class="input-group togglebutton">
+                                <label>
+				            <input id="toggleMatrixCheckbox" ng-click="toggleMatrix()" type="checkbox" > Switch license matrix orientation
+				          </label>
+                            </div>
+                            <p/>
+                            <div class="input-group">
+                                <button id="showAllLicensesButton" class="btn btn-sm btn-info" type="button" ng-click="setShowLicenses(true)" style="min-width:170px">Show all details</button>
+                            </div>
+                            <div class="input-group">
+                                <button id="hideAllLicensesButton" class="btn btn-sm btn-info" type="button" ng-click="setShowLicenses(false)" style="min-width:170px">Hide all details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="usersPanel" class="panel panel-info">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">
+                            <a data-toggle="collapse" data-parent="#accordion" data-target="#collapseUsers">
+				           Users
+				        </a>
+                        </h4>
+
+                    </div>
+                    <div id="collapseUsers" class="panel-collapse collapse">
+                        <div class="panel-body">
+                            <div class="input-group">
+                                <a id="addUserCtrlButton" type="button" class="btn btn-info btn-sm" ng-click="setUserGroupDropdownWidth()" data-toggle="modal" data-target="#editUserCtrl" data-toggle="tooltip" data-placement="bottom" title="Create new user">
+						        Add user
+						     </a>
+                            </div>
+                            <div class="input-group">
+                                <user-groups-dropdown id="userEditUserGroups" max-selections-to-show="3" treeid="users-view-user-group-tree" readonly="true" selected="userGroups" usergroupfilter="usergroupfilter" />
+                            </div>
+                            <div class="input-group">
+                                <span class="input-group-btn">
+								<button id="applyButton" type="button" class="btn btn-info" data-dismiss="modal" ng-click="bulkUpdate()" ng-disabled="(userGroups == null || userGroups == '') || !selectedUserList.length " title="{{(userGroups == null || userGroups == '')? 'Select userGroup' : ' '}}">Apply</button>
+							</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="licensesPanel" class="panel panel-info">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">
+                            <a data-toggle="collapse" data-parent="#accordion" data-target="#collapseLicenses">
+				           Licenses
+				        </a>
+                        </h4>
+
+                    </div>
+                    <div id="collapseLicenses" class="panel-collapse collapse">
+                        <div class="panel-body custom-panel-body">
+
+
+                            <div class="input-group">
+                                <button class="btn btn-sm btn-info" type="button" ng-click="selectAll()" style="min-width:160px">Select all</button>
+                            </div>
+                            <div class="input-group">
+                                <button class="btn btn-sm btn-info" type="button" ng-click="deselectAll()" style="min-width:160px">Clear selections</button>
+                            </div>
+
+                            <div class="input-group">
+                                <a id="deleteSelectedUserLicensesButton" class="btn btn-info" ng-disabled="!hasSelections()" data-toggle="modal" data-target="#confirmActionCtrl" data-user-action="delete" data-toggle="tooltip" data-placement="bottom" title="Delete selected licenses">
+                                    <i class="fa fa-trash-o fa-lg" style="cursor:pointer"></i>
+                                </a>
+                            </div>
+
+
+                            <div class="input-group">
+                                <span class="input-group-btn" style="padding-top: 11px;">
+					        	<button id="prolongExpirationDateButton" ng-disabled="!hasSelections() || expirationDate == null" class="btn btn-info btn-sm" type="button" ng-click="prolongExpirationForSelectedLicenses()">Apply</button>
+					      	</span>
+                                <i class="fa fa-hourglass-half kpit-yellow-color"></i>
+                                <input type="date" ng-disabled="!hasSelections()" id="inputExpirationDate" ng-model="expirationDate" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;">
+                                <!-- <date-input disabled="!hasSelections()" id="inputExpirationDate" modelelement="expirationDate" appendtobody="true" rightaligne="true"> -->
+                            </div>
+
+                            <div class="input-group">
+                                <span class="input-group-btn">
+					        	<button id="prolongExpirationDaysButton" ng-disabled="!hasSelections() || expirationDays == null || expirationDays.length == 0"	 class="btn btn-info btn-sm" type="button" ng-click="prolongExpirationDays()">Apply</button>
+					      	</span>
+                                <input ng-disabled="!hasSelections()" type="number" class="form-control fs-m" title="Number of days" placeholder="Number of days" ng-model="expirationDays">
+                            </div>
+                            <!-- /input-group -->
+
+                            <div class="checkbox">
+                                <label>
+					            <input ng-model="synchronizeDates" type="checkbox"> Synchronize with maintenance date
+					          </label>
+                            </div>
+
+
+                            <div class="input-group">
+                                <span class="input-group-btn" style="padding-top: 11px;">
+					        	<button id="prolongMaintenanceDateButton" ng-disabled="!hasSelections()  || synchronizeDates || maintenanceDate == null" class="btn btn-info btn-sm" type="button" ng-click="prolongMaintenanceForSelectedLicenses()">Apply</button>
+					      	</span>
+                                <i class="fa fa-wrench kpit-yellow-color"></i>
+                                <input type="date" ng-disabled="!hasSelections() || synchronizeDates" id="inputMaintenanceDate" ng-model="maintenanceDate" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;">
+                            </div>
+
+
+                            <div class="input-group">
+                                <span class="input-group-btn">
+					        	<button id="prolongMaintenanceDaysButton" ng-disabled="!hasSelections()  || synchronizeDates || maintenanceDays == null || maintenanceDays.length == 0" class="btn btn-info btn-sm" type="button" ng-click="prolongMaintenanceDays()">Apply</button>
+					      	</span>
+                                <input ng-disabled="!hasSelections()  || synchronizeDates" type="number" class="form-control fs-m" title="Number of days" placeholder="Number of days" ng-model="maintenanceDays">
+                            </div>
+                            <!-- /input-group -->
+
+
+                            <div class="input-group">
+                                <span class="input-group-btn">
+					        	<button id="profileRolesButton" ng-disabled="!hasSelection1() || profileRoleSelected.id==null" class="btn btn-info btn-sm" type="button" ng-click="changeProfileRoles()">Apply</button>
+					      	</span>
+
+                                <div ng-dropdown-multiselect id="profileId" translation-texts="profileIdText" selected-model="profileRoleSelected" options="profileRoles" extra-settings="profileRoleSettings" style="color:black; max-width:10px;" ng-disabled="makeItDisabled.isDisable">
+                                </div>
+                            </div>
+                            <!-- /input-group -->
+                        </div>
+                    </div>
+                </div>
+                <div id="connectorPanel" class="panel panel-info" ng-show="isConnectorSyncEnabled">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">
+                            <a data-toggle="collapse" data-parent="#accordion" data-target="#collapseConnector"> Connector </a>
+                        </h4>
+                    </div>
+                    <div id="collapseConnector" class="panel-collapse collapse">
+                        <div class="panel-body">
+                            <h5 style="color: black;">Select user</h5>
+                            <div class="form-group-kpit">
+                                <single-select id="userSelection" options="userSelections" selections="userSelection"></single-select>
+                            </div>
+                            <div class="input-group">
+                                <a id="updateUserCtrlButton" type="button" class="btn btn-info btn-sm" data-toggle="modal" data-target="#updateConnectorUserDetailsCtrl" data-toggle="tooltip" data-placement="bottom" title="Update user profile role in connector" ng-disabled="userSelection.id == 0">Update user </a>
+                                <button class="btn  btn-sm btn-info pull-right" style="color:black" type="button" ng-click="clearUserSelection()">Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                $(document).ready(function() {
+                    // This command is used to initialize some elements and make them work properly
+                    $.material.init();
+                });
+            </script>

@@ -1,0 +1,84 @@
+<!-- USER LICENSES-->
+<div class="row-content" style=" width:100%" >
+
+
+	 <table class="table">
+		<!-- header -->
+        <tbody >
+			<tr>
+				<td class="licenseheader_corner row_unselected" 
+					ng-mousedown="toggleSelectUser(user)"
+					style="cursor:pointer; padding: 0; ; line-height: 30px"
+					data-toggle="tooltip" data-placement="top" title="Click to select all licenses"
+					>
+					<label>Hardware ID / Profiles</label>
+				</td>
+
+				<td ng-repeat="profile in getAssignedProfiles(user) | orderBy: 'name'" style="padding: 0; line-height: 30px"  
+					data-toggle="tooltip" data-placement="top" title="Profile: {{profile.name}}"
+						style="cursor:pointer; white-space: nowrap;"
+						ng-mousedown="toggleSelectProfiles(user, profile)"
+						class="licenseheader_top row_unselected">
+							<label>{{profile.name}}</label>
+				</td>
+			</tr>
+			<!-- END header -->
+			<!-- rows -->
+			<tr ng-repeat="hwid in user.hardwareIds" class="license_matrix_row">
+				
+				<!-- hw id -->
+				<td style="padding: 0;"> 
+					<div class="licenseheader_side row_unselected"
+					style="cursor:pointer; white-space: nowrap; padding: 0; "
+					ng-mousedown="toggleSelectHardwareID(user, hwid)"
+					data-toggle="tooltip" data-placement="top" title="Hardware ID: {{hwid.hardwareId}}">
+					<i class="fa fa-laptop"><span>   </span><label>{{hwid.hardwareId}}</label></i>
+					</div>
+				</td>
+				<!-- /hw id -->
+				
+				<!-- iterate over profiles -->
+				<td ng-repeat="profileForLicenses in getAssignedProfiles(user)| orderBy: 'name'" ng-init="license = getLicense(user, profileForLicenses, hwid)"
+					style="padding: 0; ">
+
+					<!-- LICENSE -->
+					<div ng-if="hasLicense(user, profileForLicenses, hwid)" 
+						ng-class="getLicenseClass(license)" 
+						ng-mousedown="toggleSelectedState(license, $event)"
+						style="cursor:pointer; ">
+						
+						<p data-toggle="tooltip" data-placement="top" title="User role: {{license.profileRole.name}}" 
+						style="margin:0; white-space: nowrap; ">{{license.profileRole.name}}
+							<a ng-click="setActiveTooltip(license)"
+								class="pull-right"
+								tooltip-trigger="'none'" 
+								tooltip-is-open="tooltipToShow == license" 
+								tooltip-placement="bottom" 
+								uib-tooltip-template="'modules/userLicenses/tooltip.html'" 
+								tooltip-class="profileTooltip"
+								tooltip-append-to-body="true">
+								<i class="fa fa-info" style="color: white; cursor:pointer; margin-right:5px"></i>
+							</a>
+						
+						</p>
+						<span id="expirationDate"  data-toggle="tooltip" data-placement="top" title="Expiration date"><i class="fa fa-hourglass-half"></i> {{ dateToUtcString(license.expirationDate) }}</span>	
+						<span id="maintenanceDate" data-toggle="tooltip" data-placement="top" title="Maintenance date"><i class="fa fa-wrench"></i> {{dateToUtcString(license.maintenanceDate)}}</span>
+					</div>
+					<!-- /LICENSE -->
+					
+					<!-- no LICENSE -->
+					<div ng-if="!hasLicense(user, profileForLicenses, hwid)" 
+						class="licenseheader_top">
+					</div>
+					<!-- /no LICENSE -->
+				</td>
+				<!-- /iterate over profiles -->
+			</tr>
+			<!-- /rows -->
+		</tbody>	
+    </table>	
+
+	
+
+</div>
+<!-- /USER LICENSES-->

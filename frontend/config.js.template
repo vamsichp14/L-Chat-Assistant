@@ -1,0 +1,19 @@
+window.configuration = {
+  OIDC: {
+    AUTHORITY: "${OIDC_AUTHORITY}",
+    CLIENT_ID: "${OIDC_CLIENT_ID}",
+    SCOPE: "${OIDC_SCOPE}",
+    RESPONSE_TYPE: "${OIDC_RESPONSE_TYPE}",
+    REDIRECT_URI: "${OIDC_REDIRECT_URI}",
+    POST_LOGOUT_URI: "${OIDC_POST_LOGOUT_URI}",
+    COGNITO_DOMAIN: "${OIDC_COGNITO_DOMAIN}",
+  },
+  APP: {
+    API: {
+      BASE_URL: "${API_BASE_URL}",
+      TIMEOUT: ${API_TIMEOUT},
+    },
+    DPOP_ENABLED: ${DPOP_ENABLED},
+    POP_ENABLED: ${POP_ENABLED},
+  },
+};

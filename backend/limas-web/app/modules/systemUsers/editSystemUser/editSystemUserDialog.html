@@ -1,0 +1,104 @@
+<div ng-include="'modules/systemUsers/systemUserFoundDialog.html'" ></div>
+<div class="modal fade" ng-controller="editSystemUserCtrl"  id="editSystemUserCtrl" style="z-index:9999" data-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header-kpit">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                <h4 class="modal-title">{{header}}</h4>
+            </div>
+            
+            <div class="modal-body">
+             <form class="form-horizontal" name="adminEditForm" novalidate>
+			  <fieldset>
+			    <validated-input id="editUserName" type="text" form="adminEditForm" model-element="systemUser.userName" label="Username"></validated-input>
+			    
+			   	<div class="form-group">
+			      <label for="inputFirstName" class="col-md-3 control-label">First name</label>
+			
+			      <div class="col-md-9">
+			        <input type="text" class="form-control" id="inputFirstName" ng-model="systemUser.firstName">
+			      </div>
+			    </div>
+			    
+				<div class="form-group">
+			      <label for="inputSecondName" class="col-md-3 control-label">Second name</label>
+			
+			      <div class="col-md-9">
+			        <input type="text" class="form-control" id="inputSecondName" ng-model="systemUser.lastName">
+			      </div>
+			    </div>			    
+			    
+			   	<div class="form-group">
+			      <label for="inputCompany" class="col-md-3 control-label">Company</label>
+			
+			      <div class="col-md-9">
+			        <input type="text" class="form-control" id="inputCompany" ng-model="systemUser.company">
+			      </div>
+			    </div>	
+			    
+			    <validated-input id="inputEMail" type="text" form="adminEditForm" model-element="systemUser.email" label="eMail" pattern="^[a-zA-Z0-9\u00E4\u00F6\u00FC\u00C4\u00D6\u00DC\u00DF_!#$%&'*+/=?`{|}~^-]+(?:\.[a-zA-Z0-9\u00E4\u00F6\u00FC\u00C4\u00D6\u00DC\u00DF_!#$%&'*+/=?`{|}~^-]*[a-zA-Z0-9]+)*@[a-zA-Z0-9\u00E4\u00F6\u00FC\u00C4\u00D6\u00DC\u00DF-]+(?:\.[a-zA-Z0-9\u00E4\u00F6\u00FC\u00C4\u00D6\u00DC\u00DF-]+)*$" value="Please enter a valid email (e.g., name@domain.com)"></validated-input>
+				
+				<pwd-input password="password" pw-error="pwError" pw-edited="pwEdited" form="adminEditForm"></pwd-input>
+				
+				<div class="form-group" ng-show="!customerID">
+				    <label for="inputSuperuser" class="col-md-3 control-label">User type</label>
+					<div class="checkbox col-md-9" ng-disabled="customerID">
+			          <label id="superUserRole" >
+			            <input type="checkbox" ng-model="isSuperuser"> Superuser
+			          </label>
+			        </div>
+				</div>		    	
+		    	
+		    	<div ng-show="isSuperuser == true"  class="form-group">
+		    		<label for="inputProfiles" class="col-md-3 control-label">Profiles</label>
+		            <div class="col-lg-9">
+						<profiles-multi-select  selections="selectedProfiles" equalwidth="true"/>
+					</div>
+				</div>
+				
+				<div ng-show="isSuperuser == true" class="form-group">
+		    		<label for="inputUserGroup" class="col-md-3 control-label" style="text-align:right">User Groups</label>
+		            <div class="col-lg-9">
+		                <user-groups-dropdown  max-selections-to-show="3" treeid="admins-user-group-tree"
+		                	readonly="true" selected="selectedUserGroups" filtercustomerconfig="isLicensingServer && !customerID" usergroupfilter="usergroupfilter"/>
+		                	
+		                	
+		                	
+		            </div>		    			    	
+		    	 </div>	
+		    	
+		    	
+			    </fieldset>
+			   </form>
+			   
+				
+						
+			</div>						
+							   
+            <div class="modal-footer">
+                <button id="cancelButton" type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button id="applyButton" type="button" class="btn btn-info" data-dismiss="modal" ng-click="applySettings()" ng-disabled="pwError || adminEditForm.$invalid">Apply</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+ <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+
+      //triggered when modal 'editSystemUserCtrl' is about to be shown
+      $('#editSystemUserCtrl').on('show.bs.modal', function(e) {
+    	  
+          //get data-id attribute of the clicked element
+          var customerID = $(e.relatedTarget).data('customer-id');
+          var adminId = $(e.relatedTarget).data('admin-id');
+          angular.element('#editSystemUserCtrl').scope().setAdminID(adminId, customerID);
+
+      });
+      
+
+  </script>  

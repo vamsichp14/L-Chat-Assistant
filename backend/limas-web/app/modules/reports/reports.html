@@ -1,0 +1,78 @@
+<!-- Collapsible Left Navigation -->
+<div class="row" style="background-color:white;">
+
+	<section ng-controller="reportsCtrl as tab">
+	<div class="col-md-2 sidebar-index">
+	
+	<div class="affix" style="width:16%;">
+	
+	<!-- NAVIGATION -->
+	<nav class="navbar navbar-default navbar-fixed-left kpit-background" style="height:100%" role="navigation"> 
+	
+		<div class="navbar-header">
+			<button type="button" class="navbar-toggle" data-toggle="collapse" 
+			data-target="#licensesFilter">
+				<span class="sr-only">Toggle navigation</span>
+				 <span class="icon-bar"></span> 
+				 <span class="icon-bar"></span> 
+				 <span class="icon-bar"></span>
+			</button>
+		</div>
+			
+	 <div class="navbar-collapse collapse navbar-responsive-collapse" id="licensesFilter">
+	  
+		 <!-- Keep this row to ensure that the first filter does not overlap with the header -->
+		<div class="row"></div>
+				<!-- -->
+			  <br/>   
+			  <form class="navbar-form"  
+			  style="box-shadow: 1px 2px 4px rgba(0, 0, 0, .5);background: white;padding-left:10px;padding-right:10px;">
+			 <div class="form-group-kpit">
+				 <button ng-click="tab.setTab(1)" type="button"  class="btn btn-primary" aria-label="Left Align">
+					   Standard Licenses
+				</button>
+			 </div>	
+			<div class="form-group-kpit">
+				 <button ng-click="tab.setTab(2) " type="button" class="btn btn-primary" aria-label="Left Align">
+					   Floating Licenses
+				</button>
+			</div>
+			<div class="form-group-kpit">
+				 <button ng-click="tab.setTab(3)" type="button" class="btn btn-primary" aria-label="Left Align">
+					   Floating Configs	  			 
+				</button>
+			</div>	
+					   
+			</form>
+			   
+	</div>      
+	
+		
+	</nav> 
+	</div> 
+	</div><!-- colmd2 end -->
+	
+		<div class="col-md-10 mainarea-index" style="padding: 0px">
+	
+			<div ng-if="tab.getTab() == 1">
+				<div ng-include="'modules/reports/reportsStandardLicense.html'"></div>		
+			</div>
+			<div ng-if="tab.getTab() == 2">
+				<div ng-include="'modules/reports/reportsFloatingLicense.html'"></div>
+			</div>
+			<div ng-if="tab.getTab() == 3">
+				  <div ng-include="'modules/reports/reportsFloatingLicenseConfigs.html'"></div>
+			</div>
+	
+		</div>
+		</section>
+	</div>
+	
+	 <script>
+	  
+		  $(document).ready(function() {
+			  // This command is used to initialize some elements and make them work properly
+			  $.material.init();
+		  });
+	 </script>
+	

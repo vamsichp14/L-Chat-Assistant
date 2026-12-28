@@ -1,0 +1,14 @@
+<div style="width: 500px; position:relative">
+	<div class="row" style="margin:0">
+		<a class="pull-right" ng-click="closeTooltip()" style="color:black; cursor:pointer"><i class="fa fa-times"></i></a>
+	</div>
+	
+	<div ng-if="license.productProfile.features.length > 0" >
+		<license-details license="license" tree-data="treeData" style="margin:10px"/>	
+	</div>
+	
+	        
+	<div ng-if="license.productProfile.features.length == 0"  style="padding:10px;">
+		<h5>Profile does not contain any features!</h5>
+	</div>
+</div>

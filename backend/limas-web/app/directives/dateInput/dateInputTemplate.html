@@ -1,0 +1,12 @@
+<p class="input-group" style="color:black; font-family: Verdana, 'Lucida Sans', Arial, Helvetica, sans-serif;  font-size: 12px;" >
+    <input type="text" class="form-control" style="color:black;" uib-datepicker-popup="{{format}}" ng-model="modelelement" is-open="datePopup.opened" datepicker-options="dateOptions" 
+            ng-required="true" 
+            close-text="Close" 
+            ng-click="openDatePopup()"
+    />
+    <span class="input-group-btn">
+        <button type="button" class="btn btn-small" ng-disabled="disabled" ng-click="openDatePopup()">
+            <i ng-style="getBtnColor()" class="glyphicon glyphicon-calendar"></i>
+        </button>
+    </span>
+</p>

@@ -1,0 +1,8 @@
+.git
+**/src
+**/*.war
+**/classes
+**/test-classes
+**/surefire-reports
+**/archive-tmp
+**/antrun

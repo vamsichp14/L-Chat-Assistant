@@ -1,0 +1,146 @@
+<div class="modal fade" ng-controller="configureProfileCtrl"  id="configureProfileCtrl" data-backdrop="static">
+    <div class="modal-dialog" style="width:80%">
+        <div class="modal-content">
+            <div class="modal-header-kpit">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                <h4 class="modal-title">Configure profile</h4>
+            </div>
+
+
+            <div ng-if="profile"  id="editProfileModalBody" class="modal-body" ng-click="showTooltip = false" ng-style="showTooltip && {'opacity':'0.5'}">           
+            
+			 	<div style="padding: 10px;">
+
+					<div class="list-group-item-text"  style="margin-bottom: 10px" >
+						<strong style="margin-right: 20px">Features & Roles</strong>
+						
+						<button  id="expandAllFeatures" 
+							class="btn btn-flat btn-small"
+							style="font-size: 10px"
+							ng-show="profile.features.length > 0"
+							ng-click="expandAll()"
+							data-toggle="tooltip" data-placement="bottom" title="Show all features">
+							<i  class="fa fa-plus action-icon" style="color: #607D8B; cursor:pointer"></i>
+							Expand all
+						</button>
+						<button  id="collapseAllFeatures" 
+							class="btn btn-flat btn-small "
+							style="font-size: 10px"
+							ng-show="profile.features.length > 0"
+							ng-click="collapseAll()"
+							data-toggle="tooltip" data-placement="bottom" title="Hide all features">
+							<i  class="fa fa-minus action-icon" style="color: #607D8B; cursor:pointer"></i>
+							Collapse all
+						</button>						
+					</div>
+
+
+	
+					<div class="row" style="padding:10px">
+						<div class="col-md-2 " style="overflow-x:auto">
+						<!-- FEATURES -->
+						<table class="table" ng-hide="profile.features.length == 0" style=" white-space: nowrap;">
+							<thead >
+								<tr style="height: 35px">
+								</tr>
+							</thead>
+							<tbody >
+								<tr ng-repeat="feature in featuresToShowArray | filter: {show : true}">
+									<td style="padding:0; border-top:none" 
+										ng-style="{'height':'{{(hasAccessLevel(feature) ? 2 : 1) * 25}}px'}"
+										ng-mouseenter="setCurrentProfileRowIndex($index)"
+										ng-mouseleave="setCurrentProfileRowIndex(-1)">
+										<div class="feature_tree_width concat" 
+											style="margin-left:{{14 * feature.level}}px;"
+											ng-style="getRowBackgroundColor($index)"
+											>
+											<i ng-show="feature.isExpandable && !feature.expanded" ng-click="toggle(feature)"  class="glyphicon glyphicon-triangle-right" style="color: #607D8B; cursor:pointer" data-toggle="tooltip" data-placement="bottom" title="Expand"></i> 
+											<i ng-show="feature.isExpandable && feature.expanded" ng-click="toggle(feature)"  class="glyphicon  glyphicon-triangle-bottom" style="color: #607D8B; cursor:pointer" data-toggle="tooltip" data-placement="bottom" title="Collapse"></i> 
+											<span ng-show="!feature.isExpandable" style="margin-right:16px"/>
+											<i class="fa fa-puzzle-piece"></i> {{feature.feature.name}}
+										</div>
+										</td>	
+								</tr>			
+							</tbody>
+						</table>
+						</div>
+						
+						<div class="col-md-10" style="overflow-x:auto;">
+
+						<!-- PROFILE AUTHORIZATIONS -->
+						<table class="table " ng-hide="profile.features.length == 0" style="table-layout: fixed; white-space: nowrap; overflow-x:auto; width:initial">
+							<thead >
+								<tr >
+									<th  ng-repeat="role in getSortedProfileRoles(profile)" style="width: 190px; height: 35px;  text-align: center; border-top: none !important;">
+								            <div style=" margin-right:2px; padding: 0 5px 0 5px; cursor:default" 
+								            	data-toggle="tooltip" data-placement="bottom" title="Value: {{role.value}}">
+								            	{{role.name}}
+								            </div> 
+									</th>
+									
+								</tr>
+							</thead>
+							<tbody >
+								<tr ng-repeat="featureNode in featuresToShowArray | filter: {show : true}" ng-init="hasAL = hasAccessLevel(featureNode); hasFV = hasFeatureVersion(featureNode)">
+									<td ng-repeat="role in getSortedProfileRoles(profile)" style="width: 190px; padding:0 0 0 10px; border-top: none !important;" ng-style="{'height':'{{(hasAL ? 2 : 1) * 25}}px'}">
+										<div ng-if="(hasFV || hasAL)"
+											ng-mouseenter="setCurrentProfileRowIndex($parent.$parent.$index)"
+											ng-mouseleave="setCurrentProfileRowIndex(-1)"	>
+							            <select ng-if="hasFV" 
+												style="margin-bottom:2px; width:180px; text-align: center;"
+												class="feature_version_color" 
+												ng-click="updateProfileAuthorization(getProfileAuthorization(featureNode, role.id))"
+												ng-options="version.id as version.featureVersion for version in getEditFeatureVersions(featureNode, role)" 
+												ng-model="getProfileAuthorization(featureNode, role.id).versionEdit" ></select>
+										<br>
+							            <select ng-if="hasFV && hasAL"
+												style="margin-bottom:2px; width:180px; text-align: center;"
+												ng-disabled="getProfileAuthorization(featureNode, role.id).versionEdit == -1" 
+												class="access_level_color" 
+												ng-options="accessLevel.id as accessLevel.accessLevelName for accessLevel in getEditAccessLevels(featureNode, role)" 
+												ng-model="getProfileAuthorization(featureNode, role.id).accessLevelEdit"></select>
+										
+										</div>
+									</td>		
+
+								</tr>			
+							</tbody>
+						</table>
+						</div>
+
+						</div> 		
+					</div>			            
+
+            </div>
+            <!-- END MODAL BODY -->
+            
+            <div class="modal-footer">
+                <button id="cancelButtonEditProfiles" type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button id="applyButtonEditProfiles" type="button" class="btn btn-info" data-dismiss="modal" ng-click="applySettings()">Apply</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+ <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+      
+
+      
+      //triggered when modal 'editProfileCtrl' is about to be shown
+      $('#configureProfileCtrl').on('show.bs.modal', function(e) {
+
+		  $('.modal .modal-body').css('min-height', $(window).height() * 0.5);
+
+          //get data-id attribute of the clicked element
+          var profileId = $(e.relatedTarget).data('profile-id');
+          angular.element('#configureProfileCtrl').scope().setProfileID(profileId);
+
+      });
+
+
+  </script>  

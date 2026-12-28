@@ -1,0 +1,899 @@
+<div ng-include="'modules/dashboard/newLicense/newLicenseDialog.html'" ></div>
+<div class="col-md-12">
+	<h3 id="pendingLicenseRequests">Pending License Requests</h3>
+
+	<div class="list-group-item"> 
+	
+       <div class="form-group" style="margin-bottom:50px">
+		     <div class="col-md-10">
+		      	<input type="text" class="form-control floating-label" id="inputSearchLicenseRequests" placeholder="Search..." ng-model="searchLicenseRequest">
+		      </div>
+	    	<label class="col-md-1 control-label"> Items per page</label>
+	    	<div class="col-md-1">
+				<input type="number" min="1" class="form-control" ng-model="itemsPerRequestsPage"/>
+			</div>
+		</div>
+
+		<div class="table-responsive">
+			<table id="newLicenseRequestsTable" class="table table-striped table-hover ">
+				<thead >
+					<tr >
+						<th style="border-bottom:0"></th>
+						<td >
+							<a style="color:black" ng-click="sortTypePR = 'lastName'; sortReversePR = !sortReversePR">
+					            Name 
+					            <span ng-show="sortTypePR == 'lastName' && !sortReversePR" class="fa fa-caret-down"></span>
+	        					<span ng-show="sortTypePR == 'lastName' && sortReversePR" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>
+						<td>
+							<a style="color:black" ng-click="sortTypePR = 'featureName'; sortReversePR = !sortReversePR">
+					            Feature 
+					            <span ng-show="sortTypePR == 'featureName' && !sortReversePR" class="fa fa-caret-down"></span>
+	        					<span ng-show="sortTypePR == 'featureName' && sortReversePR" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>					
+						<td>
+							<a style="color:black" ng-click="sortTypePR = 'featureVersion'; sortReversePR = !sortReversePR">
+					            Version 
+					            <span ng-show="sortTypePR == 'featureVersion' && !sortReversePR" class="fa fa-caret-down"></span>
+	        					<span ng-show="sortTypePR == 'featureVersion' && sortReversePR" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>					
+						<td>
+							<a style="color:black" ng-click="sortTypePR = 'email'; sortReversePR = !sortReversePR">
+					            eMail 
+					            <span ng-show="sortTypePR == 'email' && !sortReversePR" class="fa fa-caret-down"></span>
+	        					<span ng-show="sortTypePR == 'email' && sortReversePR" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>					
+						<td>
+							<a style="color:black" ng-click="sortTypePR = 'company'; sortReversePR = !sortReversePR">
+					            Company 
+					            <span ng-show="sortTypePR == 'company' && !sortReversePR" class="fa fa-caret-down"></span>
+	        					<span ng-show="sortTypePR == 'company' && sortReversePR" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>
+						<td>
+							<a style="color:black" ng-click="sortTypePR = 'local'; sortReversePR = !sortReversePR">
+					            Language 
+					            <span ng-show="sortTypePR == 'local' && !sortReversePR" class="fa fa-caret-down"></span>
+	        					<span ng-show="sortTypePR == 'local' && sortReversePR" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>		
+						<td>
+							<a style="color:black" ng-click="sortTypePR = 'hardwareId'; sortReversePR = !sortReversePR">
+					            Hardware ID 
+					            <span ng-show="sortTypePR == 'hardwareId' && !sortReversePR" class="fa fa-caret-down"></span>
+	        					<span ng-show="sortTypePR == 'hardwareId' && sortReversePR" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>										
+
+						<td>
+							<a style="color:black" ng-click="sortTypePR = 'receivedOn'; sortReversePR = !sortReversePR">
+					            Created on 
+					            <span ng-show="sortTypePR == 'receivedOn' && !sortReversePR" class="fa fa-caret-down"></span>
+	        					<span ng-show="sortTypePR == 'receivedOn' && sortReversePR" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>	
+						<td>
+							<a style="color:black" ng-click="sortTypePR = 'contact'; sortReversePR = !sortReversePR">
+					            Contact 
+					            <span ng-show="sortTypePR == 'contact' && !sortReversePR" class="fa fa-caret-down"></span>
+	        					<span ng-show="sortTypePR == 'contact' && sortReversePR" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>	
+						<th style="border-bottom:0"></th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr pagination-id="requests" dir-paginate="request in licenseRequestList | filter: notProcessedRequestFilter | filter: searchLicenseRequest | orderBy:sortTypePR:sortReversePR |itemsPerPage:itemsPerRequestsPage" total-items="totalPendingLicenseRequests">
+						<td>
+							<button id="processRequestButton" class="btn btn-flat btn-small" 
+									data-toggle="modal" data-target="#newLicenseCtrl" data-request-id="{{request.id}}" data-toggle="tooltip" data-placement="bottom" title="Import license request">
+								<i class="glyphicon glyphicon-import  action-icon"></i>
+							</button>
+						</td>
+						<td>{{request.name}}</td>
+						<td>{{request.featureName}}</td>
+						<td>{{request.featureVersion}}</td>
+						<td>{{request.email}}</td>
+						<td>{{request.company}}</td>
+						<td>{{request.local}}</td>		
+						<td>{{request.hardwareId}}</td>					
+						<td>{{request.receivedOn}}</td>
+						<td>{{request.contact}}</td>
+
+						<td>
+						    <button id="deleteRequestButton"  class="btn btn-flat btn-small"  ng-click="deleteRequest(request)"  
+						    		data-toggle="tooltip" data-placement="bottom" title="Delete license request">
+						    	<i class="fa fa-trash-o fa-lg action-icon"></i>
+						    </button>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		
+		<dir-pagination-controls
+		  pagination-id="requests"
+	       max-size="5"
+	       direction-links="true"
+	       boundary-links="true" 
+	       on-page-change="pendingPageChanged(newPageNumber-1)" >
+	    </dir-pagination-controls>
+	</div>
+		<div class="list-group-item" >
+		<div class="checkbox">
+          <label  id="showLicenseRequestHistory">
+            <input  ng-model="showLicenseRequestHistory" ng-click="displayLicenseRequestHistory()" type="checkbox"> Show license request history
+          </label>
+		</div>		
+		<div ng-show="showLicenseRequestHistory">
+			
+			<div class="form-group">
+			     <div class="col-md-10">
+			      	<input type="text" class="form-control floating-label" id="inputSearchOldLicenseRequests" placeholder="Search..." ng-model="searchOldLicenseRequests">
+			      </div>
+		    	<label class="col-md-1 control-label"> Items per page</label>
+		    	<div class="col-md-1">
+					<input type="number" min="1" class="form-control" ng-model="itemsPerOldRequestsPage"/>
+				</div>
+			</div> 
+
+		    <div class="licenseRequestHistoryTable">
+				<table  id="oldLicenseRequestsTable"  class="table table-striped table-hover ">
+					<thead >
+						<tr >
+							<td >
+								<a style="color:black" ng-click="sortTypeOR = 'name'; sortReverseOR = !sortReverseOR">
+						            Name 
+						            <span ng-show="sortTypeOR == 'name' && !sortReverseOR" class="fa fa-caret-down"></span>
+		        					<span ng-show="sortTypeOR == 'name' && sortReverseOR" class="fa fa-caret-up"></span>
+					          	</a>
+							</td>
+							<td>
+								<a style="color:black" ng-click="sortTypeOR = 'featureName'; sortReverseOR = !sortReverseOR">
+						            Feature 
+						            <span ng-show="sortTypeOR == 'featureName' && !sortReverseOR" class="fa fa-caret-down"></span>
+		        					<span ng-show="sortTypeOR == 'featureName' && sortReverseOR" class="fa fa-caret-up"></span>
+					          	</a>
+							</td>					
+							<td>
+								<a style="color:black" ng-click="sortTypeOR = 'featureVersion'; sortReverseOR = !sortReverseOR">
+						            Version 
+						            <span ng-show="sortTypeOR == 'featureVersion' && !sortReverseOR" class="fa fa-caret-down"></span>
+		        					<span ng-show="sortTypeOR == 'featureVersion' && sortReverseOR" class="fa fa-caret-up"></span>
+					          	</a>
+							</td>					
+							<td>
+								<a style="color:black" ng-click="sortTypeOR = 'email'; sortReverseOR = !sortReverseOR">
+						            eMail 
+						            <span ng-show="sortTypeOR == 'email' && !sortReverseOR" class="fa fa-caret-down"></span>
+		        					<span ng-show="sortTypeOR == 'email' && sortReverseOR" class="fa fa-caret-up"></span>
+					          	</a>
+							</td>					
+							<td>
+								<a style="color:black" ng-click="sortTypeOR = 'company'; sortReverseOR = !sortReverseOR">
+						            Company 
+						            <span ng-show="sortTypeOR == 'company' && !sortReverseOR" class="fa fa-caret-down"></span>
+		        					<span ng-show="sortTypeOR == 'company' && sortReverseOR" class="fa fa-caret-up"></span>
+					          	</a>
+							</td>
+							<td>
+								<a style="color:black" ng-click="sortTypeOR = 'local'; sortReverseOR = !sortReverseOR">
+						            Language 
+						            <span ng-show="sortTypeOR == 'local' && !sortReverseOR" class="fa fa-caret-down"></span>
+		        					<span ng-show="sortTypeOR == 'local' && sortReverseOR" class="fa fa-caret-up"></span>
+					          	</a>
+							</td>		
+							<td>
+								<a style="color:black" ng-click="sortTypeOR = 'hardwareId'; sortReverseOR = !sortReverseOR">
+						            Hardware ID 
+						            <span ng-show="sortTypeOR == 'hardwareId' && !sortReverseOR" class="fa fa-caret-down"></span>
+		        					<span ng-show="sortTypeOR == 'hardwareId' && sortReverseOR" class="fa fa-caret-up"></span>
+					          	</a>
+							</td>										
+		
+							<td>
+								<a style="color:black" ng-click="sortTypeOR = 'receivedOn'; sortReverseOR = !sortReverseOR">
+						            Created on 
+						            <span ng-show="sortTypeOR == 'receivedOn' && !sortReverseOR" class="fa fa-caret-down"></span>
+		        					<span ng-show="sortTypeOR == 'receivedOn' && sortReverseOR" class="fa fa-caret-up"></span>
+					          	</a>
+							</td>	
+							<td>
+								<a style="color:black" ng-click="sortTypeOR = 'contact'; sortReverseOR = !sortReverseOR">
+						            Contact 
+						            <span ng-show="sortTypeOR == 'contact' && !sortReverseOR" class="fa fa-caret-down"></span>
+		        					<span ng-show="sortTypeOR == 'contact' && sortReverseOR" class="fa fa-caret-up"></span>
+					          	</a>
+							</td>									
+		
+							<td>
+								<a style="color:black" ng-click="sortTypeOR = 'processed'; sortReverseOR = !sortReverseOR">
+						            Processed by 
+						            <span ng-show="sortTypeOR == 'processed' && !sortReverseOR" class="fa fa-caret-down"></span>
+		        					<span ng-show="sortTypeOR == 'processed' && sortReverseOR" class="fa fa-caret-up"></span>
+					          	</a>
+							</td>	
+							<td>
+								<a style="color:black" ng-click="sortTypeOR = 'processedOn'; sortReverseOR = !sortReverseOR">
+						            Processed on 
+						            <span ng-show="sortTypeOR == 'processedOn' && !sortReverseOR" class="fa fa-caret-down"></span>
+		        					<span ng-show="sortTypeOR == 'processedOn' && sortReverseOR" class="fa fa-caret-up"></span>
+					          	</a>
+							</td>						
+							<td>
+								<a style="color:black" ng-click="sortTypeOR = 'status'; sortReverseOR = !sortReverseOR">
+						            Status 
+						            <span ng-show="sortTypeOR == 'status' && !sortReverseOR" class="fa fa-caret-down"></span>
+		        					<span ng-show="sortTypeOR == 'status' && sortReverseOR" class="fa fa-caret-up"></span>
+					          	</a>
+							</td>						
+						</tr>
+					</thead>
+					<tbody>
+						<tr pagination-id="requestsOld" dir-paginate="historicRequest in processedlicenseRequestList | filter: processedRequestFilter | filter: searchOldLicenseRequests | orderBy:sortTypeOR:sortReverseOR |itemsPerPage:itemsPerOldRequestsPage" total-items="totalProcessedLicenseRequests">
+							
+							<td>{{historicRequest.name}}</td>
+							<td>{{historicRequest.featureName}}</td>
+							<td>{{historicRequest.featureVersion}}</td>
+							<td>{{historicRequest.email}}</td>
+							<td>{{historicRequest.company}}</td>
+							<td>{{historicRequest.local}}</td>		
+							<td>{{historicRequest.hardwareId}}</td>					
+							<td>{{historicRequest.receivedOn}}</td>
+							<td>{{historicRequest.contact}}</td>
+							<td>{{historicRequest.processed}}</td>
+							<td>{{historicRequest.processedOn}}</td>
+							<td>{{historicRequest.status}}</td>
+		
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<dir-pagination-controls
+			   pagination-id="requestsOld"
+		       max-size="5"
+		       direction-links="true"
+		       boundary-links="true" 
+		       on-page-change="processedPageChanged(newPageNumber-1)" >
+		    </dir-pagination-controls>
+		</div>
+	</div>
+	
+	<br/>
+	<br/>
+
+	<h3 id="expiringLicenses">Expiring Licenses</h3>
+	<div class="list-group-item"> 
+	  <div class="form-group">
+		<a class="pull-right" ng-click="jumpToUserLicensesView()" data-toggle="tooltip" data-placement="bottom" title="Go to user licenses page"><i class="fa fa-share"></i> User Licenses</a>
+	 </div>
+
+
+	<div class="form-group  row" >
+		<div class="col-md-2">
+		
+			<div class="radio radio-primary">
+	          <label>
+	            <input type="radio" name="optionsRadios" ng-model="optionDate" value="optionExpiration" checked="">
+	            Expiration
+	          </label>
+	        </div>
+	     
+	        <div class="radio radio-primary">
+	          <label>
+	            <input type="radio" name="optionsRadios" ng-model="optionDate"  value="optionMaintenance">
+	            Maintenance
+	          </label>
+	        </div>
+	     </div>
+	     <div class="col-md-1" style="padding-top:20px">
+	      	Expires before: 
+	      </div>
+	      <div class="col-md-2" style="padding-top:10px">
+			<input type="date" class="fwd" id="inputExpiringDate" ng-model="expiringDate" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;">
+			<!-- <date-input id="inputExpiringDate" modelelement="expiringDate"  btncolor="black"> -->
+	      </div>
+      </div>
+
+		<div class="form-group" style="margin-bottom:70px">
+		     <div class="col-md-10">
+		      	<input type="text" class="form-control floating-label" id="inputSearchLicenseRequests" placeholder="Search..." ng-model="searchExpiringLicenses">
+		      </div>
+	    	<label class="col-md-1 control-label"> Items per page</label>
+	    	<div class="col-md-1">
+				<input type="number" min="1" class="form-control" ng-model="itemsPerLicensesPage"/>
+			</div>
+		</div> 
+
+		<div class="table-responsive">		
+			<table class="table table-striped table-hover " id = "expiringLicensesId">
+				<thead>
+					<tr>
+						<td >
+							<a style="color:black" ng-click="sortTypeEL = 'name'; sortReverseEL = !sortReverseEL">
+					            Name 
+					            <span ng-show="sortTypeEL == 'name' && !sortReverseEL" class="fa fa-caret-down"></span>
+			      					<span ng-show="sortTypeEL == 'name' && sortReverseEL" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>
+						<td>
+							<a style="color:black" ng-click="sortTypeEL = 'profile'; sortReverseEL = !sortReverseEL">
+					            Profile 
+					            <span ng-show="sortTypeEL == 'profile' && !sortReverseEL" class="fa fa-caret-down"></span>
+		       					<span ng-show="sortTypeEL == 'profile' && sortReverseEL" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>
+						<td>
+							<a style="color:black" ng-click="sortTypeEL = 'expirationDate'; sortReverseEL = !sortReverseEL">
+					            Expiration 
+					            <span ng-show="sortTypeEL == 'expirationDate' && !sortReverseEL" class="fa fa-caret-down"></span>
+		       					<span ng-show="sortTypeEL == 'expirationDate' && sortReverseEL" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>
+						<td>
+							<a style="color:black" ng-click="sortTypeEL = 'maintenanceDate'; sortReverseEL = !sortReverseEL">
+					            Maintenance 
+					            <span ng-show="sortTypeEL == 'maintenanceDate' && !sortReverseEL" class="fa fa-caret-down"></span>
+		       					<span ng-show="sortTypeEL == 'maintenanceDate' && sortReverseEL" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>
+						
+						<td>
+							<a style="color:black" ng-click="sortTypeEL = 'email'; sortReverseEL = !sortReverseEL">
+					            eMail 
+					            <span ng-show="sortTypeEL == 'email' && !sortReverseEL" class="fa fa-caret-down"></span>
+		       					<span ng-show="sortTypeEL == 'email' && sortReverseEL" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>	
+						<td>
+							<a style="color:black" ng-click="sortTypeEL = 'company'; sortReverseEL = !sortReverseEL">
+					            Company 
+					            <span ng-show="sortTypeEL == 'company' && !sortReverseEL" class="fa fa-caret-down"></span>
+		       					<span ng-show="sortTypeEL == 'company' && sortReverseEL" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>
+						<td>
+							<a style="color:black" ng-click="sortTypeEL = 'local'; sortReverseEL = !sortReverseEL">
+					            Language 
+					            <span ng-show="sortTypeEL == 'local' && !sortReverseEL" class="fa fa-caret-down"></span>
+		       					<span ng-show="sortTypeEL == 'local' && sortReverseEL" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>	
+						<td>
+							<a style="color:black" ng-click="sortTypeEL = 'hardwareId'; sortReverseEL = !sortReverseEL">
+					            Hardware ID 
+					            <span ng-show="sortTypeEL == 'hardwareId' && !sortReverseEL" class="fa fa-caret-down"></span>
+		       					<span ng-show="sortTypeEL == 'hardwareId' && sortReverseEL" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>				
+						<td >
+							<a style="color:black">
+					            Edit
+				          	</a>
+						</td>
+
+						
+					</tr>
+				</thead>
+				<tbody>
+				<tr pagination-id="licensesPagination" dir-paginate="license in licenses | filter : searchExpiringLicenses | orderBy:sortTypeEL:sortReverseEL|itemsPerPage:itemsPerLicensesPage"  total-items="totalExpiringLicenses">
+						<td>{{license.name}}</td>
+		 				<td>{{license.profile}}</td>		
+						<td>{{license.expirationDate}}</td>
+						<td>{{license.maintenanceDate}}</td>						
+						<td>{{license.email}}</td>
+						<td>{{license.company}}</td>
+						<td>{{license.local}}</td>
+						<td>{{license.hardwareId}}</td>	
+						<td>
+							<button id="extendLicenseButton" class="btn btn-flat btn-small"
+									data-toggle="modal" data-target="#extendExistingLicenseCtrl" ng-click="setExpiringLicense(license)" data-request-id="{{license}}" data-toggle="tooltip" data-placement="bottom" title="Extend expiring lincese">
+								<i class="glyphicon glyphicon-edit  action-icon"></i>
+							</button>
+						</td>			
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+	<dir-pagination-controls
+	       pagination-id="licensesPagination"
+	       max-size="5"
+	       direction-links="true"
+	       boundary-links="true" 
+	       on-page-change="expiredLicensesPageChanged(newPageNumber-1)" >
+	    </dir-pagination-controls>
+	</div>
+	<br>
+	<!-- <div ng-repeat="license in licenses">
+		<p>{{license.email}}</p>
+	</div> -->
+	<br>
+	<br>
+
+	<h3 id="expiringFloatingLicenses">Expiring Floating License Configurations</h3>
+	<div class="list-group-item">
+		<div class="form-group">
+			<a class="pull-right" ng-click="jumpToFloatingLicensesView()" data-toggle="tooltip" data-placement="bottom" title="Go to floating licenses page"><i class="fa fa-share"></i> Floating License Configurations</a>
+		 </div> 
+	  
+
+	<div class="form-group  row" >
+		<div class="col-md-2">
+			<div class="radio radio-primary">
+	          <label>
+	            <input type="radio" name="optionsRadiosFlConfig" ng-model="optionDateFlConfig" value="optionExpiration" checked="">
+	            Expiration
+	          </label>
+	        </div>
+	     
+	        <div class="radio radio-primary">
+	          <label>
+	            <input type="radio" name="optionsRadiosFlConfig" ng-model="optionDateFlConfig"  value="optionMaintenance">
+	            Maintenance
+	          </label>
+	        </div>
+	     </div>
+	     <div class="col-md-1" style="padding-top:20px">
+	      	Expires until: 
+	      </div>
+	      <div class="col-md-2" style="padding-top:10px">
+			<input type="date" class="fwd" id="inputExpiringDateFlConfig" ng-model="expiringDateFlConfig" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;">
+			<!-- <date-input id="inputExpiringDateFlConfig" modelelement="expiringDateFlConfig" btncolor="black"> -->
+	      </div>
+      </div>
+		<div class="form-group" style="margin-bottom:70px">
+		     <div class="col-md-10">
+		      	<input type="text" class="form-control floating-label" id="inputSearchFloatingLicenseConfigs" placeholder="Search..." ng-model="searchExpiringFloatingLicenseConfig">
+		      </div>
+	    	<label class="col-md-1 control-label"> Items per page</label>
+	    	<div class="col-md-1">
+				<input type="number" min="1" class="form-control" ng-model="itemsPerFloatingLicensesConfigPage"/>
+			</div>
+		</div> 
+		
+	<div class="table-responsive">
+		<table class="table table-striped table-hover ">
+			<thead>
+				<tr>
+					<td >
+						<a style="color:black" ng-click="sortTypeFlConfig = 'group'; sortReverseFlConfig = !sortReverseFlConfig">
+				            User Group 
+				            <span ng-show="sortTypeFlConfig == 'groupname' && sortReverseFlConfig" class="fa fa-caret-down"></span>
+		      					<span ng-show="sortTypeFlConfig == 'groupname' && sortReverseFlConfig" class="fa fa-caret-up"></span>
+			          	</a>
+					</td>
+					<td>
+						<a style="color:black" ng-click="sortTypeFlConfig = 'profile'; sortReverseFlConfig = !sortReverseFlConfig">
+				            Profile 
+				            <span ng-show="sortTypeFlConfig == 'profile' && sortReverseFlConfig" class="fa fa-caret-down"></span>
+	       					<span ng-show="sortTypeFlConfig == 'profile' && sortReverseFlConfig" class="fa fa-caret-up"></span>
+			          	</a>
+					</td>				
+					<td>
+						<a style="color:black" ng-click="sortTypeFlConfig = 'expirationDate'; sortReverseFlConfig = !sortReverseFlConfig">
+				            Expiration 
+				            <span ng-show="sortTypeFlConfig == 'expirationDate' && sortReverseFlConfig" class="fa fa-caret-down"></span>
+	       					<span ng-show="sortTypeFlConfig == 'expirationDate' && sortReverseFlConfig" class="fa fa-caret-up"></span>
+			          	</a>
+					</td>
+					<td>
+						<a style="color:black" ng-click="sortTypeFlConfig = 'maintenanceDate'; sortReverseFlConfig = sortReverseFlConfig">
+				            Maintenance 
+				            <span ng-show="sortTypeFlConfig == 'maintenanceDate' && sortReverseFlConfig" class="fa fa-caret-down"></span>
+	       					<span ng-show="sortTypeFlConfig == 'maintenanceDate' && sortReverseFlConfig" class="fa fa-caret-up"></span>
+			          	</a>
+					</td>
+					<td >
+						<a style="color:black">
+				            Edit
+			          	</a>
+					</td>
+					
+				</tr>
+			</thead>
+			<tbody>
+				<tr pagination-id="floatingLicenseConfigurationsPagination" dir-paginate="floatingLicenseConfig in floatingLicenseConfigurations | filter : searchExpiringFloatingLicenseConfig | orderBy:sortTypeFlConfig:sortReverseFlConfig|itemsPerPage:itemsPerFloatingLicensesConfigPage" total-items="totalExpiringFloatingLicenseConfig">
+					<td>{{floatingLicenseConfig.group}}</td>
+					<td>{{floatingLicenseConfig.profile}}</td>
+					<td>{{floatingLicenseConfig.expirationDate}}</td>
+					<td>{{floatingLicenseConfig.maintenanceDate}}</td>
+					<td>
+						<button id="extendFLConfigButton" class="btn btn-flat btn-small"
+								data-toggle="modal" data-target="#extendExpiringFLConfigCtrl" ng-click="setExpiringFLConfig(floatingLicenseConfig)" data-request-id="{{floatingLicenseConfig}}" data-toggle="tooltip" data-placement="bottom" title="Extend expiring floating lincese configuration">
+							<i class="glyphicon glyphicon-edit  action-icon"></i>
+						</button>
+					</td>
+					
+				</tr>
+			</tbody>
+		</table>
+	</div>	
+
+	<dir-pagination-controls
+	   pagination-id="floatingLicenseConfigurationsPagination"
+       max-size="5"
+       direction-links="true"
+       boundary-links="true" 
+       on-page-change="expiringFloatingLicenseConfigsPageChanged(newPageNumber-1)" >
+    </dir-pagination-controls>
+    
+	</div>
+	<br>
+	<br>
+	<br>
+	
+	<h3 id="FloatingLicenses">Floating Licenses</h3>
+	<div class="list-group-item"> 
+	  
+
+		<div class="form-group  row" >
+			<div class="col-md-2">
+			
+				<div class="radio radio-primary">
+		          <label>
+		            <input type="radio" name="optionsRadiosflicense" ng-model="optionDateflicense" value="optionExpiration" checked="">
+		            Expiration
+		          </label>
+		        </div>
+		     
+		     </div>
+		     <div class="col-md-1" style="padding-top:20px">
+		      	Expires before: 
+		      </div>
+		      <div class="col-md-2" style="padding-top:10px">
+				<input type="date" class="fwd" id="inputExpiringDateflicense" ng-model="expiringDateflicense" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;">
+				<!-- <date-input id="inputExpiringDateflicense" modelelement="expiringDateflicense"  btncolor="black"> -->
+		      </div>
+	      </div>
+
+		<div class="form-group" style="margin-bottom:70px">
+		     <div class="col-md-10">
+		      	<input type="text" class="form-control floating-label" id="inputSearchFloatingLicensesRequests" placeholder="Search..." ng-model="searchExpiringFloatingLicenses">
+		      </div>
+	    	<label class="col-md-1 control-label"> Items per page</label>
+	    	<div class="col-md-1">
+				<input type="number" min="1" class="form-control" ng-model="itemsPerFloatingLicensesPage"/>
+			</div>
+		</div> 
+
+		<div class="table-responsive">
+			<table class="table table-striped table-hover ">
+				<thead>
+					<tr>
+						<td >
+							<a style="color:black" ng-click="sortTypeflicense = 'userId'; sortReverseflicense = !sortReverseflicense">
+					            User ID 
+					            <span ng-show="sortTypeflicense == 'userId' && !sortReverseflicense" class="fa fa-caret-down"></span>
+			      					<span ng-show="sortTypeflicense == 'userId' && sortReverseflicense" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>
+						<td>
+							<a style="color:black" ng-click="sortTypeflicense = 'profile'; sortReverseflicense = !sortReverseflicense">
+					            Profile 
+					            <span ng-show="sortTypeflicense == 'profile' && !sortReverseflicense" class="fa fa-caret-down"></span>
+		       					<span ng-show="sortTypeflicense == 'profile' && sortReverseflicense" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>
+						<td>
+							<a style="color:black" ng-click="sortTypeflicense = 'expirationDate'; sortReverseflicense = !sortReverseflicense">
+					            Expiration
+					            <span ng-show="sortTypeflicense == 'expirationDate' && !sortReverseflicense" class="fa fa-caret-down"></span>
+		       					<span ng-show="sortTypeflicense == 'expirationDate' && sortReverseflicense" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>
+						<td>
+							<a style="color:black" ng-click="sortTypeflicense = 'createdDate'; sortReverseflicense = !sortReverseflicense">
+					            Creation
+					            <span ng-show="sortTypeflicense == 'createdDate' && !sortReverseflicense" class="fa fa-caret-down"></span>
+		       					<span ng-show="sortTypeflicense == 'createdDate' && sortReverseflicense" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>
+						
+						<td>
+							<a style="color:black" ng-click="sortTypeflicense = 'hardwareId'; sortReverseflicense = !sortReverseflicense">
+					            Hardware ID 
+					            <span ng-show="sortTypeflicense == 'hardwareId' && !sortReverseflicense" class="fa fa-caret-down"></span>
+		       					<span ng-show="sortTypeflicense == 'hardwareId' && sortReverseflicense" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>	
+						<td>
+							<a style="color:black" ng-click="sortTypeflicense = 'profileRole'; sortReverseflicense = !sortReverseflicense">
+					            Role 
+					            <span ng-show="sortTypeflicense == 'profileRole' && !sortReverseflicense" class="fa fa-caret-down"></span>
+		       					<span ng-show="sortTypeflicense == 'profileRole' && sortReverseflicense" class="fa fa-caret-up"></span>
+				          	</a>
+						</td>			
+		
+		
+						
+					</tr>
+				</thead>
+				<tbody>
+					<tr pagination-id="FloatingLicensesPagination" dir-paginate="floatingLicense in floatingLicenses | filter : searchExpiringFloatingLicenses | orderBy:sortTypeflicense:sortReverseflicense|itemsPerPage:itemsPerFloatingLicensesPage"  total-items="totalExpiringFloatingLicenses">
+						<td>{{floatingLicense.userId}}</td>
+		 				<td>{{floatingLicense.profile}}</td>		
+						<td>{{floatingLicense.expirationDate}}</td>
+						<td>{{floatingLicense.createdDate}}</td>						
+						<td>{{floatingLicense.hardwareId}}</td>
+						<td>{{floatingLicense.profileRole}}</td>		
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<dir-pagination-controls
+		       pagination-id="FloatingLicensesPagination"
+		       max-size="5"
+		       direction-links="true"
+		       boundary-links="true" 
+		       on-page-change="expiringFloatingLicensesPageChanged(newPageNumber-1)" >
+		</dir-pagination-controls>
+	</div>
+	<br>
+	<br>
+	<br>
+
+</div>
+
+<!-- Extend expiring licenses -->
+<div class="modal fade" id="extendExistingLicenseCtrl" data-backdrop="static">
+    <div class="modal-dialog" style="width:85%">
+        <div class="modal-content">
+            <div class="modal-header-kpit">
+                <h4 class="modal-title">Extend expiring license</h4>
+            </div>
+
+
+            <div  id="editExpiringLicenseModalBody" class="modal-body" ng-click="showTooltip = false" ng-style="showTooltip && {'opacity':'0.5'}">
+				       <div class="row" style="padding:20px">	
+						<div class="col-md-6">
+							<form class="form-horizontal"  name="extendLicenseForm" id="extendLicenseFormID" 
+								style="background: #0089cd;  border-bottom: solid 10px #d7df00; color:white; padding: 10px; height: 425px; width: 500px;">
+								<fieldset>
+									<legend style="color:white">License details</legend>
+
+									<div class="form-group">
+										<label class="col-lg-3 control-label" style="color:white">eMail</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="licenseEmail" ng-model="license.email" style="color:white">
+										</div>
+									</div>	
+
+									<div class="form-group">
+										<label for="inputFirstName" class="col-lg-3 control-label" style="color:white">Name</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="licenseName" ng-model="license.name" style="color:white">
+										</div>
+									</div>
+									<div class="form-group">
+										<label for="inputSecondName" class="col-lg-3 control-label" style="color:white">Profile</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="licenseProfile" ng-model="license.profile" style="color:white">
+										</div>
+									</div>		
+									<div class="form-group">
+										<label for="inputCompany" class="col-lg-3 control-label" style="color:white">Company</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="licenseCompany" ng-model="license.company" style="color:white">
+										</div>
+									</div>								        
+									<div class="form-group">
+										<label for="inputContact" class="col-lg-3 control-label" style="color:white">Hardware ID</label>
+										<div class="col-lg-8">
+											<input type="text"  class="form-control" id="licenseHardwareId" ng-model="license.hardwareId" style="color:white">
+										</div>
+									</div>	
+									<div class="form-group">
+										<label for="inputLocale" class="col-lg-3 control-label" style="color:white">Expiration Date</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="licenseExpirationDate" ng-model="license.expirationDate" style="color:white">
+										</div>
+									</div>
+									<div class="form-group">
+										<label for="inputLocale" class="col-lg-3 control-label" style="color:white">Maintenance Date</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="licenseMaintenanceDate" ng-model="license.maintenanceDate" style="color:white">
+										</div>
+									</div>									        							        
+								</fieldset>
+							</form>
+						</div>
+
+						<div class="col-md-6">	
+							<form  class="form-horizontal"  name="expiringLicensForm" id="expiringLicensFormID" 
+									style="background: #0089cd;  border-bottom: solid 10px #d7df00; color:white; padding: 10px; width: 500px;">
+								<fieldset>
+									<legend style="color:white">Extend expiration date</legend>
+									<div class="form-group">
+										<label class="col-lg-3 control-label" style="color:white">Expiration date</label>
+						            	<div class="col-lg-6">
+											<input type="date" class="fwd" id="inputExpirationDate" ng-model="expirationDate" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;color: #6f7f87;background: transparent;">
+											<!-- <date-input id="inputExpirationDate" modelelement="expirationDate" btncolor="black" style="color:white"> -->
+						            	</div>
+						            	<span class="input-group-btn col-lg-3">
+					        				<button id="prolongExpirationDateButton" ng-disabled="expirationDate == null" class="btn btn-info btn-sm" type="button" ng-click="prolongExpirationForSelectedLicenses()">Apply</button>
+					      				</span>
+									</div>
+
+									<div class="form-group">
+										<label class="col-lg-3 control-label" style="color:white">Expiration in days</label>
+										<div class="col-lg-6">
+						            		<input type="number" class="form-control floating-label" placeholder="Number of days" ng-model="expirationDays" style="width: 205px; color: white;">
+						            	</div>
+						           		<span class="input-group-btn col-lg-3">
+					        				<button id="prolongExpirationDaysButton" ng-disabled="expirationDays == null || expirationDays.length == 0" class="btn btn-info btn-sm" type="button" ng-click="prolongExpirationDays()">Apply</button>
+					      				</span>
+									</div>
+									<div class="form-group">
+										<div class="col-lg-3"></div>
+										<label class="col-lg-9">
+					            			<input ng-model="synchronizeDates" type="checkbox"> Synchronize with maintenance date
+					          			</label>
+									</div>
+									<legend style="color:white">Extend maintenance date</legend>		
+									<div class="form-group">
+										<label class="col-lg-3 control-label" style="color:white">Maintenance Date</label>
+						            	<div class="col-lg-6">
+											<input type="date" class="fwd" id="inputMaintenanceDate" ng-model="maintenanceDate" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;color: #6f7f87;
+											background: transparent;">
+											<!-- <date-input id="inputMaintenanceDate" modelelement="maintenanceDate" btncolor="black" style="color:white"> -->
+						            	</div>
+						            	<span class="input-group-btn col-lg-3">
+					        				<button id="prolongMaintenanceDateButton" ng-disabled="synchronizeDates || maintenanceDate == null" class="btn btn-info btn-sm" type="button" ng-click="prolongMaintenanceForSelectedLicenses()">Apply</button>
+					      				</span>
+									</div>								        
+									<div class="form-group">
+										<label class="col-lg-3 control-label" style="color:white">Maintenance in days</label>
+										<div class="col-lg-6">
+						            		<input type="number" ng-disabled="synchronizeDates" class="form-control floating-label col-lg-3" placeholder="Number of days" ng-model="maintenanceDays" style="width: 205px;; color: white;">
+						            	</div>
+						           		<span class="input-group-btn col-lg-3">
+					        				<button id="prolongMaintenanceDaysButton" ng-disabled="synchronizeDates || maintenanceDays == null || maintenanceDays.length == 0" class="btn btn-info btn-sm" type="button" ng-click="prolongMaintenanceDays()">Apply</button>
+					      				</span>
+									</div>								        							        
+								</fieldset>
+							</form>
+						</div>
+
+						</div>
+
+            </div>
+            <div class="modal-footer">
+                <button id="closeButtonEditProfiles" type="button" class="btn btn-default" data-dismiss="modal" ng-click="expiredLicensesPageChanged(pagination.currentExpiringLicenses)">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Extend expiring floating license config -->
+<div class="modal fade" id="extendExpiringFLConfigCtrl" data-backdrop="static">
+    <div class="modal-dialog" style="width:85%">
+        <div class="modal-content">
+            <div class="modal-header-kpit">
+                <h4 class="modal-title">Extend expiring floating license configuration</h4>
+            </div>
+
+
+            <div  id="editExpiringFloatingLicenseConfigModalBody" class="modal-body" ng-click="showTooltip = false" ng-style="showTooltip && {'opacity':'0.5'}">
+				       <div class="row edit-license-body" style="padding:20px">	
+						<div class="col-md-6">
+							<form class="form-horizontal"  name="extendLicenseForm" id="extendLicenseFormID" 
+								style="background: #0089cd;  border-bottom: solid 10px #d7df00; color:white; padding: 10px; height: 425px; width: 500px;">
+								<fieldset>
+									<legend style="color:white">Floating license config details</legend>
+
+									<div class="form-group">
+										<label class="col-lg-3 control-label" style="color:white">eMail</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="licenseEmail" ng-model="licenseDetails.email" style="color:white">
+										</div>
+									</div>	
+
+									<div class="form-group">
+										<label for="inputGroup" class="col-lg-3 control-label" style="color:white">Group</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="licenseName" ng-model="licenseDetails.group" style="color:white">
+										</div>
+									</div>	
+									<div class="form-group">
+										<label for="inputSecondName" class="col-lg-3 control-label" style="color:white">Profile</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="licenseProfile" ng-model="licenseDetails.profile" style="color:white">
+										</div>
+									</div>	
+									<div class="form-group">
+										<label for="inputLocale" class="col-lg-3 control-label" style="color:white">Expiration Date</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="licenseExpirationDate" ng-model="licenseDetails.expirationDate" style="color:white">
+										</div>
+									</div>
+									<div class="form-group">
+										<label for="inputLocale" class="col-lg-3 control-label" style="color:white">Maintenance Date</label>
+										<div class="col-lg-8">
+											<input type="text" class="form-control" id="licenseMaintenanceDate" ng-model="licenseDetails.maintenanceDate" style="color:white">
+										</div>
+									</div>									        							        
+								</fieldset>
+							</form>
+						</div>
+
+						<div class="col-md-6">	
+							<form  class="form-horizontal"  name="expiringLicensForm" id="expiringLicensFormID" 
+									style="background: #0089cd;  border-bottom: solid 10px #d7df00; color:white; padding: 10px; width: 500px;">
+								<fieldset>
+									<legend style="color:white">Extend expiration date</legend>
+									<div class="form-group">
+										<label class="col-lg-3 control-label" style="color:white">Expiration date</label>
+						            	<div class="col-lg-6">
+											<input type="date" class="fwd" id="inputExpirationDate" ng-model="expirationDate" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;color: #6f7f87;background: transparent;">
+											<!-- <date-input id="inputExpirationDate" modelelement="expirationDate" btncolor="black" style="color:white"> -->
+						            	</div>
+						            	<span class="input-group-btn col-lg-3">
+					        				<button id="prolongExpirationDateButton" ng-disabled="expirationDate == null" class="btn btn-info btn-sm" type="button" ng-click="prolongExpirationForSelectedFLConfig()">Apply</button>
+					      				</span>
+									</div>
+
+									<div class="form-group">
+										<label class="col-lg-3 control-label" style="color:white">Expiration in days</label>
+										<div class="col-lg-6">
+						            		<input type="number" class="form-control floating-label" placeholder="Number of days" ng-model="expirationDays" style="width: 205px; color: white;">
+						            	</div>
+						           		<span class="input-group-btn col-lg-3">
+					        				<button id="prolongExpirationDaysButton" ng-disabled="expirationDays == null || expirationDays.length == 0" class="btn btn-info btn-sm" type="button" ng-click="prolongFLExpirationDays()">Apply</button>
+					      				</span>
+									</div>
+									<div class="form-group">
+										<div class="col-lg-3"></div>
+										<label class="col-lg-9">
+					            			<input ng-model="synchronizeDates" type="checkbox"> Synchronize with maintenance date
+					          			</label>
+									</div>
+									<legend style="color:white">Extend maintenance date</legend>		
+									<div class="form-group">
+										<label class="col-lg-3 control-label" style="color:white">Maintenance Date</label>
+						            	<div class="col-lg-6">
+											<input type="date" class="fwd" id="inputMaintenanceDate" ng-model="maintenanceDate" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;color: #6f7f87;background: transparent;">
+											<!-- <date-input id="inputMaintenanceDate" modelelement="maintenanceDate" btncolor="black" style="color:white"> -->
+						            	</div>
+						            	<span class="input-group-btn col-lg-3">
+					        				<button id="prolongMaintenanceDateButton" ng-disabled="synchronizeDates || maintenanceDate == null" class="btn btn-info btn-sm" type="button" ng-click="prolongMaintenanceForSelectedFLConfig()">Apply</button>
+					      				</span>
+									</div>								        
+									<div class="form-group">
+										<label class="col-lg-3 control-label" style="color:white">Maintenance in days</label>
+										<div class="col-lg-6">
+						            		<input type="number" ng-disabled="synchronizeDates" class="form-control floating-label col-lg-3" placeholder="Number of days" ng-model="maintenanceDays" style="width: 205px;; color: white;">
+						            	</div>
+						           		<span class="input-group-btn col-lg-3">
+					        				<button id="prolongMaintenanceDaysButton" ng-disabled="synchronizeDates || maintenanceDays == null || maintenanceDays.length == 0" class="btn btn-info btn-sm" type="button" ng-click="prolongFLMaintenanceDays()">Apply</button>
+					      				</span>
+									</div>								        							        
+								</fieldset>
+							</form>
+						</div>
+
+						</div>
+
+            </div>
+            <div class="modal-footer">
+                <button id="closeButtonEditProfiles" type="button" class="btn btn-default" data-dismiss="modal" ng-click="expiringFloatingLicenseConfigsPageChanged(pagination.currentExpiringFloatingLicensesConfig)">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+ <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+ </script>
+

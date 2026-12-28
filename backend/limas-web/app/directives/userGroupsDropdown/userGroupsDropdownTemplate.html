@@ -1,0 +1,37 @@
+<div class="dropdown">
+  <button class="btn btn-info dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" style="width:100%" 
+  	data-toggle="tooltip" data-placement="bottom" title="{{getAllGroups()}}">
+    {{selectedUserGroupLabels}}
+    <span class="caret"></span>
+  </button>
+  <ul id="userGroupDropDown" class="dropdown-menu" aria-labelledby="dropdownMenu1" ng-style="getDropDownWidth()" d>
+    <li id="userGroupDropDown" max-height:400px; overflow:auto">
+    	<user-groups  class="col-lg-12" 
+    				  selected="selected"
+    				  usergroupfilter="usergroupfilter"
+    				  filtercustomerconfig="filtercustomerconfig"
+    				  readonly="{{readonly}}"
+    				  treeid="{{treeid}}"
+    				  show-number-of-users="{{showNumberOfUsers}}"
+    				  disable-selections="disableSelections"
+    				  show-search-input="{{showSearchInput}}"
+    				  ></user-groups>
+    </li>
+  </ul>
+</div>
+
+<script>
+
+$(document).ready(function() {
+    // This command is used to initialize some elements and make them work properly
+    $.material.init();
+});
+
+$('#userGroupDropDown').on('click', function(event){
+	    // The event won't be propagated up to the document NODE and 
+	    // therefore delegated events won't be fired
+	    event.stopPropagation();
+	});
+	
+</script>  
+

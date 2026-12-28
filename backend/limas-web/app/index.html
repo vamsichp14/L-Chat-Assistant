@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--[if lt IE 7]>      <html lang="en" ng-app="limasApp" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html lang="en" ng-app="limasApp" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html lang="en" ng-app="limasApp" class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html lang="en" ng-app="limasApp" class="no-js"> <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>LIMAS - License Manager</title>
+  <meta name="description" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+ 
+  <link rel="stylesheet" href="public/css/normalize.css">
+  <link rel="stylesheet" href="public/css/main.css">
+  <link rel="stylesheet" href="public/css/bootstrap.min.css">
+  
+    <!-- Include roboto.css to use the Roboto web font, material.css to include the theme and ripples.css to style the ripple effect -->
+   <link href="public/css/roboto.min.css" rel="stylesheet">
+   <link href="public/css/material-fullpalette.min.css" rel="stylesheet">
+   <link href="public/css/ripples.min.css" rel="stylesheet">
+   
+   <link href="public/css/angular-ui-tree.min.css" rel="stylesheet" >
+   <link href="public/css/treeGrid.css" rel="stylesheet">     
+  <link rel="stylesheet" href="public/css/font-awesome.min.css">
+  
+  <link rel="stylesheet" type="text/css" href="public/css/rzslider.min.css"/>
+  
+  <link rel="stylesheet" href="fixed/ngNotificationsBar.min.css" />
+
+  <link rel="stylesheet" href="app.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+  
+ 
+</head>
+<body ng-cloak>
+ 
+  <!--[if lt IE 7]>
+      <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+  <![endif]-->
+<div ng-if="!isResetPasswordEnable">
+<div ng-controller="loginCtrl" ng-switch="limasState" >
+	  <div ng-switch-when="0" class="centered white-background">
+	  </div>
+	  <div ng-switch-when="1" class="centered white-background"  style="width:80%; padding:20px;">
+        <div ng-include="'modules/dbConfig/dbConfig.html'"></div>
+      </div>
+	  <div ng-switch-when="2" class="centered kpit-background" style="width:80%; padding:20px;">
+        <div ng-include="'modules/licensedServerConfig/licensedServerConfig.html'"></div>
+      </div>
+    <div ng-switch-when="3" class="centered kpit-background">
+      <div ng-include="'modules/login/login.html'"></div>
+    </div>
+    <div ng-switch-when="4">
+      <!-- NAVIGATION -->
+      <div ng-include="'modules/navBar/navBar.html'" ></div>
+      <!-- /NAVIGATION -->
+      
+      <!-- MAIN CONTAINER -->
+      <div  class="container" style="width:100%; padding-left: 0px;">
+        
+        <div style="margin-top:70px; margin-bottom:25px" ng-view></div>
+          
+        <footer ng-controller="navBarCtrl" class="footer">
+          <div class="row" >
+            <div class="col-md-2">
+                  <p style="margin:0"><i class="fa fa-copyright"></i> KPIT 2018-2021</p>
+                </div>
+                <div class="col-md-10">
+                  <span class="pull-right">Version {{version}}</span>	
+                </div>
+              </div>
+          </footer>
+      
+      </div>
+      <!-- /MAIN CONTAINER -->
+    </div>       
+    
+  </div>
+ </div> 
+  <!-- reset Password View start -->
+
+<div ng-controller="resetPasswordCtrl" ng-if="isResetPasswordEnable">
+
+<!--     MAIN CONTAINER -->
+    <div  class="container" style="width:100%; padding-left: 0px;">
+     <div class="col-md-1"></div>
+        <div class="col-md-2 col-sm-4" ng-include="'modules/resetPassword/resetPassword.html'" style="width: 32%;"></div> 
+        <footer ng-controller="navBarCtrl" class="footer">
+          <div class="row" >
+            <div class="col-md-2">
+                  <p style="margin:0"><i class="fa fa-copyright"></i> KPIT 2018-2021</p>
+                </div>
+              </div>
+          </footer>
+    </div>  
+</div>
+
+<!-- reset Password View End -->
+  
+	<notifications-bar class="notifications" closeIcon="fa fa-check notificationIcon" style="z-index:2000; margin:-50px; position: relative"></notifications-bar>
+ 
+
+  <!-- In production use:
+  <script src="//ajax.googleapis.com/ajax/libs/angularjs/x.x.x/angular.min.js"></script>
+  -->
+  
+  <script src="3rdparty/sugar.js"></script>
+  <script src="3rdparty/date.js"></script>
+  <script src="3rdparty/xml2json.min.js"></script>
+   
+
+ <script src="public/js/modernizr-2.8.3.min.js"></script>
+ <script src="public/js/lodash.min.js"></script>
+  <script src="public/js/jquery.min.js"></script>
+   <script src="public/js/underscore-min.js"></script>
+   <script src="public/js/json2.js"></script>
+   
+   
+  <script src="public/js/bootstrap.min.js"></script>
+  <script src="public/js/angular.min.js"></script>
+  <script src="public/js/angular-animate.min.js"></script>
+  <script src="public/js/angular-resource.min.js"></script>
+  <script src="public/js/angular-cookies.min.js"></script>
+  <script src="public/js/angular-translate.min.js"></script>
+  <script src="public/js/angular-sanitize.min.js"></script>  
+  <script src="public/js/angular-messages.min.js"></script>
+  <script src="public/js/angular-route.min.js"></script>
+  <script src="public/js/angular-idle.min.js"></script>
+  <script src="public/js/xlsx.full.min.js"></script>
+         
+
+  <script src="public/js/sha256.min.js"></script>
+  <script type="text/javascript" src="fixed/angularjs-dropdown-multiselect.min.js"></script>
+  
+  
+  <!-- jquery-bootstrap-modal-steps -->
+  <script src="public/js/ripples.min.js"></script>
+  <script src="public/js/material.min.js"></script>
+  <script src="public/js/jquery-bootstrap-modal-steps.min.js"></script>
+  
+  <script type="text/javascript" src="public/js/ui-bootstrap-tpls.min.js"></script>
+  
+  <script type="text/javascript" src="public/js/angular-ui-tree.min.js"></script>
+
+  <script src="public/js/dialogs-default-translations.min.js"></script>
+  <script src="public/js/dialogs.min.js"></script>
+  
+  <script src="public/js/ng-file-upload.min.js"></script>
+  <script src="public/js/tree-grid-directive.js"></script>
+  
+  <script src="public/js/dirPagination.js"></script>
+  
+  <script src="public/js/rzslider.min.js"></script>
+    
+  <script src="public/js/ngNotificationsBar.min.js"></script>
+
+
+  <script src="model/limasModel.js"></script>
+  <script src="app.js"></script>
+   
+  <script src="services/profileService/profileService.js"></script>
+  <script src="services/userService/userService.js"></script>
+  <script src="services/userGroupService/userGroupService.js"></script>
+  <script src="services/viewModelService/limasVMService.js"></script>
+  <script src="services/licenseRequestService/licenseRequestService.js"></script>
+  <script src="services/floatingLicenseService/floatingLicenseService.js"></script>  
+  <script src="services/systemUserService/systemUserService.js"></script>
+  <script src="services/featureService/featureService.js"></script>
+  <script src="services/loginService/loginService.js"></script>
+  <script src="services/applicationSettingsService/applicationSettingsService.js"></script>
+  <script src="services/globalSettingsService/globalSettingsService.js"></script>
+  <script src="services/serverLicensingService/serverLicensingService.js"></script>
+  <script src="services/standardLicenseService/standardLicenseService.js"></script>
+  <script src="services/licensedServerConfigService/licensedServerConfigService.js"></script>
+  <script src="services/licensingBackendService/licensingBackendService.js"></script>
+  <script src="services/customerService/customerService.js"></script>
+  <script src="services/reportsService/reportsService.js"></script>
+  <script src="services/resetPasswordService/resetPasswordService.js"></script>
+  <script src="services/connectorService/limasConnectorService.js"></script>
+  <script src="services/sharedIDService/sharedIDService.js"></script>
+  
+  <script src="config.js"></script>
+  <script src="modules/dbMigration/dbMigrationCtrl.js"></script>
+  <script src="modules/dbConfig/dbConfigCtrl.js"></script>
+  <script src="modules/updateServer/updateServerCtrl.js"></script>
+  <script src="modules/login/loginCtrl.js"></script>  
+  <script src="modules/help/limasHelpCtrl.js"></script>  
+  <script src="modules/licensesBaseController/licensesBaseCtrl.js"></script>
+  <script src="modules/licensedServerConfig/licensedServerConfigCtrl.js"></script>  
+  <script src="modules/navBar/navBar.js"></script>
+  <script src="modules/navBar/navBarCtrl.js"></script>
+  <script src="modules/navBar/userSettings/userSettingsCtrl.js"></script>  
+  <script src="modules/navBar/applicationSettings/applicationSettingsCtrl.js"></script>
+  <script src="modules/navBar/updatedCustomerLicense/updatedCustomerLicenseCtrl.js"></script> 
+  <script src="modules/dashboard/dashboard.js"></script>
+  <script src="modules/dashboard/dashboardCtrl.js"></script>
+  <script src="modules/dashboard/newLicense/newLicenseCtrl.js"></script>
+  <script src="modules/userLicenses/userLicenses.js"></script>
+  <script src="modules/userLicenses/userLicensesCtrl.js"></script>
+  <script src="modules/userLicenses/newUserLicense/newUserLicenseCtrl.js"></script>
+  <script src="modules/userLicenses/offlineGdprImport/gdprImportCtrl.js"></script>
+  <script src="modules/userLicenses/userHardwareIdsImport/userHardwareImportCtrl.js"></script>
+  <script src="modules/reports/reports.js"></script>
+  <script src="modules/reports/reportsFloatingLicenseConfigsCtrl.js"></script>
+  <script src="modules/reports/reportsFloatingLicenseCtrl.js"></script>
+  <script src="modules/reports/reportsStandardLicenseCtrl.js"></script>
+  <script src="modules/reports/reportsCtrl.js"></script>
+  <script src="modules/userLicenses/editUser/editUserCtrl.js"></script>
+  <script src="modules/userLicenses/updateConnectorData/updateConnectorUserDetailsCtrl.js"></script>
+  <script src="modules/userLicenses/confirmAction/confirmActionCtrl.js"></script>
+  <script src="modules/floatingLicenses/floatingLicenses.js"></script>
+  <script src="modules/floatingLicenses/floatingLicensesCtrl.js"></script>
+  <script src="modules/floatingLicenses/newFloatingLicense/newFloatingLicenseCtrl.js"></script>
+  <script src="modules/floatingLicenses/confirmAction/confirmActionCtrl.js"></script>
+  <script src="modules/systemUsers/systemUsers.js"></script>
+  <script src="modules/systemUsers/systemUsersCtrl.js"></script>
+  <script src="modules/systemUsers/editSystemUser/editSystemUserCtrl.js"></script>  
+  <script src="modules/systemUsers/systemUserFoundCtrl.js"></script>
+  <script src="modules/userGroups/userGroups.js"></script>
+  <script src="modules/userGroups/userGroupsCtrl.js"></script>
+  <script src="modules/standardLicenses/standardLicenses.js"></script>  
+  <script src="modules/standardLicenses/standardLicensesCtrl.js"></script>
+  <script src="modules/standardLicenses/newStandardLicenseCtrl.js"></script>
+  <script src="modules/standardLicenses/standardLicenseConfirmAction/standardLicenseConfirmActionCtrl.js"></script>
+  <script src="modules/serverLicensing/serverLicensing.js"></script>
+  <script src="modules/serverLicensing/serverLicensingCtrl.js"></script>
+  <script src="modules/serverLicensing/editCustomer/editCustomerCtrl.js"></script>
+  <script src="modules/serverLicensing/createServerLicense/createServerLicenseCtrl.js"></script>
+  <script src="modules/features/features.js"></script>
+  <script src="modules/features/featuresCtrl.js"></script>
+  <script src="modules/features/updateDetails/updateDetailsCtrl.js"></script>
+  <script src="modules/features/editFeature/editFeatureCtrl.js"></script>
+  <script src="modules/features/editVersion/editVersionCtrl.js"></script>
+  <script src="modules/features/editAccessLevel/editAccessLevelCtrl.js"></script>
+  <script src="modules/features/uploadFileDialog/uploadFileDialogCtrl.js"></script>
+  <script src="modules/profiles/profiles.js"></script>
+  <script src="modules/profiles/profilesCtrl.js"></script>
+  <script src="modules/profiles/profileTreeCtrl.js"></script>
+  <script src="modules/profiles/editProfile/editProfileCtrl.js"></script>
+  <script src="modules/profiles/configureProfile/configureProfileCtrl.js"></script>    
+  <script src="modules/profiles/editProfileRolesAndFeatures/editProfileRolesAndFeaturesCtrl.js"></script>  
+  <script src="modules/licensedServerConfig/licensedServerConfigCtrl.js"></script>  
+  <script src="modules/resetPassword/resetPassword.js"></script>
+  <script src="modules/resetPassword/resetPasswordCtrl.js"></script>        
+  <script src="directives/userGroups/userGroups.js"></script>
+  <script src="directives/userGroups/addUserGroup/addUserGroupCtrl.js"></script>
+  <script src="directives/userGroupsDropdown/userGroupsDropdown.js"></script>
+  <script src="directives/validatedInput/validatedInput.js"></script>
+  <script src="directives/focus/focus.js"></script>
+  <script src="directives/fileread/fileread.js"></script>
+  <script src="directives/profilesMultiSelect/profilesMultiSelect.js"></script>
+  <script src="directives/singleSelect/singleSelect.js"></script>
+  <script src="directives/licenseDetails/licenseDetails.js"></script>
+  <script src="directives/pwdInput/pwdInput.js"></script>
+  <script src="directives/dateInput/dateInput.js"></script>
+ 
+  <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+      
+
+  </script>  
+  
+ 
+</body>
+</html>

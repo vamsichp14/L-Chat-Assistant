@@ -1,0 +1,19 @@
+FROM artifactory.diagnostics.kpit.com/docker-central/com/kpit/diagnostics/kpit-backend-base:snapshot-latest
+
+RUN mkdir /opt/limas/
+
+WORKDIR /opt/limas/
+
+COPY ./limas-server/target/*-exec.jar /opt/limas/
+
+COPY ./limas-server/target/lib-assembly/ /opt/limas/
+
+COPY ./start.sh /opt/limas/
+
+RUN dos2unix /opt/limas/start.sh
+
+RUN chmod +x /opt/limas/start.sh
+
+EXPOSE 8083
+
+ENTRYPOINT ["/bin/sh", "/opt/limas/start.sh"]

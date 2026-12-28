@@ -1,0 +1,221 @@
+<div ng-controller="gdprImportCtrl"  id="gdprImportCtrl" class="modal fade"  data-backdrop="static">   
+    <div class="modal-dialog" style="width:80%; min-height:80%">
+        <div class="modal-content">
+            <div class="modal-header-kpit">
+            	<h3>Update Gdpr Consent details for User: '{{user.email}}'</h3>
+                <h4 class="js-title-step"></h4>
+            </div>
+            <div class="modal-body">
+  
+                <div class="row hide" data-step="1" data-title="Import Gdpr Data from file">
+                    <div class="col-md-12">
+	                    <div ng-if="isFileImport" class="form-group">             
+	                        	<input style="display:inline" type="file" id="file" name="file" file-model="setSelectedFile"/>
+	                        	<span ng-show="selectedFile != null">
+	                        		<a   ng-click="import()" 
+	                        			data-toggle="tooltip" data-placement="bottom" title="Import gdpr update file">
+	                        			<i class="fa fa-download fa-2x"></i>
+	                        		</a>
+	                        	</span>
+	                    </div>
+						<div class="row" style="padding:20px">	
+						<div class="col-md-6">
+							<form ng-if="gdprUpdate" class="form-horizontal"  name="GdprConsentForm" id="GdprConsentFormID" 
+								style="background: #0089cd;  border-bottom: solid 10px #d7df00; color:white; padding: 10px">
+								<fieldset>
+									<legend style="color:white">Gdpr details from imported file</legend>
+
+									<div class="form-group">
+										<label for="inputeditMail" class="col-lg-3 control-label" style="color:white">eMail</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputeditMail" ng-model="gdprUpdate.email" style="color:white">
+										</div>
+									</div>	
+
+									<div class="form-group">
+										<label for="inputGdprConsentStatus" class="col-lg-3 control-label" style="color:white">GdprConsent Status</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputGdprConsentStatus" ng-model="gdprUpdate.gdprConsentStatus" 
+												ng-style="getUserDetailStyle('gdprConsentStatus')">
+										</div>
+									</div>
+									<div class="form-group">
+										<label for="inputComments" class="col-lg-3 control-label" style="color:white">Comments</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputComments" ng-model="gdprUpdate.comments"  
+												ng-style="getUserDetailStyle('comments')">
+										</div>
+									</div>		
+									<div class="form-group">
+										<label for="inputGdprOperation" class="col-lg-3 control-label" style="color:white">Gdpr Operation</label>
+										<div class="col-lg-8">
+											<input type="text"  ng-disabled="true" class="form-control" id="inputGdprOperation" ng-model="gdprUpdate.gdprOperation"  
+												ng-style="getUserDetailStyle('gdprOperation')">
+										</div>
+									</div>					        															      
+								</fieldset>
+							</form>
+						</div>
+						</div>
+                </div>
+                </div>
+                <div class="row hide" data-step="2" data-title="Show User details">
+                <div class="col-md-6">	
+							<form ng-if="user" class="form-horizontal"  name="userForm" id="userFormID" 
+									style="background: #0089cd;  border-bottom: solid 10px #d7df00; color:white; padding: 10px">
+								<fieldset>
+									<legend style="color:white">Existing user details</legend>
+									<div class="form-group">
+										<label for="inputMail" class="col-lg-3 control-label" style="color:white">eMail</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputMail" ng-model="user.email" style="color:white">
+										</div>
+									</div>
+
+									<div class="form-group">
+										<label for="inputFirstName" class="col-lg-3 control-label" style="color:white">First name</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputFirstName" ng-model="user.firstName" style="color:white">
+										</div>
+									</div>
+									<div class="form-group">
+										<label for="inputSecondName" class="col-lg-3 control-label" style="color:white">Second name</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputSecondName" ng-model="user.lastName" style="color:white">
+										</div>
+									</div>		
+									<div class="form-group">
+										<label for="inputCompany" class="col-lg-3 control-label" style="color:white">Company</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputCompany" ng-model="user.company" style="color:white">
+										</div>
+									</div>								        
+									<div class="form-group">
+										<label for="inputContact" class="col-lg-3 control-label" style="color:white">Contact person</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true"  class="form-control" id="inputContact" ng-model="user.contact" style="color:white">
+										</div>
+									</div>	
+									<div class="form-group">
+										<label for="inputLocale" class="col-lg-3 control-label" style="color:white">Locale</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputLocale" ng-model="user.local" style="color:white">
+										</div>
+									</div>
+									<div class="form-group">
+										<label for="inputGdprConsentStatus" class="col-lg-3 control-label" style="color:white">GDPR Consent</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputGdprConsentStatus" ng-model="user.gdprConsent.status" style="color:white">
+										</div>
+									</div>									        							        
+								</fieldset>
+							</form>
+						</div>						
+						
+							<div ng-if="!user" style="height: 30px;width: 57%;background-color: rgb(234, 49, 49);margin-left: 323px;margin-top: 130px;">
+								<h4 style="margin-bottom: -6px;">
+								<div>
+									<span class="glyphicon glyphicon-warning-sign" style="color: white; padding: 5px 0px 0px 10px;"></span>
+									<span style="color: white; font-size: 16px; padding-left: 5px;">Error</span>
+								</div>
+								</h4>
+								<div style="padding-top: -3px;">
+									<h5 align="left" style="padding: 25px 0px 25px 20px; border-left: 1px solid; border-bottom: 1px solid; border-right: 1px solid; color: red;">User '{{gdprUpdate.email}}' does not exist! </h5>
+								</div>
+							</div>	
+						
+						<div class="col-md-6">	
+							<form ng-if="user" class="form-horizontal"  name="userForm" id="userFormID" 
+									style="background: #0089cd;  border-bottom: solid 10px #d7df00; color:white; padding: 10px">
+								<fieldset> 
+									<legend style="color:white">Updated user details</legend>
+									<div class="form-group">
+										<label for="inputMail" class="col-lg-3 control-label" style="color:white">eMail</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputMail" ng-model="user.email" style="color:white">
+										</div>
+									</div>
+
+									<div class="form-group">
+										<label for="inputFirstName" class="col-lg-3 control-label" style="color:white">First name</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputFirstName" ng-model="user.firstName" style="color:white">
+										</div>
+									</div>
+									<div class="form-group">
+										<label for="inputSecondName" class="col-lg-3 control-label" style="color:white">Second name</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputSecondName" ng-model="user.lastName" style="color:white">
+										</div>
+									</div>		
+									<div class="form-group">
+										<label for="inputCompany" class="col-lg-3 control-label" style="color:white">Company</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputCompany" ng-model="user.company" style="color:white">
+										</div>
+									</div>								        
+									<div class="form-group">
+										<label for="inputContact" class="col-lg-3 control-label" style="color:white">Contact person</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true"  class="form-control" id="inputContact" ng-model="user.contact" style="color:white">
+										</div>
+									</div>	
+									<div class="form-group">
+										<label for="inputLocale" class="col-lg-3 control-label" style="color:white">Locale</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputLocale" ng-model="user.local" style="color:white">
+										</div>
+									</div>
+									<div class="form-group" ng-if="gdprUpdate">
+										<label for="inputGdprConsentStatus" class="col-lg-3 control-label" style="color:white">GDPR Consent</label>
+										<div class="col-lg-8">
+											<input type="text" ng-disabled="true" class="form-control" id="inputGdprConsentStatus" ng-model="gdprUpdate.gdprConsentStatus" style="color:white">
+										</div>
+									</div>									        							        
+								</fieldset>
+							</form>
+						</div>
+						</div>
+						</div>
+            
+            <div class="modal-footer modal-footer-kpit">
+                <button type="button" class="btn btn-info js-btn-step pull-left" data-orientation="cancel" data-dismiss="modal"></button>
+                <button type="button" class="btn btn-info js-btn-step" data-orientation="previous"></button>
+                <button ng-disabled="hasErrors()" type="button" class="btn btn-info js-btn-step" data-orientation="next"></button>
+            </div>
+            
+        </div>
+    </div>
+</div>    
+      <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+      
+      $('#gdprImportCtrl').modalSteps({
+    	  btnCancelHtml: 'Cancel',
+    	  btnPreviousHtml: 'Previous',
+    	  btnNextHtml: 'Next',
+    	  btnLastStepHtml: 'Complete',
+    	  disableNextButton: false,
+    	  completeCallback: function(){ angular.element('#gdprImportCtrl').scope().updateUser(); },
+    	   callbacks: {
+    	        '1':  function(){ angular.element('#gdprImportCtrl').scope().setStep(1); },
+    	        '2':  function(){ angular.element('#gdprImportCtrl').scope().setStep(2); }
+    	    } 
+      });
+      
+      //triggered when modal 'gdprImportCtrl' is about to be shown
+      $('#gdprImportCtrl').on('show.bs.modal', function(e) {
+
+  	      $('.modal .modal-body').css('min-height', $(window).height() * 0.5);
+    	  
+          //get data-id attribute of the clicked element
+          var Id = $(e.relatedTarget).data('id');
+          angular.element('#gdprImportCtrl').scope().setID(Id);
+      });
+      
+      
+     </script>

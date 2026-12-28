@@ -1,0 +1,289 @@
+import groovy.json.JsonOutput
+
+class MavenModuleData implements Serializable {
+
+    String groupId
+    String artifactId
+    String version
+    String path
+
+    @Override
+    String toString() {
+        return 'MavenModuleData{' +
+                "groupId='" + groupId + '\'' +
+                ", artifactId='" + artifactId + '\'' +
+                ", version='" + version + '\'' +
+                ", path='" + path + '\'' +
+                '}'
+    }
+
+}
+pipeline {
+    agent { label 'linuxPune' }
+    options {
+        buildDiscarder(logRotator(artifactNumToKeepStr: '3'))
+    }
+    environment {
+        NODEJS_ID = 'NodeJS-20_12'
+        ARTIFACT_DIR_PATH = 'com/kpit/limas'
+        DEV_BRANCH = 'development'
+        JDK_ID = 'jdk_21'
+    }
+    tools {
+        nodejs NODEJS_ID
+    }
+    stages {
+        stage('Preparation') {
+            steps {
+                nodejs(NODEJS_ID) {
+                    library 'kpit-pipeline-utils-lib@3.4'
+                    execCmd 'git clean -dfx'
+                    withNPM(npmrcConfig: '31bb3cb7-cee7-4595-9fe1-7993405d00a7') {
+                        execCmd 'npm config fix'
+                        execCmd 'npm ci --legacy-peer-deps --verbose'
+                    }
+                }
+            }
+        }
+        stage('Code Quality Scan') {
+            steps {
+                // prevent build failure even if there are errors/warnings reported by lint this will be caught further by SonarQube
+                execCmd 'npm run lint || true'
+            }
+        }
+        stage('Build') {
+            steps {
+                execCmd 'npm run build'
+                script {
+                    packageJson = readJSON file: 'package.json'
+
+                    applicationVersion = packageJson.version
+                    applicationName = packageJson.name
+
+                    outputDirectory = 'dist'
+                }
+                zip dir: "$outputDirectory", glob: '', zipFile: "${outputDirectory}/../${applicationName}-${applicationVersion}.zip"
+                archiveArtifacts artifacts: "${applicationName}-${applicationVersion}.zip", fingerprint: true
+            }
+        }
+        stage('Reporting') {
+            parallel {
+                stage('Reporting - Jenkins') {
+                    steps {
+                        recordIssues(
+                            aggregatingResults: true,
+                            enabledForFailure: true,
+                            tools: [
+                                checkStyle(pattern: 'lint-result.xml')
+                            ]
+                        )
+                    }
+                }
+                stage('Reporting - Sonar') {
+                    when {
+                        branch DEV_BRANCH
+                    }
+                    steps {
+                        withSonarQubeEnv('Sonar') {
+                            execCmd "npx --package @syquel/sonarqube-scanner sonar-scanner -Dsonar.sources=src -Dsonar.projectVersion=${applicationVersion} -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_AUTH_TOKEN"
+                        }
+                    }
+                }
+                // TODO: ViolationsToBitbucketServer call fails with RejectedAccessException when using kpit-pipeline-utils-lib@3.4 needs to be checked
+                // stage('Reporting - Bitbucket') {
+                //     when {
+                //         changeRequest()
+                //     }
+                //     steps {
+                //         script {
+                //             // This try-catch is a workaround to display the correct stack-trace before it gets swallowed by CPS
+                //             try {
+                //                 bitbucketJobData = getBitbucketJobData()
+                //             } catch (Throwable t) {
+                //                 println t
+                //                 throw t
+                //             }
+                //         }
+
+            //         ViolationsToBitbucketServer([
+            //             bitbucketServerUrl: bitbucketJobData.bitbucketUrl, credentialsId: bitbucketJobData.bitbucketCredentialsId,
+            //             projectKey        : bitbucketJobData.projectKey, repoSlug: bitbucketJobData.repositoryName, pullRequestId: bitbucketJobData.pullRequestId,
+            //             minSeverity       : 'INFO', createSingleFileComments: true, createSingleFileCommentsTasks: true, commentOnlyChangedContent: true,
+            //             violationConfigs  : [
+            //                 [parser: 'CHECKSTYLE', pattern: '.*/lint-result.xml']
+            //             ]
+            //         ])
+            //     }
+            // }
+            }
+        }
+        stage('SCA scanning') {
+            environment {
+                WS_APIKEY = credentials('WhiteSourceKpitApiKey')
+                WS_WSS_URL = credentials('WhiteSourceAgentUrl')
+                WS_USERKEY = credentials('WhiteSourceUserKey')
+            }
+            when {
+                anyOf {
+                    changeRequest target: DEV_BRANCH
+                    branch DEV_BRANCH
+                    buildingTag()
+                }
+            }
+            steps {
+                script {
+                    env.WS_PROJECTNAME =  "${applicationName}-${applicationVersion}"
+                    env.WS_PRODUCTNAME = 'DIAG_LIM'
+                    def mavenModuleDataList = []
+                    def mavenModuleData = new MavenModuleData(
+                                                groupId: ARTIFACT_DIR_PATH,
+                                                artifactId: applicationName,
+                                                version: applicationVersion,
+                                                path: ''
+                                        )
+
+                    mavenModuleDataList << mavenModuleData
+
+                    env.MODULE_NAMES = JsonOutput.toJson(mavenModuleDataList)
+                    env.VULNERABILITY_CHECK_ENABLED = 'true'
+                    env.LICENSE_COMPLIANCE_CHECK_ENABLED = 'true'
+                }
+                execCmd 'curl -LJO https://unified-agent.s3.amazonaws.com/wss-unified-agent.jar'
+                withMaven(jdk: JDK_ID, publisherStrategy: 'EXPLICIT') {
+                    execCmd 'java -jar wss-unified-agent.jar'
+                }
+
+                script {
+                    try {
+                        bitbucketJobData = getBitbucketJobData()
+                    } catch (Throwable t) {
+                        println t
+                        throw t
+                    }
+                    def vulnerabilityStatus = downloadVulnerabilityReport(bitbucketJobData)
+                    if (!vulnerabilityStatus) {
+                        throw new Exception('Vulnerabilities and license compliance check failed. Please check log above.')
+                    }
+                }
+            }
+        }
+        stage('Generate OSS Compliance Artifact') {
+            environment {
+                WS_APIKEY = credentials('WhiteSourceKpitApiKey')
+                WS_WSS_URL = credentials('WhiteSourceAgentUrl')
+                WS_USERKEY = credentials('WhiteSourceUserKey')
+            }
+            when {
+                anyOf {
+                    changeRequest target: DEV_BRANCH
+                    branch DEV_BRANCH
+                    buildingTag()
+                }
+            }
+                steps {
+                    downloadSbomReport('oss-compliance')
+                withMaven(maven: 'mvn_3.9', jdk: 'jdk_21', publisherStrategy: 'EXPLICIT') {
+                    execCmd "mvn dependency:copy -Dartifact=com.kpit.diagnostic:osslc-maven-plugin-executer:1.0.0-SNAPSHOT -DoutputDirectory=${pwd} -Dmdep.useBaseVersion=true"
+                    execCmd "java -jar ${pwd}/osslc-maven-plugin-executer-1.0.0-SNAPSHOT.jar oss-compliance/${env.WS_PROJECTNAME}.zip"
+                }
+                }
+        }
+        stage('Deployment') {
+            when {
+                anyOf {
+                    branch DEV_BRANCH
+                    buildingTag()
+                }
+            }
+            steps {
+                rtBuildInfo captureEnv: true
+                rtUpload(
+                    serverId: 'ArtifactPune',
+                    spec: """
+                      {
+                        "files": [{
+                          "pattern": "${outputDirectory}/../${applicationName}-${applicationVersion}.zip",
+                          "target": "kpit-frontend-release/${ARTIFACT_DIR_PATH}/${applicationName}/${applicationVersion}/${
+                        applicationName}-${applicationVersion}.zip"
+                        }]
+                      }
+                    """
+                )
+                rtPublishBuildInfo serverId: 'ArtifactPune'
+                deployOsslComplianceArtifacts('ArtifactPune',
+                                    'kpit-frontend-release',
+                                    'kpit-frontend-release')
+            }
+        }
+        stage('Build and Publish Docker Image') {
+            when {
+                allOf {
+                    expression { return env.BRANCH_NAME == DEV_BRANCH || env.BRANCH_NAME?.startsWith('release/') || env.TAG_NAME }
+                    expression { return fileExists('Dockerfile') || fileExists('dockerfile') }
+                }
+            }
+            steps {
+                script {
+                    def imageName = "${DOCKER_ARTIFACTORY}/${ARTIFACT_DIR_PATH}/${applicationName}:${applicationVersion}"
+                    // Dockerfile copies ./dist, which the Build stage has already produced
+                    docker.withRegistry(env.ARTIFACTORY_REGISTRY, 'Artifactory-DevopsDiagnostics') {
+                        def dockerImage = docker.build(imageName, '.')
+                        dockerImage.push()
+                        def latestTag = env.BRANCH_NAME == DEV_BRANCH ? 'snapshot-latest' : 'latest'
+                        dockerImage.push(latestTag)
+                    }
+                    // used by the Docker Image Scan stage
+                    env.DOCKER_IMAGE_NAME = imageName
+                }
+            }
+        }
+        stage('Publish Docker Image Nexus Repo') {
+            when {
+                allOf {
+                    expression { return env.BRANCH_NAME == DEV_BRANCH || env.BRANCH_NAME?.startsWith('release/') || env.TAG_NAME }
+                    expression { return fileExists('Dockerfile') || fileExists('dockerfile') }
+                }
+            }
+            steps {
+                script {
+                    def parentRepoPath = applicationVersion.endsWith('-SNAPSHOT') ? 'kpit_external_platform_snapshot' : 'kpit_external_platform'
+                    def imageName = "${DOCKER_EXTERNAL_ARTIFACTORY}/${parentRepoPath}/${applicationName}:${applicationVersion}"
+                    // outer login lets docker pull the base image from artifactory.diagnostics.kpit.com
+                    docker.withRegistry(env.ARTIFACTORY_REGISTRY, 'Artifactory-DevopsDiagnostics') {
+                        docker.withRegistry("https://${DOCKER_EXTERNAL_ARTIFACTORY}", 'Artifactory-DevopsDiagnostics') {
+                            def dockerImage = docker.build(imageName, '.')
+                            dockerImage.push()
+                            dockerImage.push(env.BRANCH_NAME == DEV_BRANCH ? 'snapshot-latest' : 'latest')
+                        }
+                    }
+                }
+            }
+        }
+        stage('Docker Image Scan') {
+            environment {
+                WS_APIKEY = credentials('WhiteSourceKpitApiKey')
+                WS_WSS_URL = credentials('WhiteSourceAgentUrl')
+                WS_USERKEY = credentials('WhiteSourceUserKey')
+            }
+            when {
+                allOf {
+                    expression { return env.BRANCH_NAME == DEV_BRANCH || env.BRANCH_NAME?.startsWith('release/') || env.TAG_NAME }
+                    expression { return fileExists('Dockerfile') || fileExists('dockerfile') }
+                }
+            }
+            steps {
+                script {
+                    env.WS_PROJECTNAME = "${applicationName}-${applicationVersion}"
+                    env.WS_PRODUCTNAME = 'DIAG_LIM'
+                    docker.withRegistry(env.ARTIFACTORY_REGISTRY, 'Artifactory-DevopsDiagnostics') {
+                        def dockerImageId = sh(script: """docker images --filter="reference=${env.DOCKER_IMAGE_NAME}" --quiet""", returnStdout: true).trim()
+                        execCmd 'curl -LJO https://unified-agent.s3.amazonaws.com/wss-unified-agent.jar'
+                        writeFile(file: 'wss-docker-unified-agent.config', text: "docker.scanImages=true\ndocker.includes=${dockerImageId}\n")
+                        withMaven(jdk: JDK_ID, publisherStrategy: 'EXPLICIT') {
+                            execCmd 'java -jar wss-unified-agent.jar -c wss-docker-unified-agent.config'
+                        }
+                    }
+                }
+            }
+        }    }
+}

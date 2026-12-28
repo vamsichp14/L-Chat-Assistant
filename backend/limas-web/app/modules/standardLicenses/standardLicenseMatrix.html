@@ -1,0 +1,60 @@
+<div class="row-content" style=" width:150%" >
+
+	<!-- Standard LICENSES-->
+	<table class="table">
+		<!-- header -->
+		
+		<thead > 
+			<tr >
+				<td
+					ng-repeat="standardLicenseForHeader in getStandardLicenses(customer)| orderBy: 'productProfile.name'"
+					style="cursor: pointer;white-space: nowrap; border-bottom:0"
+					ng-mousedown=" toggleSelectedState(standardLicenseForHeader)"
+					class="licenseheader_top row_unselected"
+					data-toggle="tooltip" data-placement="top" title="Profile: {{standardLicenseForHeader.productProfile.name}}">
+					<label>{{standardLicenseForHeader.productProfile.name}}</label>
+						
+				</td>
+			</tr>
+		</thead>
+		<!-- /header -->
+		<tbody>
+			<!-- iterate over profiles -->
+			<tr  class="license_matrix_row">
+
+				<!-- LICENSE -->
+				<td ng-repeat="standardLicense in getStandardLicenses(customer) | orderBy: 'productProfile.name'"
+					style="padding:0; " class="licenseheader_top row_unselected">
+
+					<div 
+					     ng-class="getStdLicenseColor(standardLicense)"   
+					     ng-show="isStdLicenseFiltered(standardLicense) == false"
+						 ng-click="(isLicensingServer || customer.isCustomerConfig != true) && toggleSelectedState(standardLicense, $event)"
+						 style="cursor:pointer">
+					
+						<p data-toggle="tooltip" data-placement="top" title="User role: {{standardLicense.profileRole.name}}"
+						style="margin:0; white-space: nowrap; color: black;">{{standardLicense.profileRole.name}}
+							<a ng-click="setActiveTooltip(standardLicense)"  
+							class="pull-right"
+							tooltip-trigger="'none'" 
+							tooltip-is-open="tooltipToShow == standardLicense" 
+							tooltip-placement="bottom" 
+							uib-tooltip-template="'modules/standardLicenses/tooltip.html'" 
+							tooltip-class="profileTooltip"
+							tooltip-append-to-body="true">
+								<i class="fa fa-info" style="color: white; cursor:pointer; margin-right:5px"></i>
+							</a>
+						</p>
+						<p style="margin:0; color: black;">Number of licenses:          {{standardLicense.numberOfLicenses}}</p>						
+						<span id="expirationDate" style="color: black;"><i class="fa fa-hourglass-half" data-toggle="tooltip" data-placement="bottom" title="Expiration date"> </i> {{dateToString(standardLicense.expirationDate)}}</span>	
+						<span id="maintenanceDate" style="color: black;"><i class="fa fa-wrench" data-toggle="tooltip" data-placement="bottom" title="Maintenance date"> </i> {{dateToString(standardLicense.maintenanceDate)}}</span>
+					</div>
+				</td>
+				<!-- /LICENSE -->
+
+			</tr>
+			<!-- /iterate over profiles -->
+		</tbody>
+	</table>
+</div>
+<!-- /Standard LICENSES-->

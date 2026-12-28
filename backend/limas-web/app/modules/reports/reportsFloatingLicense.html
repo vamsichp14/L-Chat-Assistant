@@ -1,0 +1,653 @@
+<div class="col-md-12"  ng-controller="reportsFloatingLicenseCtrl">
+ 
+	<div class="row"></div>
+   
+   <div class="row">
+	<div style="padding-left:5px;padding-top:5px;" class="form-group-kpit licenses-type" data-placement="bottom">
+	<div ng-init="selectFloatingFilter=1"></div>
+	<input type="radio" ng-model="selectFloatingFilter" value="1" /> Floating Licenses
+	<input type="radio" ng-model="selectFloatingFilter" value="2" /> Deleted Floating Licenses
+	
+	</div>
+   
+   </div>
+   
+   <div ng-show = "IsFloatingVisible">
+	<div class="row" style="padding-right:5px">  
+   
+   <!-- Apply Clear -->
+	   <div class="form-group-kpit" data-toggle="tooltip" data-placement="bottom" title="Apply filter">
+		   <button id="flresetbtn" class="btn  btn-sm btn-info pull-right" style="color:black" type="button" 
+			ng-click="resetFilters()">Clear</button>
+		   <button id="flFilterbtn" class="btn  btn-sm btn-info pull-right" style="color:black" type="button" 
+			ng-click="applyFloatingLicenseFilters()">Apply</button>
+	   </div>
+	   
+	<!-- Excel Export -->
+   
+	 <div class="form-group-kpit">
+		<button type="button" class="btn  btn-sm pull-right btn-info" 
+		data-dismiss="modal" ng-click="getFloatingExport()">Excel Export</button>
+	</div>
+	</div>
+	 
+	 <!-- Quick Filters -->
+	  
+	 <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+	 <div class="panel panel-default filter-panel">
+	   <div class="panel-heading active" role="tab" id="headingfltwo">
+		 <h4 class="panel-title">
+		   <a role="button" data-toggle="collapse" data-parent="#accordion" data-target="#collapseflTwo" aria-expanded="true" aria-controls="collapseflTwo">
+			 Quick Filters
+		   </a>
+		 </h4>
+	   </div>
+	   <div id="collapseflTwo" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingfltwo">
+		 <div class="panel-body">
+		 <div class="form-group" style="margin-bottom:10px">
+			 <form  role="form" name="searchFloatingForm">
+   
+			   <div class="form-group-kpit">
+			   <input  class="form-control fs-m" ng-model="flemail"
+				placeholder="Email"></input>
+			   </div>
+			   
+				<div ng-dropdown-multiselect ng-model="flHardwareIds" selected-model="selectedFloatingHardwareIds" 
+					  id ="hardwareIdFloatingFilter" translation-texts="flhardwareIdText"  search-filter="searchflHardwareIdFilter" 
+					 options="flHardwareIds" extra-settings="flHardwareIdSettings" style="color:black">
+			   </div>
+   
+   
+			   <div class="form-group-kpit" data-toggle="tooltip" data-placement="bottom" title="Expiration date">
+				   <i class="fa fa-hourglass-half kpit-yellow-color"></i>
+				   <div class="mt-10">
+						<input class="wfd" type="date" id="flInputExpiryDate" ng-model="flExpirationDate" style="border: none;border-bottom: 1px solid #d2d2d2;">
+					</div>
+						<!-- <date-input  id="flInputExpiryDate" modelelement="flExpirationDate" appendtobody="true" btncolor="black"/>				 -->
+			   </div>
+		   
+			   <label class="mt-10">Created Date</label>
+			   <div class="form-group-kpit" data-toggle="tooltip" data-placement="bottom" title="Created date filter">
+				<div class="mt-10">
+					<input class="wfd" type="date" id="flInputCreatedDate" ng-model="flCreatedDate" style="border: none;border-bottom: 1px solid #d2d2d2;">
+				</div>   
+			   </div>
+		   
+		   </form>
+		   </div>			          
+		 </div>
+	   </div>
+	 </div>
+   </div>
+   
+   
+	<!-- Advanced Filters -->
+	
+	 <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+	 <div class="panel panel-default filter-panel">
+	   <div class="panel-heading active" role="tab" id="headingFloatingOne">
+		 <h4 class="panel-title">
+		   <a role="button" data-toggle="collapse" data-parent="#accordion" data-target="#collapseFloatingOne" aria-expanded="true" aria-controls="collapseFloatingOne">
+			 Advanced Filters
+		   </a>
+		 </h4>
+	   </div>
+	   <div id="collapseFloatingOne" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingFloatingOne">
+		 <div class="panel-body">
+		 <div class="form-group" style="margin-bottom:10px">
+			 <form  role="form" name="searchFloatingForm">
+			   <div class="table-responsive">
+				   <table class="table  table-bordered table-hover">					 						              
+				   <tr>				
+						  <td>	
+					   <label>Select Profile</label>
+					  <div class="form-group-kpit">
+						 <div class="col-sm-9">
+						   <ng-dropdown-multiselect ng-model="flProfileIds" selected-model="selectedFloatingProfileIds"  
+							  options="flProfileIds" extra-settings="flProfileIdSettings" 
+							   events="myEventListeners"				
+							   style="color:black">
+							</ng-dropdown-multiselect>					
+						   </div>
+					   </div>
+					   </td>
+					   <td>
+					   <label>Select Profile Role</label>
+						 <div class="form-group-kpit">
+						 <div class="col-sm-9">		  	
+						   <ng-dropdown-multiselect selected-model="selectedFloatingProfileRoleIds"   
+							   options="flProfileRoleIds" extra-settings="flProfileRoleIdSettings"
+							   style="color:black">
+						   </ng-dropdown-multiselect>						
+						   </div>
+						   </div>
+					   </td>
+				   </tr>
+					 <!-- <tr>
+					 <td>
+						 <label>Feature:</label>
+					   <div class="form-group-kpit">
+						 <div class="col-sm-9">
+					   <ng-dropdown-multiselect selected-model="selectedFloatingFeatureIds"   
+						   options="flFeatureIds" extra-settings="flFeatureIdSettings" events="myFeatureListeners"
+						   style="color:black">
+					   </ng-dropdown-multiselect>
+					   </div>
+					   </div>
+					 </td>
+					 <td>
+						 <label>Feature Version:</label>
+						 <div class="form-group-kpit">
+						 <div class="col-sm-9">
+					   <ng-dropdown-multiselect selected-model="selectedFloatingVersionIds"   
+					   options="flVersionIds"  extra-settings="flVersionIdSettings"
+					   style="color:black">
+					   </ng-dropdown-multiselect>	  		  	
+					   </div>
+					   </div>
+					 </td>
+   
+					 </tr> -->
+				   </table>
+			   </div>
+		   </form>
+		   </div>			          
+		 </div>
+	   </div>
+	 </div>
+   </div>
+	
+	</div>
+	
+	
+	<div ng-show = "IsDeletedFloatingVisible">
+	 <div class="row" style="padding-right:5px">  
+   
+   <!-- Apply Clear -->
+	   <div class="form-group-kpit" data-toggle="tooltip" data-placement="bottom" title="Apply filter">
+		   <button id="flresetbtn" class="btn  btn-sm btn-info pull-right" style="color:black" type="button" 
+			ng-click="resetDeletedFloatingFilters()">Clear</button>
+		   <button id="flFilterbtn" class="btn  btn-sm btn-info pull-right" style="color:black" type="button" 
+			ng-click="applyDeletedFloatingLicenseFilters()">Apply</button>
+	   </div>
+	   
+	<!-- Excel Export -->
+   
+	 <div class="form-group-kpit">
+		<button type="button" class="btn  btn-sm pull-right btn-info" 
+		data-dismiss="modal" ng-click="getDeletedFloatingExport()">Excel Export</button>
+	</div>
+	</div>
+	 
+	 <!-- Quick Filters -->
+	  
+	 <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+	 <div class="panel panel-default">
+	   <div class="panel-heading active" role="tab" id="headingflThree">
+		 <h4 class="panel-title">
+		   <a role="button" data-toggle="collapse" data-parent="#accordion" data-target="#collapseflThree" aria-expanded="true" aria-controls="collapseflThree">
+			 Quick Filters
+		   </a>
+		 </h4>
+	   </div>
+	   <div id="collapseflThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingflThree">
+		 <div class="panel-body">
+		 <div class="form-group" style="margin-bottom:10px">
+			 <form  role="form" name="searchFloatingForm">
+			   
+			   <div class="form-group-kpit">
+			   <input  class="form-control fs-m" ng-model="flemail"
+				placeholder="Email"></input>
+			   </div>
+				
+			   <div class="form-group-kpit">
+			   <input  class="form-control fs-m" type="text" id="flhardwareId" ng-model="flhardwareId"
+				placeholder="Hardware-Id"></input>
+				</div>
+   
+			   <div class="form-group-kpit" data-toggle="tooltip" data-placement="bottom" title="Expiration date">
+				   <i class="fa fa-hourglass-half kpit-yellow-color"></i>
+				   <div class="mt-10">
+						<input class="wfd" type="date" id="flInputExpiryDate" ng-model="flExpirationDate" style="border: none;border-bottom: 1px solid #d2d2d2;">
+					</div>
+			   </div>
+			   
+			   <div class="form-group-kpit" data-toggle="tooltip" data-placement="bottom" title="Deletion date">
+				   <i class="fa fa-trash kpit-yellow-color"></i>
+				   <div class="mt-10">
+						<input class="wfd" type="date" id="flInputDeletedDate" ng-model="flDeletionDate" style="border: none;border-bottom: 1px solid #d2d2d2;">
+					</div>
+			   </div>
+		   
+		   </form>
+		   </div>			          
+		 </div>
+	   </div>
+	 </div>
+   </div>
+   
+	</div>
+		<!-- Result display begins here, there are three tables to display depending upon filter selected -->
+	<div class="list-group-item" ng-show="messageFLDisplay" style="overflow-x:auto;">
+		<label>No Records were returned!</label> 
+	</div>
+	
+	 <!-- Result display begins here, there are three tables to display depending upon filter selected -->
+	<div class="list-group-item" ng-show="floatingLicenses.length > 0 || deletedFloatingLicenses.length > 0
+	|| filteredFloatingLicenses.length > 0 || filteredDeletedFloatingLicenses.length > 0 " style="overflow-x:auto;">
+	
+	<table class="table table-bordered table-striped table-hover" style="overflow-y: auto;" ng-show="floatingLicenses.length > 0 ">
+		   <thead>
+			   <tr>	
+				   <td style="font-size: 9px;">                 
+					   <a style="color:black" ng-click="sortTypeFL = 'profile'; sortReverseFL = !sortReverseFL">
+						   Profile 
+						   <span ng-show="sortTypeFL == 'profile' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'profile' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		          	
+				   </td>
+					<td style="font-size: 9px;">                 
+					   <a style="color:black" ng-click="sortTypeFL = 'profileRole'; sortReverseFL = !sortReverseFL">
+						   Profile Role 
+						   <span ng-show="sortTypeFL == 'profileRole' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'profileRole' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		          	
+				   </td> 	 			
+					<!-- <td style="font-size: 9px;">
+					 <a style="color:black" ng-click="sortTypeFL = 'feature'; sortReverseFL = !sortReverseFL">
+						   Feature
+						   <span ng-show="sortTypeFL == 'feature' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'feature' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		          
+				   </td>	
+					<td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'featureVersion'; sortReverseFL = !sortReverseFL">
+						   Feature Version
+						   <span ng-show="sortTypeFL == 'featureVersion' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'featureVersion' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td> -->
+				   <td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'email'; sortReverseFL = !sortReverseFL">
+						   Email
+						   <span ng-show="sortTypeFL == 'email' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'email' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td>								
+					<td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'contact'; sortReverseFL = !sortReverseFL">
+						   Contact
+						   <span ng-show="sortTypeFL == 'contact' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'contact' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td>						
+					<td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'hardwareId'; sortReverseFL = !sortReverseFL">
+						   Hardware ID
+						   <span ng-show="sortTypeFL == 'hardwareId' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'hardwareId' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td>										
+				 <td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'expirationDate'; sortReverseFL = !sortReverseFL">
+						   ExpiringOn 
+						   <span ng-show="sortTypeFL == 'expirationDate' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'expirationDate' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td>
+				   <td style="font-size: 9px;">
+						<a style="color:black" ng-click="sortTypeFL = 'createdDate'; sortReverseFL = !sortReverseFL">
+						   CreatedOn
+						   <span ng-show="sortTypeFL == 'createdDate' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'createdDate' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		         
+				   </td>	
+				   <td style="font-size: 9px;">
+						<a style="color:black" ng-click="sortTypeFL = 'deletedOn'; sortReverseFL = !sortReverseFL">
+						   DeletedOn
+						   <span ng-show="sortTypeFL == 'deletedOn' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'deletedOn' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		         
+				   </td>	
+							   
+			   </tr>
+		   </thead>
+		   <tbody>
+			   <tr pagination-id="floatingLicensePagination" dir-paginate="floatingLicense in floatingLicenses | filter : searchFloatingLicense | orderBy:sortTypeFL:sortReverseFL|itemsPerPage:itemsPerRequestsPage"  total-items="totalFloatingLicense">
+				   <td style="font-size: 9px;">{{floatingLicense.profile}}</td>				
+				   <td style="font-size: 9px;">{{floatingLicense.profileRole}}</td> 
+					<!-- <td style="font-size: 9px;">{{floatingLicense.feature}}</td>
+				   <td style="font-size: 9px;">{{floatingLicense.featureVersion}}</td>  -->
+				   <td style="font-size: 9px;">{{floatingLicense.email}}</td>				
+				   <td style="font-size: 9px;">{{floatingLicense.contact}}</td>			
+				   <td style="font-size: 9px;">{{floatingLicense.hardwareId}}</td>				
+				   <td style="font-size: 9px;">{{floatingLicense.expirationDate}} </td>
+				   <td style="font-size: 9px;">{{floatingLicense.createdDate}} </td>
+				   <td style="font-size: 9px;">{{}}</td>				
+			   </tr>		
+		   </tbody>
+	   </table>	
+	   
+	   <dir-pagination-controls
+		  ng-show="floatingLicenses.length > 0"	 
+		  pagination-id="floatingLicensePagination"
+		  max-size="5"
+		  direction-links="true"
+		  boundary-links="true" 
+		  on-page-change="floatingLicensePageChanged(newPageNumber-1)" >
+	   </dir-pagination-controls>
+	   
+		<table class="table table-bordered table-striped table-hover" style="overflow-y: auto;" ng-show="filteredFloatingLicenses.length > 0 ">
+		   <thead>
+			   <tr>
+				   <td style="font-size: 9px;">                 
+					   <a style="color:black" ng-click="sortTypeFL = 'profile'; sortReverseFL = !sortReverseFL">
+						   Profile 
+						   <span ng-show="sortTypeFL == 'profile' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'profile' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		          	
+				   </td>
+					<td style="font-size: 9px;">                 
+					   <a style="color:black" ng-click="sortTypeFL = 'profileRole'; sortReverseFL = !sortReverseFL">
+						   Profile Role 
+						   <span ng-show="sortTypeFL == 'profileRole' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'profileRole' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		          	
+				   </td> 	 			
+					<!-- <td style="font-size: 9px;">
+					 <a style="color:black" ng-click="sortTypeFL = 'feature'; sortReverseFL = !sortReverseFL">
+						   Feature
+						   <span ng-show="sortTypeFL == 'feature' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'feature' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		          
+				   </td>	
+					<td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'featureVersion'; sortReverseFL = !sortReverseFL">
+						   Feature Version
+						   <span ng-show="sortTypeFL == 'featureVersion' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'featureVersion' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td> -->
+				   <td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'email'; sortReverseFL = !sortReverseFL">
+						   Email
+						   <span ng-show="sortTypeFL == 'email' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'email' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td>			
+					<td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'contact'; sortReverseFL = !sortReverseFL">
+						   Contact
+						   <span ng-show="sortTypeFL == 'contact' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'contact' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td>				
+					<td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'hardwareId'; sortReverseFL = !sortReverseFL">
+						   Hardware ID
+						   <span ng-show="sortTypeFL == 'hardwareId' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'hardwareId' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td>	
+				 <td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'expirationDate'; sortReverseFL = !sortReverseFL">
+						   ExpiringOn
+						   <span ng-show="sortTypeFL == 'expirationDate' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'expirationDate' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td>
+				   <td style="font-size: 9px;">
+						<a style="color:black" ng-click="sortTypeFL = 'createdDate'; sortReverseFL = !sortReverseFL">
+						   CreatedOn
+						   <span ng-show="sortTypeFL == 'createdDate' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'createdDate' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		         
+				   </td>	
+				   <td style="font-size: 9px;">
+						<a style="color:black" ng-click="sortTypeFL = 'deletedOn'; sortReverseFL = !sortReverseFL">
+						   DeletedOn 
+						   <span ng-show="sortTypeFL == 'deletedOn' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'deletedOn' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		         
+				   </td>	
+			   </tr>
+		   </thead>
+		   <tbody>
+			   <tr pagination-id="filterFloatingLicensePagination" dir-paginate="filteredFloatingLicense in filteredFloatingLicenses | filter : searchFloatingLicense | orderBy:sortTypeFL:sortReverseFL|itemsPerPage:itemsPerRequestsPageFilter" total-items="totalFilteredFloatingLicenses">
+				   <td style="font-size: 9px;">{{filteredFloatingLicense.profile}}</td>				
+				   <td style="font-size: 9px;">{{filteredFloatingLicense.profileRole}}</td> 
+					<!-- <td style="font-size: 9px;">{{filteredFloatingLicense.feature}}</td>
+				   <td style="font-size: 9px;">{{filteredFloatingLicense.featureVersion}}</td>  -->
+				   <td style="font-size: 9px;">{{filteredFloatingLicense.email}}</td>				
+				   <td style="font-size: 9px;">{{filteredFloatingLicense.contact}}</td>				
+				   <td style="font-size: 9px;">{{filteredFloatingLicense.hardwareId}}</td>				
+				   <td style="font-size: 9px;">{{filteredFloatingLicense.expirationDate}} </td>
+				   <td style="font-size: 9px;">{{filteredFloatingLicense.createdDate}} </td>
+				   <td style="font-size: 9px;">{{}}</td>				
+			   </tr>			
+		   </tbody>
+	   </table>	
+	   
+	   <dir-pagination-controls
+		  ng-show="filteredFloatingLicenses.length > 0"      
+		  pagination-id="filterFloatingLicensePagination"
+		  max-size="5"
+		  direction-links="true"
+		  boundary-links="true" 
+		  on-page-change="filterFloatingLicensePageChanged(newPageNumber-1)" >
+	   </dir-pagination-controls>
+	   
+		<table  ng-show="deletedFloatingLicenses.length > 0" class="table table-bordered table-striped table-hover" style="overflow-y: auto;">
+		   <thead>
+			   <tr>	
+				   <td style="font-size: 9px;">                 
+					   <a style="color:black" ng-click="sortTypeFL = 'profile'; sortReverseFL = !sortReverseFL">
+						   Profile 
+						   <span ng-show="sortTypeFL == 'profile' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'profile' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		          	
+				   </td>
+					<td style="font-size: 9px;">                 
+					   <a style="color:black" ng-click="sortTypeFL = 'profileRole'; sortReverseFL = !sortReverseFL">
+						   Profile Role 
+						   <span ng-show="sortTypeFL == 'profileRole' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'profileRole' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		          	
+				   </td> 	 			
+					<!-- <td style="font-size: 9px;">
+					 <a style="color:black" ng-click="sortTypeFL = 'feature'; sortReverseFL = !sortReverseFL">
+						   Feature
+						   <span ng-show="sortTypeFL == 'feature' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'feature' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		          
+				   </td>	
+					<td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'featureVersion'; sortReverseFL = !sortReverseFL">
+						   Feature Version
+						   <span ng-show="sortTypeFL == 'featureVersion' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'featureVersion' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td> -->
+				   <td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'email'; sortReverseFL = !sortReverseFL">
+						   Email
+						   <span ng-show="sortTypeFL == 'email' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'email' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td>							
+					<td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'contact'; sortReverseFL = !sortReverseFL">
+						   Contact
+						   <span ng-show="sortTypeFL == 'contact' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'contact' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td>						
+					<td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'hardwareId'; sortReverseFL = !sortReverseFL">
+						   Hardware ID
+						   <span ng-show="sortTypeFL == 'hardwareId' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'hardwareId' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td>			  
+				   <td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'expirationDate'; sortReverseFL = !sortReverseFL">
+						   ExpiringOn
+						   <span ng-show="sortTypeFL == 'expirationDate' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'expirationDate' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td>	
+					<td style="font-size: 9px;">
+						<a style="color:black" ng-click="sortTypeFL = 'createdDate'; sortReverseFL = !sortReverseFL">
+						   CreatedOn 
+						   <span ng-show="sortTypeFL == 'createdDate' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'createdDate' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		         
+				   </td>	
+				   <td style="font-size: 9px;">
+						<a style="color:black" ng-click="sortTypeFL = 'deletedOn'; sortReverseFL = !sortReverseFL">
+						   DeletedOn
+						   <span ng-show="sortTypeFL == 'deletedOn' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'deletedOn' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		         
+				   </td>					
+			   </tr>
+		   </thead>
+		   <tbody>
+			   <tr pagination-id="deletedFloatingLicensePagination" dir-paginate="deletedFloatingLicense in deletedFloatingLicenses | filter : searchFloatingLicense | orderBy:sortTypeFL:sortReverseFL|itemsPerPage:itemsPerRequestsPageDeleted" total-items="totalDeletedFloatingLicense">			 	
+				   <td style="font-size: 9px;">{{deletedFloatingLicense.profile}}</td>				
+				   <td style="font-size: 9px;">{{deletedFloatingLicense.profileRole}}</td>
+				   <!-- <td style="font-size: 9px;">{{deletedFloatingLicense.feature}}</td>
+				   <td style="font-size: 9px;">{{deletedFloatingLicense.featureVersion}}</td> -->
+				   <td style="font-size: 9px;">{{deletedFloatingLicense.email}}</td>				
+				   <td style="font-size: 9px;">{{deletedFloatingLicense.contact}}</td>				
+				   <td style="font-size: 9px;">{{deletedFloatingLicense.hardwareId}}</td>				
+				   <td style="font-size: 9px;">{{deletedFloatingLicense.expirationDate}}</td>
+				   <td style="font-size: 9px;">{{deletedFloatingLicense.createdDate}}</td>
+				   <td style="font-size: 9px;">{{deletedFloatingLicense.deletedOn}}</td>
+				   
+			   </tr>  
+		   </tbody>
+	   </table>	
+	   
+		 <dir-pagination-controls
+		  ng-show="deletedFloatingLicenses.length > 0"      
+		  pagination-id="deletedFloatingLicensePagination"
+		  max-size="5"
+		  direction-links="true"
+		  boundary-links="true" 
+		  on-page-change="deleteFloatingLicensePageChanged(newPageNumber-1)" >
+	   </dir-pagination-controls>
+	   
+		  <table  ng-show="filteredDeletedFloatingLicenses.length > 0" class="table table-bordered table-striped table-hover" style="overflow-y: auto;">
+		   <thead>
+			   <tr>	
+				   <td style="font-size: 9px;">                 
+					   <a style="color:black" ng-click="sortTypeFL = 'profile'; sortReverseFL = !sortReverseFL">
+						   Profile 
+						   <span ng-show="sortTypeFL == 'profile' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'profile' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		          	
+				   </td>
+					<td style="font-size: 9px;">                 
+					   <a style="color:black" ng-click="sortTypeFL = 'profileRole'; sortReverseFL = !sortReverseFL">
+						   Profile Role 
+						   <span ng-show="sortTypeFL == 'profileRole' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'profileRole' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		          	
+				   </td> 	 			
+					<!-- <td style="font-size: 9px;">
+					 <a style="color:black" ng-click="sortTypeFL = 'feature'; sortReverseFL = !sortReverseFL">
+						   Feature
+						   <span ng-show="sortTypeFL == 'feature' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'feature' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		          
+				   </td>	
+					<td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'featureVersion'; sortReverseFL = !sortReverseFL">
+						   Feature Version
+						   <span ng-show="sortTypeFL == 'featureVersion' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'featureVersion' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td> -->
+				   <td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'email'; sortReverseFL = !sortReverseFL">
+						   Email
+						   <span ng-show="sortTypeFL == 'email' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'email' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td>							
+					<td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'contact'; sortReverseFL = !sortReverseFL">
+						   Contact
+						   <span ng-show="sortTypeFL == 'contact' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'contact' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td>						
+					<td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'hardwareId'; sortReverseFL = !sortReverseFL">
+						   Hardware ID
+						   <span ng-show="sortTypeFL == 'hardwareId' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'hardwareId' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td>			  
+				   <td style="font-size: 9px;">
+					   <a style="color:black" ng-click="sortTypeFL = 'expirationDate'; sortReverseFL = !sortReverseFL">
+						   ExpiringOn
+						   <span ng-show="sortTypeFL == 'expirationDate' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'expirationDate' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		        
+				   </td>	
+					<td style="font-size: 9px;">
+						<a style="color:black" ng-click="sortTypeFL = 'createdDate'; sortReverseFL = !sortReverseFL">
+						   CreatedOn 
+						   <span ng-show="sortTypeFL == 'createdDate' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'createdDate' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		         
+				   </td>	
+				   <td style="font-size: 9px;">
+						<a style="color:black" ng-click="sortTypeFL = 'deletedOn'; sortReverseFL = !sortReverseFL">
+						   DeletedOn
+						   <span ng-show="sortTypeFL == 'deletedOn' && sortReverseFL" class="fa fa-caret-down"></span>
+							  <span ng-show="sortTypeFL == 'deletedOn' && sortReverseFL" class="fa fa-caret-up"></span>
+						 </a>		         
+				   </td>					
+			   </tr>
+		   </thead>
+		   <tbody>
+			   <tr pagination-id="deletedFilteredFloatingLicensePagination" dir-paginate="filteredDeletedFloatingLicense in filteredDeletedFloatingLicenses | filter : searchFloatingLicense | orderBy:sortTypeFL:sortReverseFL|itemsPerPage:itemsPerRequestsPageDeleted" total-items="totalDeletedFilteredFloatingLicense">			 	
+				   <td style="font-size: 9px;">{{filteredDeletedFloatingLicense.profile}}</td>				
+				   <td style="font-size: 9px;">{{filteredDeletedFloatingLicense.profileRole}}</td>
+				   <!-- <td style="font-size: 9px;">{{filteredDeletedFloatingLicense.feature}}</td>
+				   <td style="font-size: 9px;">{{filteredDeletedFloatingLicense.featureVersion}}</td> -->
+				   <td style="font-size: 9px;">{{filteredDeletedFloatingLicense.email}}</td>				
+				   <td style="font-size: 9px;">{{filteredDeletedFloatingLicense.contact}}</td>				
+				   <td style="font-size: 9px;">{{filteredDeletedFloatingLicense.hardwareId}}</td>				
+				   <td style="font-size: 9px;">{{filteredDeletedFloatingLicense.expirationDate}}</td>
+				   <td style="font-size: 9px;">{{filteredDeletedFloatingLicense.createdDate}}</td>
+				   <td style="font-size: 9px;">{{filteredDeletedFloatingLicense.deletedOn}}</td>
+				   
+			   </tr>  
+		   </tbody>
+	   </table>	
+	   
+		 <dir-pagination-controls
+		  ng-show="filteredDeletedFloatingLicenses.length > 0"      
+		  pagination-id="deletedFilteredFloatingLicensePagination"
+		  max-size="5"
+		  direction-links="true"
+		  boundary-links="true" 
+		  on-page-change="deleteFilteredFloatingLicensePageChanged(newPageNumber-1)" >
+	   </dir-pagination-controls>
+	   
+	   
+	   </div>
+	
+	</div>
+	
+	 <script>
+	 
+		 $(document).ready(function() {
+			 // This command is used to initialize some elements and make them work properly
+			 $.material.init();
+		 });
+	</script>

@@ -1,0 +1,203 @@
+<div class="modal fade" ng-controller="editProfileRolesAndFeaturesCtrl"  id="editProfileRolesAndFeaturesCtrl" data-backdrop="static">
+    <div class="modal-dialog" style="width:80%">
+        <div class="modal-content">
+            <div class="modal-header-kpit">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                <h4 class="modal-title">Edit profile</h4>
+            </div>
+            
+			<div  ng-show="showTooltip" class="shadow-z-2" style='background:blue; position: absolute; top:160px; left: 250px; color: #ececec; background-color: rgba(101, 101, 101, 0.901961); border-radius: 20px; padding:10px; z-index: 100;
+							    font-family: "Helvetica Neue",Helvetica,Arial,sans-serif;     font-size: 16px;
+			font-style: normal;
+			font-weight: 400;
+			max-width: 600px;
+			' >
+				<div><i class="fa fa-lightbulb-o fa-4x" aria-hidden="true" style="float:left; margin-right: 20px"></i></div> <div>Select one or more root <strong>features</strong> to define the structure of the profile.
+					<br>Create <strong>roles</strong> to manage different feature configurations i.e. feature version and (optional) access level selection per feature.
+				</div> 
+			</div>
+
+            <div id="editProfileModalBody" class="modal-body" ng-click="showTooltip = false" ng-style="showTooltip && {'opacity':'0.5'}">           
+
+				<form class="form-horizontal" name="profileEditForm" novalidate>
+	
+				<!-- FEATURES -->
+			   <div class="form-group" style="margin-bottom: 20px">
+			   		<label class="col-md-1 control-label">Features</label>
+			  		<div class="col-md-11" style="margin:0">
+						
+
+						<table class="table table-striped table-hover " style="margin:0">
+							<thead >
+								<tr >
+									<td >
+										<a style="color:black" ng-click="sortTypeF = 'nameF'; sortReverseF = !sortReverseF">
+								            Feature
+								            <span ng-show="sortTypeF == 'nameF' && !sortReverseF" class="fa fa-caret-down"></span>
+				        					<span ng-show="sortTypeF == 'nameF' && sortReverseF"  class="fa fa-caret-up"></span>
+							          	</a>
+									</td>
+								
+									
+								</tr>
+							</thead>
+							<tbody>
+								<tr ng-repeat="feature in oldProfile.features 
+													 | orderBy:sortType:sortReverse">
+									<td>
+										{{feature.name}}
+									</td>
+									<td>
+										<button ng-click="deleteFeature(feature)" class="btn btn-flat btn-small pull-right"
+												 data-toggle="tooltip" data-placement="bottom" title="Remove feature">
+												 <i class="fa fa-trash-o fa-lg action-icon"></i>
+										</button>
+									</td>
+								</tr>
+							</tbody>
+						</table>	
+
+						<ng-dropdown-multiselect id="featureSelectionId" selected-model="selectedFeatures" options="selectableFeatures" extra-settings="featureSettings"
+							events="featureEvents" translation-texts="featureText" ng-hide="selectableFeatures.length == 0">
+						</ng-dropdown-multiselect>			   	
+					</div>
+				</div>			    	
+	
+	
+				<!-- ROLES -->
+			   <div class="form-group">
+			  		<label class="col-md-1 control-label">Roles</label>
+			  		<div class="col-md-11">
+			  		
+						<table class="table table-striped table-condensed table-hover " style="margin-bottom:5px">
+							<thead >
+								<tr >
+									<td>
+										<a style="color:black" ng-click="sortType = 'name'; sortReverse = !sortReverse">
+								            Role Name 
+								            <span ng-show="sortType == 'name' && !sortReverse" class="fa fa-caret-down"></span>
+				        					<span ng-show="sortType == 'name' && sortReverse"  class="fa fa-caret-up"></span>
+							          	</a>
+									</td>
+									<td >
+										<a style="color:black" ng-click="sortType = 'value'; sortReverse = !sortReverse">
+								            Value 
+								            <span ng-show="sortType == 'value' && !sortReverse" class="fa fa-caret-down"></span>
+				        					<span ng-show="sortType == 'value' && sortReverse"  class="fa fa-caret-up"></span>
+							          	</a>
+									</td>			
+									
+								</tr>
+							</thead>
+							<tbody>
+								<tr ng-repeat="role in oldProfile.profileRoles 
+													 | orderBy:sortType:sortReverse">
+									<td><input type="text" required class="form-control" ng-model="role.name" ng-change="checkRoleNames()"/></td>
+									<td><input type="number" required min="0" class="form-control" ng-model="role.value" ng-change="checkRoleValues()"/></td>
+									<td>
+										<button ng-click="deleteRole(role)" class="btn btn-flat btn-small pull-right"
+												 data-toggle="tooltip" data-placement="bottom" title="Delete role">
+												 <i class="fa fa-trash-o fa-lg action-icon"></i>
+										</button>
+										<button ng-click="updateRole(role)" class="btn btn-flat btn-small pull-right"
+												 data-toggle="tooltip" data-placement="bottom" title="Update role">
+												 <i class="fa fa-floppy-o fa-lg action-icon"></i>
+										</button>
+									</td>
+								</tr>
+
+								<!-- Row to enter new role -->
+								<tr>
+									<td><input type="text" required class="form-control" ng-model="newRoleName" ng-change="checkRoleNames()"/></td>
+									<td><input type="number" required min="0" class="form-control" ng-model="newRoleValue" ng-change="checkRoleValues()"/></td>
+									<td></td>
+								</tr>
+							</tbody>
+						</table>
+
+
+						<div ng-show="roleNameError != ''" style="margin-bottom:10px">
+							<label  class="control-label" style="font-size:10px; color:red">
+										{{roleNameError}}
+							</label>
+						</div>
+						<div ng-show="roleValueError != ''" style="margin-bottom:10px">
+							<label  class="control-label" style="font-size:10px; color:red">
+										{{roleValueError}}
+							</label>
+						</div>
+
+						
+
+
+						<button id="addRoleButton" class="btn btn-info" ng-click="addRole()" 
+							ng-disabled="!canAddRole()"
+							data-toggle="tooltip" data-placement="bottom" title="Create new role"
+							style="width:128px">ADD ROLE
+						</button>
+					
+
+					</div>				   	
+					
+					 <div class="checkbox form-group pull-left col-lg-2" style="margin-left:28px">
+								<label>
+									<input style="padding-left:158px" ng-model="isPingbackEnabled" type="checkbox">  Configure Pingback
+								</label>
+							</div>
+							 <div ng-if="isPingbackEnabled" class="col-md-12">
+							 
+							 <div class="form-group">
+					     <label for="pingbackInput"  class="col-md-1 control-label" style="word-wrap: normal">Pingback</label>
+					
+					     <div class="col-md-9">
+					     	
+					       <input type="number" style="width:853px"  id="pingbackInputID" placeholder="Number of days" name="pingbackInput" class="form-control" ng-model="newLicensePingbackTime.pingbackTime"> {{ pingbackTime }}
+					     </div>
+						
+						<span   >
+							<button ng-click="deletePingBack()" class="btn btn-flat btn-small pull-right" style="padding-right:20px"
+									 ng-disabled="!canAddPingBack()" data-toggle="tooltip" data-placement="bottom" title="Delete pingback time">
+									 <i class="fa fa-trash-o fa-lg action-icon"></i>
+							</button>
+							<button ng-click="addPingBack()" class="btn btn-flat btn-small pull-right"
+									 ng-disabled="!canAddPingBack()" data-toggle="tooltip" data-placement="bottom" title="Add pingback time">
+									 <i class="fa fa-floppy-o fa-lg action-icon"></i>
+							</button>
+						</span>
+					     
+               		 </div>
+					   </div> 
+								   	
+				</div>	
+						    
+       			</form>
+            </div>
+            <!-- END MODAL BODY -->
+            
+            <div class="modal-footer">
+                <button id="applyButtonEditProfiles" type="button" class="btn btn-info" ng-click="closeDialog()">Done</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+ <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+      
+
+      
+      //triggered when modal 'editProfileCtrl' is about to be shown
+      $('#editProfileRolesAndFeaturesCtrl').on('show.bs.modal', function(e) {
+
+          //get data-id attribute of the clicked element
+          var profileId = $(e.relatedTarget).data('profile-id');
+          angular.element('#editProfileRolesAndFeaturesCtrl').scope().setProfileID(profileId);
+
+      });
+
+
+  </script>  

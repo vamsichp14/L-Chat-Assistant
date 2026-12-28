@@ -1,0 +1,208 @@
+<div ui-tree-handle
+	ng-mouseover="activeNode = node" 
+	ng-mouseleave="activeNode = null"
+	>
+		
+	<div class="list-group-item" ng-class="{'shadow-z-2': node.parent != null}" ng-attr-data-nodrag="{{isReadOnly(node) ? '' : undefined}}" style="cursor:move">
+
+			<div class="list-group-item-text" >
+					
+					<span>
+						<button id="deleteFeatureButton" 
+						    ng-hide="isReadOnly(node)" 
+							ng-disabled="node.assignedProfiles.length > 0"
+							class="btn btn-flat btn-small pull-right" ng-click="removeFeature(this)" 
+							data-nodrag="" data-toggle="tooltip" data-placement="bottom" title="Delete feature">
+							<i class="fa fa-trash fa-lg action-icon"></i>
+						</button>
+						<button  id="editFeatureButton"
+						    ng-hide="isReadOnly(node)"
+							class="btn btn-flat btn-small pull-right" data-nodrag=""
+							data-toggle="modal" data-target="#editFeatureCtrl" data-feature-id="{{node.id}}"
+							data-toggle="tooltip" data-placement="bottom" title="Edit feature">
+							<i class="fa fa-pencil fa-lg action-icon" ></i>
+						</button>
+					</span>					
+			</div>
+		
+			<div ng-class="!isReadOnly(node) ? 'btn btn-sm btn-success btn-fab btn-fab-kpit pull-left' : ' btn btn-sm btn-default btn-fab btn-fab-kpit pull-left'"
+				 style="margin-right:10px" >
+				<i class="fa fa-puzzle-piece"></i>						
+			</div>
+			
+			<div class="row-content" style="position:relative">
+				<h4 class="list-group-item-heading">
+					{{node.name}}
+
+					<a id=detailsButton"
+					    data-nodrag
+						class="btn btn-flat btn-small" 
+						style="margin-left:5px"
+						ng-click="toggleShowFeatureDetails(node)"
+						data-toggle="tooltip" data-placement="bottom" title="Show/hide feature details">
+						<i ng-class="{'fa fa-folder-open-o fa-lg action-icon': showFeatureDetails(node),'fa fa-folder-o fa-lg action-icon': !showFeatureDetails(node)}" ></i>
+					</a>
+				</h4>
+				
+				<div class="row">
+					<p class="col-lg-3 list-group-item-text">Feature ID: </p> 
+					<p class="col-lg-8 list-group-item-text">{{ node.stringId }}</p>
+				</div>
+				
+				<div class="row">
+					<p class="col-lg-3 list-group-item-text">Assigned profiles: </p> 
+					<p class="col-lg-8 list-group-item-text">{{ node.assignedProfiles.length }}</p>
+				</div>
+
+			</div>
+	</div>
+	
+	<!-- VERSIONS -->
+	<div class="list-group-item" ng-class="{'shadow-z-2': node.parent != null}" data-nodrag ng-show="showFeatureDetails(node)">
+			<div class="list-group-item-text" style="margin-bottom: 9px">
+				<strong>Versions</strong>
+				
+				<button  id="addVersionButton"
+				        ng-hide="isReadOnly(node)" 
+				        class="btn btn-flat btn-small pull-right" data-nodrag
+						data-toggle="modal" data-target="#editVersionCtrl" data-parent-feature-id="{{node.id}}"
+						data-toggle="tooltip" data-placement="bottom" title="Add new version">
+					<i class="fa fa-plus fa-lg action-icon"></i>
+				</button>
+			</div>
+
+
+				
+			<div ng-repeat="version in node.featureVersion | orderBy: orderPredicateVersions" style="float:left;  margin: 0 5px 5px 0" data-nodrag >
+				<div class="feature_version_color" 
+					style="display: inline-block; height: 30px; padding: 5px"
+					ng-mouseover="activeVersion = version; setVersionDetailsTooltip(version)" 
+					ng-mouseleave="activeVersion = null">
+				
+					<span ng-if="version.updateFileReference != null" >
+						<button class="btn btn-flat btn-small"  
+							ng-click="downloadUpdate(node, version)"
+							data-nodrag
+							tooltip-append-to-body="true" uib-tooltip-html="versionDetailsTooltip"
+							data-toggle="modal"	data-target="#updateDetailsCtrl" data-feature-id="{{node.id}}" data-version-id="{{version.id}}">
+							<i ng-if="version.dataUpdate == true" class="fa fa-file-text-o fa-lg action-icon" style="color: white;"></i>
+							<i ng-if="version.dataUpdate != true" class="fa fa-file-code-o fa-lg action-icon" style="color: white;"></i>
+						</button>
+					</span>
+
+					<strong style="margin-right:15px">{{version.featureVersion}}</strong>
+				
+					
+					<span ng-if="activeVersion == version">
+						<button id="deleteVersionButton" 
+							ng-disabled="isReadOnly(node) || node.featureVersion.length == 1" 
+							class="btn btn-flat btn-small pull-right" 
+							ng-click="deleteVersion(node, version)" 
+							data-nodrag 
+							data-toggle="tooltip" data-placement="bottom" title="{{getDeleteVersionButtonTooltip(node, version)}}">
+							<i class="fa fa-trash fa-lg action-icon" style="color: white;"></i>
+						</button>
+						
+						<button  id="editVersionButton"
+							ng-disabled="isReadOnly(node)" 
+							class="btn btn-flat btn-small pull-right" 
+							data-nodrag
+							data-toggle="modal" data-target="#editVersionCtrl" data-parent-feature-id="{{node.id}}" data-version-value="{{version.featureVersion}}"
+							data-toggle="tooltip" data-placement="bottom" title="Edit version">
+							<i class="fa fa-pencil fa-lg action-icon" style="color: white;"></i>
+						</button>
+					</span>
+					
+					<!-- placeholder in case no edit icons are shown --> 		
+					<span ng-if="activeVersion != version" class="feature_version_font_color" data-nodrag style="margin:0 0 0 10px; padding: 0;">fake</span>
+					
+				</div>
+			</div>
+
+	</div>
+
+	<!-- ACCESS LEVEL - only visible for root features-->
+	<div class="list-group-item" ng-show="node.parent == null && showFeatureDetails(node)" ng-class="{'shadow-z-2': node.parent != null}" data-nodrag>
+		<div class="list-group-item-text"  style="margin-bottom: 9px">
+			<strong>Access Levels</strong>
+			
+			<button  id="addAccessLevelButton"
+					ng-hide="isReadOnly(node)" 
+					class="btn btn-flat btn-small pull-right" data-nodrag
+					data-toggle="modal" data-target="#editAccessLevelCtrl" data-parent-feature-id="{{node.id}}"
+					data-toggle="tooltip" data-placement="bottom" title="Add new access level">
+				<i class="fa fa-plus fa-lg action-icon"></i>
+			</button>
+		</div>
+			
+		<div ng-repeat="accessLevel in node.accessLevel | orderBy: orderPredicateAccessLevel" style="float:left; margin: 0 5px 5px 0">
+
+			<div class="access_level_color" 
+				style="display: inline-block; height: 30px; padding: 5px"
+				ng-mouseover="activeAccessLevel = accessLevel" 
+				ng-mouseleave="activeAccessLevel = null">
+
+				<strong style="margin-right:15px">{{accessLevel.accessLevelName}} ({{accessLevel.accessLevelId}})</strong>
+			
+				<span ng-if="activeAccessLevel == accessLevel" style="margin:0">
+					<button id="deleteAccessLevelButton" 
+						ng-disabled="isReadOnly(node)" 
+						class="btn btn-flat btn-small pull-right" 
+						ng-click="deleteAccessLevel(node, accessLevel)" 
+						data-nodrag data-toggle="tooltip" data-placement="bottom" title="Delete access level">
+						<i class="fa fa-trash fa-lg action-icon" style="color: white;"></i>
+					</button>
+					
+					<button  id="editAccessLevelButton"
+						ng-disabled="isReadOnly(node)" 
+						class="btn btn-flat btn-small pull-right" data-nodrag
+						data-toggle="modal" data-target="#editAccessLevelCtrl" data-parent-feature-id="{{node.id}}" data-access-level-value="{{accessLevel.accessLevelId}}"
+						data-toggle="tooltip" data-placement="bottom" title="Edit access level">
+						<i class="fa fa-pencil fa-lg action-icon" style="color: white;"></i>
+					</button>
+				</span>
+
+				<!-- placeholder in case no edit icons are shown -->
+				<span ng-if="activeAccessLevel != accessLevel" class="access_level_font_color" data-nodrag style="margin:0 0 0 10px; padding: 0">fake</span>		
+			</div>
+		</div>
+	</div>
+
+ 	<!-- CHILD FEATURES -->
+	<div  class="list-group-item" ng-class="{'shadow-z-2': node.parent != null}" >
+			<div class="list-group-item-text" style="margin-bottom: 9px" data-nodrag>
+				<strong >Child features</strong>
+				<span>
+					<button  id="addChildrenButton" 
+					    ng-hide="isReadOnly(node)" 
+						ng-disabled="node.featureVersion.length == 0"
+						class="btn btn-flat btn-small pull-right" data-nodrag
+						data-toggle="modal" data-target="#editFeatureCtrl" data-parent-feature-id="{{node.id}}"
+						data-toggle="tooltip" data-placement="bottom" title="{{getAddChildFeautreButtonTooltip(node)}}">
+						<i class="fa fa-plus fa-lg action-icon"></i>
+					</button>
+				</span>						
+				<button id="toggleChildrenButton"
+					ng-if="node.children && node.children.length > 0"
+					class="btn btn-flat btn-small ng-scope" 
+					data-nodrag ng-click="toggle(this)"
+					data-toggle="tooltip" data-placement="bottom" title="Expand/collapse child features">
+					<span ng-class="{'glyphicon glyphicon-triangle-right': collapsed,'glyphicon  glyphicon-triangle-bottom': !collapsed}"></span>
+				 </button>
+				<span ng-if="node.children && node.children.length == 0"
+					  ng-init="expand(this)"> No child features
+				 </span>
+
+			</div>
+	
+			<ol ui-tree-nodes ng-model="node.children" ng-class="{hidden: collapsed}" style="padding-left:0">
+				<li ng-repeat="node in node.children | filter:featureFilterFn" ui-tree-node ng-include="'modules/features/renderFeature.html'" style="padding-bottom:10px">
+				</li>
+			</ol>
+	</div>
+
+	
+	
+</div>		
+	
+

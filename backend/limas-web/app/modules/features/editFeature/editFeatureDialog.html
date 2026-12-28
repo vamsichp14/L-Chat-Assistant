@@ -1,0 +1,49 @@
+<div class="modal fade" ng-controller="editFeatureCtrl"  id="editFeatureCtrl" data-backdrop="static" >
+    <div class="modal-dialog" style="width:80%">
+        <div class="modal-content">
+            <div class="modal-header-kpit">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                <h4 class="modal-title">{{header}}</h4>
+            </div>
+           
+            <div class="modal-body">
+           
+             <form class="form-horizontal" name="featureEditForm" novalidate>
+			  <fieldset>
+
+			    <validated-input id="editFeatureName" type="text" form="featureEditForm" model-element="feature.name" label="Name"></validated-input>
+				<validated-input id="editFeatureID" type="text" form="featureEditForm" model-element="feature.stringId" label="ID"></validated-input>			    
+		    	
+			    </fieldset>
+			   </form>
+
+			   
+            </div>
+            <div class="modal-footer">
+                <button id="cancelButtonEditFeatures" type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button id="applyButtonEditFeatures"  type="button" class="btn btn-info" data-dismiss="modal" ng-click="applySettings()" ng-disabled="featureEditForm.$invalid">Apply</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+ <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+      
+
+      
+      //triggered when modal 'editFeatureCtrl' is about to be shown
+      $('#editFeatureCtrl').on('show.bs.modal', function(e) {
+
+          //get data-id attribute of the clicked element
+          var parentFeatureID = $(e.relatedTarget).data('parent-feature-id');
+          var featureID = $(e.relatedTarget).data('feature-id');
+          angular.element('#editFeatureCtrl').scope().setFeatureIDs(parentFeatureID, featureID);
+
+      });
+
+  </script>  

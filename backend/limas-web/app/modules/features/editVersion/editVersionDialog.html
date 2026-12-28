@@ -1,0 +1,110 @@
+<div class="modal fade" ng-controller="editVersionCtrl"  id="editVersionCtrl" data-backdrop="static">
+    <div class="modal-dialog" style="width:800px">
+        <div class="modal-content">
+            <div class="modal-header-kpit">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                <h4 class="modal-title">{{header}}</h4>
+            </div>
+            
+            <div class="modal-body">
+            
+            
+             <form class="form-horizontal" name="versionEditForm" novalidate>
+			  <fieldset >
+			  	<validated-input hasfocus="true" id="editVersionName" type="text" form="versionEditForm" model-element="version.featureVersion" label="Version" pattern="'^(\\d+)(\\.\\d+)(\\.\\d+)(\\..+)?$'" value="Please enter a valid feature version (e.g., 1.0.0)"></validated-input>
+			    
+			    </br>
+			    <label ng-if="updateSettingsValid == false" class="text-danger">Feature update settings are disabled!<br>Please configure the update settings in the ApplicationSettings dialog.</label>
+				<div class="panel panel-info" ng-if="updateSettingsValid == true">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<a data-toggle="collapse" data-target="#collapseUpdateInfoPanel" 
+						>
+						Feature update settings
+						</a>
+					</h4>
+				</div>
+
+				 <div id="collapseUpdateInfoPanel" class="panel-collapse collapse">
+					<div class="panel-body" style="background:white; color:black">
+					
+
+						<div class="form-group" ng-show="updateFileReference">
+						<label for="inputUserHardwareID" class="col-md-3 control-label">Update file on server</label>
+					
+						<div class="col-md-7">
+							<input type="text"  class="form-control" ng-disabled="true" id="updateFileReference" ng-model="updateFileReference" placeholder="No update file available"
+									style="color:black">
+						</div>
+						
+						<div class="col-md-2">
+							<button class="btn btn-flat btn-sm btn-danger" ng-click="deleteUpdateFileReference()" style="margin:0">Delete</button>
+						</div>
+						
+						</div>
+						
+						<div class="form-group" ng-show="updateFileReference">
+						<label for="inputSystemUser" class="col-md-3 control-label">Uploaded by</label>
+						<div class="col-md-7">
+							<input type="text" class="form-control" ng-disabled="true" id="inputSystemUser" ng-model="version.systemUser.userName" style="color:black">
+						</div>
+						</div>
+
+
+						<div class="form-group">
+						<label for="updateFileInput" class="col-md-3 control-label">New update file</label>
+					
+						<div class="col-md-9">
+							<input type="file" class="form-control" ngf-select ng-model="selectedFile.src" name="file"  id="updateFileInput"  
+								accept="*" ngf-max-size="1000MB"
+								ngf-model-invalid="errorFile"
+								style="color:black" />
+							<i ng-show="versionEditForm.file.$error.maxSize">File too large 
+							{{errorFile.size / 1000000|number:1}}MB: max 1000M</i>
+						</div>
+						
+						</div>
+						
+						<div class="form-group">
+						<label for="updateComment" class="col-md-3 control-label">Update Comments</label>
+						<div class="col-md-7">
+							<input type="text" class="form-control"  id="updateComment" ng-model="version.updateComment" style="color:black">
+						</div>
+						</div>
+					</div>
+				</div>
+
+				</div>
+			  
+		      </fieldset>
+			 </form>
+		    				  			   
+            </div>
+            <div class="modal-footer">
+                <button id="cancelButtonEditFeatureVersion" type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button id="applyButtonEditFeatureVersion" type="button" class="btn btn-info" data-dismiss="modal" ng-click="applySettings()" ng-disabled="versionEditForm.$invalid">Apply</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+  <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+ 
+      
+      
+      //triggered when modal 'editVersionCtrl' is about to be shown
+      $('#editVersionCtrl').on('show.bs.modal', function(e) {
+
+          //get data-id attribute of the clicked element
+          var parentFeatureID = $(e.relatedTarget).data('parent-feature-id');
+          var versionValue = $(e.relatedTarget).data('version-value');
+          angular.element('#editVersionCtrl').scope().setVersionIDs(parentFeatureID, versionValue);
+
+      });
+
+  </script>  

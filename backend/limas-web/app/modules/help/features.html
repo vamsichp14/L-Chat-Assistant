@@ -1,0 +1,164 @@
+<a data-toggle="collapse"
+   data-target="#specificHelp">
+		<h3>Features and Updates</h3>
+	</a>
+<div id="specificHelp" class="row collapse in" style="margin-left:5px; margin-top:10px">
+	<h4>Overview</h4>
+	<blockquote>
+	<small>The 'Features and Updates' page allows to manage features and their related application or data updates.</small>
+		<small>
+			A Feature represents the smallest licensable unit in a system. Features can be hierarchically ordered. 
+			But for having a sub feature, all parent features need to be installed too. 
+		</small>
+		<small>Use drag & drop to move features between feature hierarchies.</small>
+		<small>	
+			LIMAS can manage multiple versions of a feature. Each version can be connected with a data or application update file.
+			Application update files are assigneable to root features whereas data update files are assigneable only to child features. 
+		</small>
+		<small>	
+			In addition to versions, LIMAS can manage multiple access levels of a feature. 
+		</small>
+		
+	</blockquote>
+
+	<h4>Content</h4>
+	<blockquote>
+
+		<small>A Feature is presented with 4 sections: name, versions, access levels and child features section:</small>
+		<h5>Name</h5>
+		<small>Shows the feature name and id.</small>
+		<small>Use the pencil icon to edit the feature or the trash icon to delete it.</small>
+		
+		<h5>Versions</h5>
+		<small>Shows the versions available for the feature. New versions are added by using the 'add' button
+				in the top right corner. Hover over a version to get the edit and delete version buttons presented. 
+		</small>
+
+		<h5>Access levels</h5>
+		<small>this section is only visible for root features. Shows the access levels available for the feature. New access levels are added by using the 'add' button
+				in the top right corner. Hover over a access levels to get the edit and delete version buttons presented. 
+		</small>
+		
+		<h5>Child features</h5>
+		<small>
+			Shows the child features. New children are added by using the 'add' button
+				in the top right corner. 
+		</small>
+		<small>
+			Child features are hidden by default. Use the expand/collapse button next to the section header
+			to show and hide the child features.
+		</small>
+
+	</blockquote>
+			
+	<h4>Filters</h4>
+	<blockquote>
+	
+	<h5>Feature filter</h5>
+	<small>Selects features which contains the filter text. As Features are organized in tree, the parent features
+		will still be present in the content area, even if their names do not match the filter.</small>
+
+	<h5>Update file filter</h5>
+	<small>Selects feature versions which match the update file filter: No filter selected, Data update, Application Upate, Both. As Features are organized in tree, the parent features
+		will still be present in the content area, even if their names do not match the filter.</small>
+
+	</blockquote>
+ 			
+	<h4>Actions</h4>
+	<blockquote>
+	<h5>Add feature</h5>
+			<small>This action creates a new root feature. A dialog pops up to enter the feature name and id.</small>
+	</blockquote>
+	
+</div>
+
+<a data-toggle="collapse"
+   data-target="#updateHelp">
+		<h3>Updates</h3>
+</a>
+<div id="updateHelp" class="row collapse in" style="margin-left:5px; margin-top:10px">
+	<h4>Update location</h4>
+	<blockquote>
+	<small>
+		To use the updates, a location for the updates on the server should be allocated. This is a folder on the file system where the updates will be stored. 
+		This location should contain one folder for each of the products that will use updates. 
+	</small>
+	<br/>
+	<small>
+		The name of the folder should be same as the id of the root feature to which the updates are uploaded. For example, 
+		if the id of your product is 'com.example.product' then a root feature with the same id should be defined on the 'Features and Updates' page. 
+		From this, the update location on the file system should contain a folder with the name 'com.example.product'.
+	</small>
+	<br/>
+	<small>
+		If you are administering multiple products that can be updated, similarly to the above create a folder for each of them.
+	</small>
+	</blockquote>
+
+	<h4>Update configuration</h4>
+	<blockquote>
+	<small>
+		Before using the updates, the update location should be configured. This can be configured in the 'Application Settings'. 
+	</small>
+	<br/>
+	<small>
+		There are 3 parameters to configure. The first parameter is 'Directory'. The value should be the location of the update folder. 
+		The value should be the full path to the parent folder of the product folders from the previous section. 
+		Since the server can serve updates for multiple products, you are configuring the parent folder for these products, 
+		not a specific product folder.
+	</small>
+	<br/>
+	<small>
+		The second parameter 'Data Subdirectory' should point to a folder in the file system that will contain the data updates. 
+		This should be a folder inside the product specific folder. The value of this property is only the name of this sub folder, 
+		not the whole path.
+	</small>
+	<br/>
+	<small>
+		The third parameter 'Application Subdirectory' should point to a folder in the file system that will contain the application updates.
+		This should also be a folder inside the product specific folder. The value of this property is only the name of this sub folder, 
+		not the whole path.
+	</small>
+	</blockquote>
+
+	<h4>Uploading Application Updates</h4>
+	<blockquote>
+	<small>
+		Application updates can be uploaded on root features on the 'Features and Updates' screen. 
+		A root feature should be added for the product that will be updated. The id of this feature should be the same as the id of the product.  
+	</small>
+	<br/>
+	<small>
+		The application update package is uploaded in the feature version dialog. This can be done when creating a new version for the root feature 
+		or when editing a feature. The update package is a zip file provided from the application developers. You should make sure that the uploaded 
+		package version corresponds to the version defined in the feature version dialog.
+	</small>
+	<br/>
+	<small>
+		Each version for the root feature shows an icon on the left side if an application update is available for this version. 
+		The update package can be deleted from the edit version dialog.
+	</small>
+	</blockquote>
+	
+	<h4>Uploading Data Updates</h4>
+	<blockquote>
+	<small>
+		A sub feature of the root feature can be updated as a data update. A sub feature can be only considered a data update, not an application update.
+	</small>
+	<br/>
+	<small>
+		The sub feature should have the same id as the feature from the application that is being updated. 
+		After that, similar to the application updates, the update package is uploaded from the version dialog. 
+		In this case, the version that is entered in the version dialog, will be assigned to the newly uploaded package.
+	</small>
+	<br/>
+	<small>
+		The data update package is a zip file containing the files that will be added to the application.
+		 When updating the application, the file in this zip file are extracted in the root folder of the application (on the client side). 
+		 Before updating to the new files, the old files from this feature, are removed from the application. 
+		 It is very important that any data update package contains all the files that were previously part of this feature, 
+		 not only the new files. Otherwise files might be removed from the application and not be restored.
+	</small>
+	</blockquote>
+	
+</div>

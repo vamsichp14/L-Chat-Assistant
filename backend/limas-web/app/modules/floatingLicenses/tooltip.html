@@ -1,0 +1,28 @@
+<div style="width: 500px; position:relative">
+	<div class="row" style="margin:0">
+		<a class="pull-right" ng-click="closeTooltip()" style="color:black; cursor:pointer"><i class="fa fa-times"></i></a>
+	</div>
+	
+	<div ng-if="floatingLicense.productProfile.features.length > 0" >
+		<license-details license="floatingLicense" tree-data="treeData" style="margin:10px"/>	
+	</div>
+	
+	        
+	<div ng-if="floatingLicense.productProfile.features.length == 0"  style="padding:10px;">
+		<h5>Profile does not contain any features!</h5>
+	</div>
+	
+	<div class="floatingCheckoutTimeSection" ng-if="floatingLicense.availableForCheckout"></div>
+	<div style="margin-top:10px;" class="form-group" ng-if="floatingLicense.availableForCheckout">
+		<div class="col-lg-4 control-label list-group-item-text">
+			<strong>Available checkout times</strong>
+		</div>
+		
+		<div class="col-lg-5 list-group-item-text" ng-show="floatingLicense.floatingLicenseCheckoutConfigs.length">
+			<span style="margin-right:5px; white-space:nowrap;" ng-repeat="checkoutConfig in floatingLicense.floatingLicenseCheckoutConfigs">{{ checkoutConfig.checkoutTime }} day(s)</span>
+		</div>
+		<div class="col-lg-5 list-group-item-text" ng-show="!floatingLicense.floatingLicenseCheckoutConfigs.length">
+			<span style="margin-right:5px; white-space:nowrap;">No checkout times for this floating license</span>
+		</div>
+	</div>
+</div>

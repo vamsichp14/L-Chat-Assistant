@@ -1,0 +1,123 @@
+<div ng-controller="newStandardLicenseCtrl"  id="newStandardLicenseCtrl" class="modal fade" style="z-index:9999" data-backdrop="static">   
+    <div class="modal-dialog">
+        <div class="modal-content">
+                    <div class="modal-header-kpit">
+            	<h3>New standard license</h3>
+                <h4 class="js-title-step"></h4>
+            </div>
+            <div class="modal-body">
+                <div class="row hide" data-step="1" data-title="Select profile">
+                    <legend>Profile:</legend>
+					<single-select options="profiles" selections="selectedProfile"></single-select>		            
+                </div>
+
+                <div class="row hide" data-step="2" data-title="Select role">
+                    <legend>Role:</legend>
+		            <single-select options="profileRoles" selections="selectedRole"></single-select>		            
+                </div>
+
+                <div class="row hide" data-step="3" data-title="Number of standard licenses">
+                    <div class="col-md-12">
+                        <div class="form-group">
+				            <label for="select" class="col-lg-3 control-label">Set number of standard licenses</label>
+				            <div class="col-lg-9">
+				                <input type="number" class="form-control" ng-model="selectedNumberOfLicenses">
+				            </div>
+				        </div>
+                    </div>
+                </div>              
+                
+				<div class="row hide" data-step="4" data-title="Expiration dates">
+                    <div class="col-md-12">
+                        <div class="form-group">
+				            <label for="select" class="col-lg-3 control-label">Expiration</label>
+				            <div class="col-lg-9">
+								<input type="date" class="fwd" id="inputExpiration" ng-model="selectedExpiration" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;">
+								<!-- <date-input id="inputExpiration" modelelement="selectedExpiration" btncolor="black"> -->
+				            </div>
+				        </div>
+						<div class="form-group">
+				            <label for="select" class="col-lg-3 control-label">Maintenance</label>
+				            <div class="col-lg-9">
+								<input type="date" class="fwd" id="inpuMaintenance" ng-model="selectedMaintenance" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;">
+								<!-- <date-input id="inpuMaintenance" modelelement="selectedMaintenance" btncolor="black"> -->
+				            </div>
+				        </div>				        
+                    </div>
+                </div>   
+                
+                <div class="row hide" data-step="5" data-title="Summary">
+                    <div class="col-md-12">	
+                    
+						<!-- LICENSE -->
+						<div class="panel panel-info">
+						  <div class="panel-heading">
+						    <h3 class="panel-title">License details</h3>
+						  </div>
+						  <div class="panel-body">
+						  	<div class="row">
+								<p class="col-lg-4 col-xs-6 list-group-item-text">Profile</p> 
+								<p class="col-lg-8 col-xs-6 list-group-item-text">{{getSelectedProfile().name}}</p>
+							</div>
+						  	<div class="row">
+								<p class="col-lg-4 col-xs-6 list-group-item-text">Role</p> 
+								<p class="col-lg-8 col-xs-6 list-group-item-text">{{ getSelectedRole().name}}</p>
+							</div>
+						  	<div class="row">
+								<p class="col-lg-4 col-xs-6 list-group-item-text">Number of licenses</p> 
+								<p class="col-lg-8 col-xs-6 list-group-item-text">{{ selectedNumberOfLicenses}}</p>
+							</div>						  
+						  	<div class="row">
+								<p class="col-lg-4 col-xs-6 list-group-item-text">Expiration</p> 
+								<p class="col-lg-8 col-xs-6 list-group-item-text">{{ selectedExpiration.toString('yyyy-MM-dd')}}</p>
+							</div>
+						  	<div class="row">
+								<p class="col-lg-4 col-xs-6 list-group-item-text">Maintenance</p> 
+								<p class="col-lg-8 col-xs-6 list-group-item-text">{{selectedMaintenance.toString('yyyy-MM-dd')}}</p>
+							</div>
+						  </div>
+						</div>                    
+                    </div>
+                </div>                            
+            </div>
+            
+            <div class="modal-footer modal-footer-kpit">
+                <button type="button" class="btn btn-default js-btn-step pull-left" data-orientation="cancel" data-dismiss="modal"></button>
+                <button type="button" class="btn btn-info js-btn-step" data-orientation="previous"></button>
+                <button type="button" class="btn btn-info js-btn-step" data-orientation="next" ng-disabled="hasErrors()"></button>
+            </div>          
+        </div>
+    </div>
+</div>    
+      <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+      
+      $('#newStandardLicenseCtrl').on('show.bs.modal', function(e) {
+          //get data-id attribute of the clicked element          
+          var customerID = $(e.relatedTarget).data('customer-id');
+          if (customerID)
+        	  angular.element('#newStandardLicenseCtrl').scope().setCustomerID(customerID); 
+      });
+      
+      $('#newStandardLicenseCtrl').modalSteps({
+    	  btnCancelHtml: 'Cancel',
+    	  btnPreviousHtml: 'Previous',
+    	  btnNextHtml: 'Next',
+    	  btnLastStepHtml: 'Complete',
+    	  disableNextButton: false,
+    	  completeCallback: function(){ angular.element('#newStandardLicenseCtrl').scope().createNewStandardLicense(); },
+    	  callbacks: {
+  	        '1':  function(){ angular.element('#newStandardLicenseCtrl').scope().setStep(1); },
+  	        '2':  function(){ angular.element('#newStandardLicenseCtrl').scope().setStep(2); },
+  	        '3':  function(){ angular.element('#newStandardLicenseCtrl').scope().setStep(3); },  	       
+  	        '4':  function(){ angular.element('#newStandardLicenseCtrl').scope().setStep(4); },
+  	        '5':  function(){ angular.element('#newStandardLicenseCtrl').scope().setStep(5); }
+  	    }
+      });
+      
+      
+     </script>

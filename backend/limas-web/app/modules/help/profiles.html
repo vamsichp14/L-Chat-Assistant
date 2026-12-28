@@ -1,0 +1,55 @@
+<a data-toggle="collapse"
+   data-target="#specificHelpProfiles">
+		<h3>Profiles</h3>
+</a>
+<div id="#specificHelpProfiles" class="row collapse in" style="margin-left:5px; margin-top:10px">
+	<h4>Overview</h4>
+	<blockquote>
+		<small>
+		Profiles organize features into a product. A Profile is the smallest unit for which a license can be granted to 
+		a user (i.e. user license) or user group (i.e. floating license). The profile defines which feature in which version and optinally with
+		which access level shall be part of a license. Different configurations are organized in roles (e.g. Developer, Tester, User). For each role, 
+		the system user can select different feature versions (and access levels if available). This concept can be used to e.g. manage a stepwise rollout 
+		of a feature or to limit the visibility	of certain features for some users.
+		</small>
+	</blockquote>
+
+	<h4>Content</h4>
+	<blockquote>
+		<small>A Profile is presented with 2 sections: name and 'Features & Roles':</small>
+		<h5>Name</h5>
+		<small>Shows the Profile name, number of users and user groups with a valid license for that profile.</small>
+		<small>Use the pencil icon to edit the Profile or the trash icon to delete it.</small>
+		<small>
+		In case of editing, a dialog pops up which allows to select the assigned features (note: only root features are presented)
+		and to defined the profile roles.
+		</small>
+		
+		<h5>Features & Roles</h5>
+		<small>Shows the features assigned to the profile and the profile roles in a matrix. Use the pencil icon to start
+		editing the matrix e.g. assigning new feature versions and access levels to profile roles. An empty version setting for a feature/role combination 
+		means that the feature will not be part of the license for that role. 
+		</small>
+		<br>Note: You cannot set an access level for a disabled feature
+		<br>
+		<br> 
+		<small>
+		When done, click on the disk icon to save the
+		changes. Otherwise discard the modifications.
+		</small>
+	</blockquote>
+			
+	<h4>Filters</h4>
+	<blockquote>	
+		<h5>Profile filter</h5>
+		<small>Selects profiles which matches the filter criterita. The following filters are available: profile and feature names.
+		</small>
+	</blockquote>
+ 			
+	<h4>Actions</h4>
+	<blockquote>
+		<h5>Add Profile</h5>
+		<small>This action creates a Profile. A dialog pops up to enter the feature name and id. Additionally, the
+		list of assigned features and profile roles can be defined.</small>
+	</blockquote>
+</div>

@@ -1,0 +1,21 @@
+<form ng-controller="licensedServerConfigCtrl" class="form-horizontal" name="licenseForm" novalidate>
+	<fieldset>
+	   <legend class="black-color">Upload server license</legend>
+	   <div class="form-group">
+		      <div class="col-md-10">
+		        <input type="file" class="form-control" id="inputFile" file-model="setLicenseFile">
+		      </div>
+	    </div>
+
+	   <blockquote  class="black-color">
+		  <p>If you do not have a license file, please send the hardware ID of your server to your 
+		  		<a ng-href="mailto:{{kpitMail}}?subject=Request%20LIMAS%20license">LIMAS distributor</a>.
+		  </p>
+		  <!-- <p>The hardware ID can be requested <a ng-click="requestHardwareId()">here</a>: {{hardwareId}}</p>  -->
+		</blockquote>
+	   
+	   
+	    <button type="button" class="btn btn-info pull-right" ng-click="importServerLicense()" 
+	      ng-disabled="licenseFile == null">Apply</button>
+   </fieldset>
+  </form>

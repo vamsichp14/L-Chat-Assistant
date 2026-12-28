@@ -1,0 +1,44 @@
+<div class="modal fade" ng-controller="uploadFileDialogCtrl"  id="uploadFileDialogCtrl" data-backdrop="static" >
+    <div class="modal-dialog" style="width:80%">
+        <div class="modal-content">
+            <div class="modal-header-kpit">
+                <!-- <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>  -->
+                <h4 class="modal-title">
+					{{header}}
+                </h4>
+            </div>
+            
+            <div class="modal-body">
+	            <span class="progress" ng-show="fileToUpload.progress >= 0">
+                 <div ng-style="{'width':fileToUpload.progress + '%'}" ng-bind="fileToUpload.progress + '%'"></div>
+                </span>
+                <span ng-show="fileToUpload.result">Upload successful</span>
+                <p class="text-info" ng-show="!errorMsgHeader && fileToUpload.progress == 0">Initialize upload ...</p>
+                <p class="text-danger" ng-show="errorMsgHeader">{{errorMsgHeader}}</p>
+                <p class="text-danger" ng-show="errorMsgHeader">{{errorMsg}}</p>
+	      			
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-info" data-dismiss="modal" ng-disabled="!uploadFinished && !errorMsgHeader">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+ <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+      
+
+      
+      //triggered when modal 'editUserCtrl' is about to be shown
+      $('#uploadFileDialogCtrl').on('show.bs.modal', function(e) {
+
+          angular.element('#uploadFileDialogCtrl').scope().run();
+
+      });
+ 
+  </script>  

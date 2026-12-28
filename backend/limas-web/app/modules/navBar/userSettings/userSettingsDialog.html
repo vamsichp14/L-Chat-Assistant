@@ -1,0 +1,82 @@
+<div class="modal fade" ng-controller="userSettingsCtrl"  id="userSettingsCtrl" data-backdrop="static" >
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header-kpit">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                <h4 class="modal-title">{{header}}</h4>
+            </div>
+            	
+  
+            
+            <div class="modal-body">
+            
+            
+             <form class="form-horizontal" name="userSettingsForm" novalidate style="color:black">
+			  <fieldset>
+
+			    <div class="form-group">
+			      <label for="inputFirstName" class="col-md-3 control-label">Username</label>
+			
+			      <div class="col-md-9">
+			        <input type="text" disabled class="form-control" id="inputFirstName" ng-model="user.userName">
+			      </div>
+			    </div>
+			    
+			   	<div class="form-group">
+			      <label for="inputFirstName" class="col-md-3 control-label">First name</label>
+			
+			      <div class="col-md-9">
+			        <input type="text" class="form-control" id="inputFirstName" ng-model="user.firstName">
+			      </div>
+			    </div>
+			    
+				<div class="form-group">
+			      <label for="inputSecondName" class="col-md-3 control-label">Last name</label>
+			
+			      <div class="col-md-9">
+			        <input type="text" class="form-control" id="inputSecondName" ng-model="user.lastName">
+			      </div>
+			    </div>			    
+			    
+			   	<div class="form-group">
+			      <label for="inputCompany" class="col-md-3 control-label">Company</label>
+			
+			      <div class="col-md-9">
+			        <input type="text" class="form-control" id="inputCompany" ng-model="user.company">
+			      </div>
+			    </div>			    			    
+			    
+				<validated-input id="editSuperuserEMail" type="email" form="userSettingsForm" model-element="user.email" label="eMail"></validated-input>
+				
+				<pwd-input password="password" pw-error="pwError" pw-edited="pwEdited" form="userSettingsForm"></pwd-input>
+							    
+		    	
+			    </fieldset>
+			   </form>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelButton" type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button id="applyButton" type="button" class="btn btn-info" data-dismiss="modal" ng-click="applySettings()" ng-disabled="pwError || userSettingsForm.$invalid">Apply</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+ <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+      
+
+      
+      //triggered when modal 'editSuperuserCtrl' is about to be shown
+      $('#userSettingsCtrl').on('show.bs.modal', function(e) {
+    	  angular.element('#userSettingsCtrl').scope().loadSuperUser();
+  
+
+      });
+        
+
+  </script>  

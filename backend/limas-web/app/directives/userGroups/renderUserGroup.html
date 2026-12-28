@@ -1,0 +1,61 @@
+<div ui-tree-handle 
+	ng-attr-data-nodrag="{{node.isCustomerConfig ? '' : undefined}}"    
+	class="tree-node-content" 
+	style="padding-right:10px; margin-bottom: 5px"
+    ng-mouseover="activeNode = node" 
+    ng-mouseleave="activeNode = null"
+	id="id{{node.name}}">
+	<div ng-if="isEdit(node)" >		
+	      <a id="applyGroupEditingButton" class="btn btn-flat btn-info btn-xs" ng-click="applyNewName()" data-nodrag="" style="position:absolute; left:0px;margin:0 0 0 10px;padding:0"  data-toggle="tooltip" data-placement="top" title="Apply changes"><i  class="fa fa-check" style="color:black"></i></a>
+	      <a id="cancelGroupEditingButton" class="btn btn-flat btn-danger btn-xs"  ng-click="discardNewName()" data-nodrag="" style="position:absolute; left:40px;margin:0;padding:0"  data-toggle="tooltip" data-placement="top" title="Discard changes"><i  class="fa fa-times"></i></a>
+	      <input type="text" class="form-control" style="position:absolute; left:80px;margin:0;padding:0;height:20px" data-nodrag="" id="inputUserGroupName" ng-model="editGroupNewName">
+	</div>
+	<div ng-if="!isEdit(node)">
+		<!-- icon to expand/collapse node -->	
+		<a id="toggleGroupChildrenButton" ng-if="node.children && node.children.length > 0" 
+			style="color:#607D8B" 
+			data-nodrag 
+			ng-click="toggleIcon(this,node)">
+			<span ng-class="{'glyphicon glyphicon-triangle-right': collapsed,'glyphicon glyphicon-triangle-bottom': !collapsed}"></span>
+		</a>	
+
+		<!-- placeholder in case of leaf element -->		
+		<span ng-if="!node.children || node.children.length == 0" style="margin-left:16px" ng-init="expand(this)"/>		
+		
+		<!-- node name -->
+		<span id="idNodeName{{node.name}}" 	 
+			  data-nodrag=""
+			  ng-style="disableSelections && {'cursor':'not-allowed'} || {'cursor':'pointer'}"
+			  style="margin-left:-3px;" 
+			  ng-class="getTreeNodeClass(node, activeNode)"
+			  ng-click="toggleActiveUserGroup(node)" >
+			  <i class="fa fa-users fa-1x" ng-style="{'color':'{{!node.isCustomerConfig ? '#0089cd' : '#607d8b'}}' }"></i>
+			    {{node.name}}
+		</span>
+		<!-- span ng-if="showNumberOfUsers === 'true'" style="cursor:pointer; margin-left:10px; margin-right:10px"  data-toggle="tooltip" data-placement="top" title="Number of users in this user group"><i class="fa fa-user"> {{node.numberOfUsers}}</i></span-->
+		
+		<span ng-if="readonly === 'false' && node == activeNode && !node.isCustomerConfig" style="margin-left:10px;">
+		
+			<a id="dragButton" ng-hide="nodelete === 'true'" class="" style="color:#607D8B; cursor: move"
+				data-toggle="tooltip" data-placement="bottom" title="Drag user group"><i class="fa fa-hand-grab-o" /></a> 
+		
+			<a id="addGroupButton" 
+				data-nodrag=""
+				style="color:#607D8B"
+				data-toggle="modal" data-target="#addUserGroupCtrl" data-parent-id="{{node.id}}"  
+				data-toggle="tooltip" data-placement="bottom" title="Create new sub group"><i class="fa fa-plus fa-1x" /></a>
+			
+			<a id="editGroupButton" class="" data-nodrag=""
+				ng-click="editGroupName(node)" style="color:#607D8B" data-toggle="tooltip" data-placement="bottom" title="Edit user group name"><i class="fa fa-pencil" /></a>
+	
+			<a id="deleteGroupButton" ng-hide="nodelete === 'true'" class="" style="color: red" data-nodrag=""
+				ng-click="removeUserGroup(this)" data-toggle="tooltip" data-placement="bottom" title="Delete user group"><i class="fa fa-remove" /></a> 
+					
+		</span> 
+	</div>	
+</div>	
+
+<ol ui-tree-nodes ng-model="node.children"  ng-if="node.showSubGroups"  ng-class="{hidden: collapsed}" id="idTreeNodes{{node.name}}">
+	<li ng-repeat="node in node.children "  ui-tree-node data-collapsed="!node.showSubGroups" ng-include="'directives/userGroups/renderUserGroup.html'" ng-show="userGroupFilterFn(node)">
+	</li>
+</ol>

@@ -1,0 +1,85 @@
+<div class="modal fade" ng-controller="limasHelpCtrl"  id="limasHelpCtrl" data-backdrop="static" >
+    <div class="modal-dialog" style="width:80%">
+        <div class="modal-content">
+            <div class="modal-header-kpit">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                <h4 class="modal-title">LIMAS help</h4>
+            </div>
+            <div class="modal-body">
+            	<a data-toggle="collapse" data-target="#generalHelp">
+					<h3>General</h3>
+				</a>
+				<div id="generalHelp" class="row collapse" style="margin-left:5px; margin-top:10px">
+					<blockquote>
+  						<small>The LIMAS web client is divided into 4 parts: top navigation bar, filter bar, action bar and content area.</small>
+  						<h5>Top navigation bar</h5>
+  						<small>
+  							Presents the main pages of the web client. Navigate between the main pages by clicking on a page button.
+  						</small>
+  						
+   						<h5>Content area</h5>
+  						<small>
+  							The content area presents the items of the currently active page dependent on the filter settings.
+  						</small>
+ 
+ 						<h5>Filter bar</h5>
+  						<small>
+  							Use the filter bar on the left side to limit the number of items shown in the content area or create reports.
+  						</small>
+  						<small>
+  							The available filters are context sensitive.
+  						</small>
+  						
+  						<h5>Action bar</h5>
+  						<small>
+  							Use the action bar on the right side to create, delete or modify the items in the content area.
+  						</small>
+  						<small>
+  							The available actions are context sensitive.
+  						</small>
+  						
+  				
+  						
+					</blockquote>
+					
+				</div>
+				
+
+			<div ng-include="getContextSensitiveHelpFile()"  />
+				
+
+			</div>
+            <div class="modal-footer">
+                <button id="okButtonHelp" type="button" class="btn btn-default" data-dismiss="modal">OK</button>
+             </div>
+        </div>
+    </div>
+</div>
+
+ <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+      
+
+      
+      //triggered when modal 'editSuperuserCtrl' is about to be shown
+      $('#limasHelpCtrl').on('show.bs.modal', function(e) {
+    	 // angular.element('#applicationSettingsCtrl').scope().loadApplicationSettings();
+  
+
+      });
+        
+
+  </script>  
+
+
+
+
+
+
+
+
+

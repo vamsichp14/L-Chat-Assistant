@@ -1,0 +1,25 @@
+<div class="login">
+	<form class="form-horizontal" name="loginForm" novalidate>
+		
+		<fieldset>
+		    <legend class="white-color">
+		    	<img src="logo.png" height="150" width="150" style="margin-left: 113px;"/>
+		    </legend>
+			<header style="color: black;">Please enter your credentials</header>
+		
+		     <input id="nameInput" type="text" class="form-control " placeholder="Username" ng-model="credentials.userName" focus="true"  style="margin-top:10px"/>
+		     <input id="passwordInput" type="password" class="form-control " placeholder="Password" ng-model="credentials.password"  style="margin-top:20px" />
+		     <button id="logInButton" class="btn btn-info pull-right" ng-click="login(credentials)" style="margin-top:20px">Log In</button>
+		    
+		</fieldset>
+	</form>
+</div>
+ <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+      
+      
+ </script>

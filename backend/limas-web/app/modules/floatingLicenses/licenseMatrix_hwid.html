@@ -1,0 +1,54 @@
+<div class="row-content" style="width:100%;" >
+
+	<!-- Floating LICENSES-->
+	<table class="table">
+		<!-- header -->
+		<tbody >
+			<!-- rows -->
+			<tr ng-repeat="floatingLicense in getFloatingLicenses(userGroup) | orderBy: 'productProfile.name'" class="license_matrix_row">
+				
+				<!-- profile id -->
+				<td class="floatinglicenseheader_side row_unselected"
+					ng-mousedown="userGroup.isCustomerConfig != true && toggleSelectedState(floatingLicense)"
+					style="white-space: nowrap; padding: 0; line-height: 90px"
+					data-toggle="tooltip" data-placement="top" title="Profile: {{floatingLicense.productProfile.name}}">
+					<label>{{floatingLicense.productProfile.name}}</label>
+				</td>
+				<!-- /profile id -->
+
+
+				<!-- LICENSE -->
+				<td class="floatinglicense"
+					ng-class="getLicenseColor(floatingLicense)"  
+					ng-show="isLicenseFiltered(floatingLicense) == false"
+					ng-mousedown="(isLicensingServer || userGroup.isCustomerConfig != true) && toggleSelectedState(floatingLicense, $event)"
+					style="cursor:pointer;">
+					
+					<p data-toggle="tooltip" data-placement="top" title="Profile: {{floatingLicense.profileRole.name}}"
+					style="margin:0; white-space: nowrap;">{{floatingLicense.profileRole.name}}
+						<a ng-click="setActiveTooltip(floatingLicense)"  
+						class="pull-right"
+						tooltip-trigger="'none'" 
+						tooltip-is-open="tooltipToShow == floatingLicense" 
+						tooltip-placement="bottom" 
+						uib-tooltip-template="'modules/floatingLicenses/tooltip.html'" 
+						tooltip-class="profileTooltip"
+						tooltip-append-to-body="true">
+							<i class="fa fa-info" style="color: white; cursor:pointer; margin-right:5px"></i>
+						</a>
+					</p>
+					<p style="margin:0">Number of licenses: {{floatingLicense.numberOfLicenses}}</p>
+					<p style="margin:0">Max. checkout time: {{floatingLicense.maxCheckoutTimeInHours}}h</p>
+					<span><i class="fa fa-hourglass-half" data-toggle="tooltip" data-placement="bottom" title="Expiration date"> </i> {{dateToUtcString(floatingLicense.expirationDate)}}</span>	
+					<span><i class="fa fa-wrench" data-toggle="tooltip" data-placement="bottom" title="Maintenance date"> </i> {{dateToUtcString(floatingLicense.maintenanceDate)}}</span>
+
+				</td>
+				<!-- /LICENSE -->
+					
+
+			</tr>
+			<!-- /rows -->
+		</tbody>
+	</table>
+</div>
+<!-- /Floating LICENSES-->

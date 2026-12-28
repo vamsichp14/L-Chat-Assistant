@@ -1,0 +1,25 @@
+<div ng-include="'modules/standardLicenses/newStandardLicenseDialog.html'" ></div>
+<div ng-include="'modules/standardLicenses/standardLicenseconfirmAction/standardLicenseconfirmActionDialog.html'" ></div>
+
+<div class="col-md-12  mainarea-index">
+						
+			    	<div  class="list-group-item ng-scope" >
+			    		<div class ="list-group-item-text" style = "margin-bottom:10px">						
+					 <div class="row-content" style="position:relative"> 					
+					 <div ng-if="customer.standardLicenseConfigs" >
+					<div>
+				    	<span ng-show="getNumOfNonFilteredStdLicenses(customer) > 0" ng-init="customer = customer"  ng-include="standardMatrixUrl" />
+			    	</div>
+			    	</div>
+			    	</div>			    
+					</div>
+					</div>		
+</div>
+
+ <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+ </script>

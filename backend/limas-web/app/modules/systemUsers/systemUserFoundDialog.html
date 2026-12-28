@@ -1,0 +1,68 @@
+<div class="modal fade" ng-controller="systemUserFoundCtrl" id="systemUserFoundCtrl" style="z-index:9999" data-backdrop="static">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header-kpit">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+				<h4 class="modal-title">Duplicate Username</h4>
+			</div>
+			<div class="modal-body">
+				<div class="panel-heading">
+					<h3 class="panel-title">{{userNameExistsMessage}}</h3>
+				</div>
+				<div class="panel-heading">
+					<h3 class="panel-title">User details</h3>
+				</div>
+				<div class="panel-body">
+					<div class="row">
+						<p class="col-lg-4 list-group-item-text">Username</p> 
+						<p class="col-lg-8 list-group-item-text">{{ savedSystemUser.userName }}</p>
+					</div>
+					<div class="row">
+						<p class="col-lg-4 list-group-item-text">First name</p> 
+						<p class="col-lg-8 list-group-item-text">{{ savedSystemUser.firstName }}</p>
+					</div>
+					<div class="row">
+						<p class="col-lg-4 list-group-item-text">Last name</p> 
+						<p class="col-lg-8 list-group-item-text">{{ savedSystemUser.lastName }}</p>
+					</div>
+					<div class="row">
+						<p class="col-lg-4 list-group-item-text">Company</p> 
+						<p class="col-lg-8 list-group-item-text">{{ savedSystemUser.company }}</p>
+					</div>
+					<div class="row" ng-if="enableEmail">
+						<p class="col-lg-4 list-group-item-text">Email</p> 
+						<p class="col-lg-8 list-group-item-text">{{ savedSystemUser.email }}</p>
+					</div>
+					<div class="row">
+						<p class="col-lg-4 list-group-item-text">User type</p> 
+						<p class="col-lg-8 list-group-item-text" ng-if="isSuperuserType">Superuser</p>
+						<p class="col-lg-8 list-group-item-text" ng-if="!isSuperuserType">Administrator</p>
+					</div>
+				</div>	
+			</div>						
+			<div class="modal-footer">
+				<button id="cancelButton" type="button" class="btn btn-default" data-dismiss="modal" ng-if="enable">Cancel</button>
+				<button id="applyButton" 
+					class="btn btn-info" type="button" data-toggle="modal" 
+					data-target="#editSystemUserCtrl" data-admin-id="{{systemUser.id}}" 
+					data-dismiss="modal" data-placement="bottom" ng-if="enable">
+					Enable
+				</button>
+				<button id="okButton" 
+					class="btn btn-info" type="button" 
+					data-dismiss="modal" ng-if="!enable">
+					OK
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+    
+  </script> 

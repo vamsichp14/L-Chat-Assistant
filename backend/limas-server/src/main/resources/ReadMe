@@ -1,0 +1,27 @@
+Release 1.3.0.M4-
+1. Bug fixes related to entity relations
+2. Added P2 update feature
+3. Added server licensing feature
+4. UI changes and redesign of UI components 
+
+Release 1.2.1.M3-
+1. Major bug fix related to Entity equals methods. Conversion from List Set caused this problem 
+
+Release 1.2.0.M3-
+1. Floating license feature available
+2. UI changes with color and layout
+3. User layout changed with auto hide and toggle feature
+4. Database pooling and connection keep alive added
+5. MS SQL support added
+6. Minor bug fixes
+
+Release 1.1.0.M2-
+1. Fix for session management
+2. Editing of user HW ID's
+3. Minor bug fixes
+4. Migration fixes
+5. Security configuration refactoring
+
+Release 1.0.0.M2 - Security Config changed with new pom additions with UI fix for Logout
+
+Release 1.0.0.M1 - failed due to deployment issues

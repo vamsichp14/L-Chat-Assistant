@@ -1,0 +1,435 @@
+<div ng-include="'modules/floatingLicenses/newFloatingLicense/newFloatingLicenseDialog.html'" ></div>
+<div ng-include="'modules/floatingLicenses/confirmAction/confirmActionDialog.html'" ></div>
+<div ng-include="'modules/serverLicensing/editCustomer/editCustomerDialog.html'" ></div>
+<div ng-include="'modules/serverLicensing/createServerLicense/createServerLicenseDialog.html'" ></div>
+<div ng-include="'modules/standardLicenses/newStandardLicenseDialog.html'" ></div>
+<div ng-include="'modules/standardLicenses/standardLicenseConfirmAction/standardLicenseConfirmActionDialog.html'" ></div>
+
+<div class="row"> 
+<div class="col-md-2 no-padding-right sidebar-index">
+	<div class="affix" style="width:16%;">
+		<!-- NAVIGATION -->
+		<nav class="navbar navbar-default navbar-fixed-left kpit-background" 
+			style="height=100%"> 
+
+			<!-- Brand and toggle get grouped for better mobile display -->
+			<div class="navbar-header">
+				<button type="button" class="navbar-toggle" data-toggle="collapse"
+					data-target=".navbar-responsive-collapse-filter">
+					<span class="sr-only">Toggle navigation</span> <span
+						class="icon-bar"></span> <span class="icon-bar"></span> <span
+						class="icon-bar"></span>
+				</button>
+
+			</div>
+
+			<!-- Keep this row to ensure that the first filter does not overlap with the header -->
+			<div class="row"></div>
+			<!-- -->
+
+			<!-- Collect the nav links, forms, and other content for toggling -->
+			<div
+				class="navbar-collapse collapse navbar-responsive-collapse-filter">
+
+					<button class="btn  btn-sm pull-right btn-info" style="color:black" type="button" ng-click="clearFilter()">Clear all</button>
+				 	<br/>
+				    <h4 style="color:black"><abbr title="Use filters to qualify the presented customers">Filters</abbr></legend></h4>
+
+				<form style="margin-top: 16px;padding: 10px 15px;">
+
+					<div class="form-group-kpit">
+						<profiles-multi-select  id="customersProfilesFilter" selections="profilesFilter"></profiles-multi-select>	
+					</div>							
+					
+							
+					<div class="form-group-kpit">
+						<input type="text" class="form-control fs-m"
+							placeholder="Customer Name" ng-model="customerNameFilter" name="customerNameFilter">
+					</div>
+					
+							
+					<div class="form-group-kpit" data-toggle="tooltip" data-placement="bottom" title="Expiration date">
+						<i class="fa fa-hourglass-half kpit-yellow-color">
+							<input type="date" id="expirationDateFilter" ng-model="expirationDateFilter" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid;margin-left: 2px;">
+						</i>
+ 					</div>
+				
+				
+					<div class="form-group-kpit" data-toggle="tooltip" data-placement="bottom" title="Maintenance date">
+						<i class="fa fa-wrench kpit-yellow-color">
+							<input type="date" id="maintenanceDateFilter" ng-model="maintenanceDateFilter" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid;margin-left: 2px;">
+
+						</i>
+ 					</div>
+				
+				</form>				
+
+
+			</div>
+			<!-- /.navbar-collapse -->
+		</nav>
+		<!-- /NAVIGATION -->
+	</div>
+</div>
+
+<div class="col-md-8 mainarea-index" style="padding-right:7px">
+		<!-- LIST_GROUP -->
+		<div class="list-group">
+			<div
+				ng-repeat="customer in customers | filter:{ 
+						name:customerNameFilter
+					 } | orderBy : 'name' "
+					 style="margin-bottom:20px">
+
+				<div class="list-group-item">
+				
+				    <!-- Actions -->
+					<div class="list-group-item-text" style="margin-bottom:10px">
+						<button id="deleteCustomerButton"
+							class="btn btn-flat btn-small pull-right" ng-click="deleteCustomer(customer)"
+						 	data-toggle="tooltip" data-placement="bottom" title="Delete customer">
+							<i class="fa fa-trash fa-lg action-icon"></i>
+						</button>
+						<button  id="editCustomerButton"
+							class="btn btn-flat btn-small pull-right" 
+							data-toggle="modal"
+							data-target="#editCustomerCtrl" data-customer-id="{{customer.id}}"
+							style="margin-right:5px"
+							 data-toggle="tooltip" data-placement="bottom" title="Edit customer">
+							<i class="fa fa-pencil fa-lg action-icon"></i>
+						</button>
+						<button 	id="createServerLicenseButton"
+							class="btn btn-flat btn-small pull-right" 
+							data-toggle="modal" 
+							data-target="#createServerLicenseCtrl"  data-customer-id="{{customer.id}}"
+							style="margin-right:5px"
+							data-toggle="tooltip" 
+							data-placement="bottom" 
+							title="Create server license">
+							<i class="fa fa-upload fa-lg action-icon"></i>
+						</button>
+					</div>
+					<!-- Actions -->
+					
+					<div class="row-action-primary"">
+						<i class="fa fa-user"></i>
+					</div>
+					
+					<div class="row-content" style="position:relative">
+						<div class="action-secondary" >
+							<i class="mdi-material-info" ></i>
+						</div>
+					
+						<h4 class="list-group-item-heading">
+							{{customer.name}} 
+						</h4>
+						
+						<div class="row">
+							<p class="col-lg-3 list-group-item-text">Server Type: </p> 
+							<p class="col-lg-8 list-group-item-text">{{ getServerType(customer) }}</p>
+						</div>
+						
+						<div class="row">
+							<p class="col-lg-3 list-group-item-text">Hardware ID: </p> 
+							<p class="col-lg-8 list-group-item-text">{{ customer.serverHardwareId }}</p>
+						</div>
+						
+						<div class="row">
+							<p class="col-lg-3 list-group-item-text">System User: </p> 
+							<p class="col-lg-7 list-group-item-text">{{ customer.systemUser.userName }}</p>
+							<!-- button class="col-lg-1" id="verifyCustomerSystemUser" 
+								ng-click="verifyCustomerSystemUser(customer)"
+								ng-show="customer.systemUser"
+								class="btn btn-flat btn-sm btn-info" 
+								data-toggle="tooltip" data-placement="bottom" title="Verify that customer group and profiles are assigned to system user">
+								Verify
+							</button-->
+						</div>						
+					</div>
+					<!-- /ROW CONTENT-->
+					
+				</div>				
+				
+<div ng-if="!customer.userGroups.isEmpty() && customer.isFullLicense" >
+				<div class="list-group-item ng-scope">
+					<h4>Standard License</h4>
+					<div class="list-group-item-text" style="margin-bottom: 10px">
+					<!-- <ng-hide="serverType.name == 'Hybrid' && !serverType.name == 'Standard"> -->
+						<button id="addCustomerStandardLicenseButton"
+							class="btn btn-flat btn-small pull-right" data-toggle="modal"
+							ng-disabled="!canAddStandardLicenses(customer)"
+							data-target="#newStandardLicenseCtrl"
+							data-customer-id="{{customer.id}}" data-toggle="tooltip"
+							data-placement="bottom" title="Create new standard license">
+							<i class="fa fa-plus fa-lg action-icon"></i>
+						</button>
+						<div ng-if="customer.standardLicenseConfigs">
+							<div style="overflow: auto">
+								<span ng-show="getNumOfNonFilteredStdLicenses(customer) > 0"
+									ng-init="customer = customer" ng-include="standardMatrixUrl" />
+							</div>
+						</div>
+					</div>
+				</div>
+
+</div>
+				<span ng-repeat="group in customer.userGroups 
+													 | orderBy:sortType:sortReverse">
+				
+				<div ng-if="customer.userGroups[$index].name != null" class="list-group-item">
+				<h4>Floating License</h4>
+					<!-- Actions -->
+					<div class="list-group-item-text" style="margin-bottom:10px">
+				
+						<button id="addCustomerFloatingLicenseButton" 
+							class="btn btn-flat btn-small pull-right" 
+							ng-disabled="!canAddFloatingLicenses(customer.userGroups[$index])"
+							data-toggle="modal"
+							data-target="#newFloatingLicenseCtrl" data-userGroup-id="{{customer.userGroups[$index].id}}" 
+							data-toggle="tooltip" data-placement="bottom" title="Create new floating license">
+							<i class="fa fa-plus fa-lg action-icon"></i>
+						</button>
+					</div>
+				
+					<div class="row-action-primary">
+						<i class="fa fa-users fa-lg"></i>
+					</div>
+					<div class="row-content" style="position:relative">				
+					
+					<div class="list-group-item-text" style="margin-bottom:10px">
+						<h4 class="list-group-item-heading">
+								{{customer.userGroups[$index].name}} 
+						</h4>
+					</div>
+					<div style="overflow:auto">
+				    	<span id="customerGroup" ng-show="getNumOfNonFilteredLicenses(customer.userGroups[$index]) > 0" ng-init="userGroup = customer.userGroups[$index]"  ng-include="matrixUrl" />
+			    	</div>
+			    </div>
+			    
+			</div>	
+			</span>				
+						
+			
+
+			</div>
+			<!-- /NG_REPEAT-->
+			
+		</div>
+		<!-- /LIST_GROUP -->
+</div>
+
+<div class="col-md-2 no-padding-left  no-padding-right sidebar-index">
+	<div class="affix pull-right" style="width:17%">
+		<div class="panel-group" id="accordion">
+				<div class="panel panel-info">
+					<div class="panel-heading">
+							<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" data-target="#collapsePresentation">
+								Presentation
+							</a>
+							</h4>
+			
+					</div>
+					<div id="collapsePresentation" class="panel-collapse collapse">
+						<div class="panel-body">
+							<div class="input-group togglebutton">
+								<label>
+								<input ng-click="toggleMatrix()" type="checkbox" > Toggle license matrix
+								</label>
+							</div>	
+							<p/>
+						</div>
+					</div>
+				</div>
+
+				<div class="panel panel-info">
+					<div class="panel-heading">
+							<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" data-target="#collapseCustomer">
+								Customer
+							</a>
+							</h4>
+			
+					</div>
+					<div id="collapseCustomer" class="panel-collapse collapse in">
+						<div class="panel-body">
+							<div class="input-group togglebutton">
+								<label>
+								<a id="addCustomerButton" type="button" class="btn btn-info btn-sm"
+										data-toggle="modal" data-target="#editCustomerCtrl" data-toggle="tooltip" data-placement="bottom" title="Create new customer">
+									Add customer
+									</a>
+								</label>
+							</div>	
+							<p/>
+						</div>
+					</div>
+				</div>
+
+				
+					<div class="panel panel-info" ng-hide="isRestrictedServer">
+					<div style="overflow:auto; max-height:600px; ">
+					<div class="panel-heading">
+							<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" data-target="#collapseLicenses">
+								Licenses
+							</a>
+							</h4>
+			
+					</div>
+					<div id="collapseLicenses" class="panel-collapse collapse">
+						<div class="panel-body">
+						
+					<div ng-class="input-group" >
+						<button class="btn btn-sm btn-info" type="button" ng-click="selectAll()" style="min-width:160px">Select all</button>
+					</div>
+					<div ng-class="input-group" >
+						<button class="btn btn-sm btn-info" type="button" ng-click="deselectAll()" style="min-width:160px">Clear selections</button>
+					</div>
+					<br>
+				<h4 style="color:black"> Floating License </h4>
+					<div class="input-group">
+						<a 	id="deleteSelectedFloatingLicensesButton"
+							class="btn btn-info btn-sm" 
+							data-toggle="modal" data-target="#confirmActionCtrlFL" data-user-action="delete"
+							ng-disabled="!hasSelections()"
+								data-toggle="tooltip" data-placement="bottom" title="Delete selected floating licenses">
+							<i class="fa fa-trash-o fa-lg" style="cursor:pointer"></i> 
+						</a>
+					</div>
+					<br>
+
+                <h4 style="color:white">Expiration date</h4>				
+					<div class="input-group" >
+						<span class="input-group-btn">
+							<button id="prolongExpirationDateButton" ng-disabled="!hasSelections() || expirationDate == null" class="btn btn-info btn-sm" type="button" ng-click="prolongExpirationForSelectedLicenses()">Apply</button>
+						</span>
+						<input type="date" ng-disabled="!hasSelections()" id="inputExpirationDate" ng-model="expirationDate" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;background: none">
+					</div>
+					<br/>
+					
+					<div class="input-group">
+						<span class="input-group-btn">
+							<button id="prolongExpirationDaysButton" ng-disabled="!hasSelections() || expirationDays == null || expirationDays.length == 0" class="btn btn-info btn-sm" type="button" ng-click="prolongExpirationDays()">Apply</button>
+						</span>
+						<input ng-disabled="!hasSelections()" type="number" class="form-control fs-m" title="Number of days" placeholder="Number of days" ng-model="expirationDays">
+					</div><!-- /input-group -->
+					<br/>
+					<div class="checkbox">
+							<label id="synchronizeDatesCheckbox">
+							<input ng-model="synchronizeDates" type="checkbox"> Synchronize with maintenance date
+							</label>
+					</div>			        
+
+					<br/>
+					<h4 style="color:white" >Maintenance date</h4>
+					<div class="input-group">
+						<span class="input-group-btn">
+							<button id="prolongMaintenanceDateButton" ng-disabled="!hasSelections()  || !hasStdSelections() || synchronizeDates || maintenanceDate == null" class="btn btn-info btn-sm" type="button" ng-click="prolongMaintenanceForSelectedLicenses()">Apply</button>
+						</span>
+						<input type="date" ng-disabled="!hasSelections() || !hasStdSelections() || synchronizeDates" id="inputMaintenanceDate" ng-model="maintenanceDate" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;background: none">
+					</div>
+
+					<br/>
+					<div class="input-group">
+						<span class="input-group-btn">
+							<button id="prolongMaintenanceDaysButton" ng-disabled="!hasSelections() || !hasStdSelections() || synchronizeDates || maintenanceDays == null || maintenanceDays.length == 0" class="btn btn-info btn-sm" type="button" ng-click="prolongMaintenanceDays()">Apply</button>
+						</span>
+						<input ng-disabled="!hasSelections() || !hasStdSelections() || synchronizeDates" type="number" class="form-control fs-m" title="Number of days" placeholder="Number of days" ng-model="maintenanceDays">
+					</div><!-- /input-group -->
+
+					<br/>
+					
+					<h4 style="color:white" >Number of floating licenses</h4>
+					<div class="input-group">
+						<span class="input-group-btn">
+							<button id="numberOfLicensesButton" ng-disabled="!hasSelections() || numberOfLicenses == null || numberOfLicenses.length == 0 " class="btn btn-info btn-sm" type="button" ng-click="setNumberOfLicenses()">Apply</button>
+						</span>
+						<input ng-disabled="!hasSelections() " type="number" class="form-control fs-m" title="Number of floating licenses" placeholder="Number of floating licenses" ng-model="numberOfLicenses">
+					</div><!-- /input-group -->
+					
+					<br/>
+					<h4 style="color:white" >Max. checkout time (hours)</h4>
+					<div class="input-group">
+						<span class="input-group-btn">
+							<button id="maxCheckoutTimeButton" ng-disabled="!hasSelections() ||  maxCheckoutTime == null || maxCheckoutTime.length == 0" class="btn btn-info btn-sm" type="button" ng-click="setMaxCheckoutTime()">Apply</button>
+						</span>
+						<input ng-disabled="!hasSelections()" type="number" class="form-control fs-m" title="Max. checkout time" placeholder="Max. checkout time" ng-model="maxCheckoutTime">
+					</div><!-- /input-group -->
+                    <h4 style="color:black"> Standard License </h4>
+                    <div class="input-group">
+						<a id="deleteSelectedStandardLicensesButton"
+						   class="btn btn-info btn-sm" 
+						   data-toggle="modal" data-target="#standardLicenseConfirmActionCtrl" data-user-action="delete"
+						   ng-disabled="!hasStdSelections()"
+						   data-toggle="tooltip" data-placement="bottom" title="Delete selected standard licenses">
+						   <i class="fa fa-trash-o fa-lg" style="cursor:pointer"></i>
+					   </a>
+					</div>
+					<br>
+
+					<h4 style="color:white">Standard Expiration date</h4>				
+					<div class="input-group" >
+						<span class="input-group-btn">
+							<button id="prolongStdExpirationDateButton" ng-disabled="!hasStdSelections() || stdExpirationDate == null" class="btn btn-info btn-sm" type="button" ng-click="prolongExpirationForSelectedStdLicenses()">Apply</button>
+						</span>
+						<input type="date" ng-disabled="!hasStdSelections()" id="inputStdExpirationDate" ng-model="stdExpirationDate" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;background: none">
+					</div>
+					<br/>
+					
+					<div class="input-group">
+						<span class="input-group-btn">
+							<button id="prolongExpirationDaysButton" ng-disabled="!hasStdSelections() || stdExpirationDays == null || stdExpirationDays.length == 0" class="btn btn-info btn-sm" type="button" ng-click="prolongStdExpirationDays()">Apply</button>
+						</span>
+						<input ng-disabled="!hasStdSelections()" type="number" class="form-control fs-m" title="Number of days" placeholder="Number of days" ng-model="stdExpirationDays">
+					</div><!-- /input-group -->
+					<br/>
+					<div class="checkbox">
+							<label id="synchronizeDatesCheckbox">
+							<input ng-model="stdSynchronizeDates" type="checkbox"> Synchronize with maintenance date
+							</label>
+					</div>			        
+
+					<br/>
+					<h4 style="color:white" >Standard Maintenance date</h4>
+					<div class="input-group">
+						<span class="input-group-btn">
+							<button id="prolongMaintenanceDateButton" ng-disabled=" !hasStdSelections() || stdSynchronizeDates || stdMaintenanceDate == null" class="btn btn-info btn-sm" type="button" ng-click="prolongMaintenanceForSelectedStdLicenses()">Apply</button>
+						</span>
+						<input type="date" ng-disabled="!hasStdSelections() || stdSynchronizeDates" id="inputMaintenanceDate" ng-model="stdMaintenanceDate" style="border: none;margin-top: 10px;margin-bottom: 10px;border-bottom: 1px solid #d2d2d2;margin-left: 2px;background: none">
+					</div>
+					<br/>
+					<div class="input-group">
+						<span class="input-group-btn">
+							<button id="prolongMaintenanceDaysButton" ng-disabled=" !hasStdSelections() || stdSynchronizeDates || stdMaintenanceDays == null || stdMaintenanceDays.length == 0" class="btn btn-info btn-sm" type="button" ng-click="prolongStdMaintenanceDays()">Apply</button>
+						</span>
+						<input ng-disabled=" !hasStdSelections() || stdSynchronizeDates" type="number" class="form-control fs-m"  title="Number of days" placeholder="Number of days" ng-model="stdMaintenanceDays">
+					</div><!-- /input-group -->
+					<br/>					
+					
+					<h4 style="color:white" >Number of standard licenses</h4>
+					<div class="input-group">
+						<span class="input-group-btn">
+							<button id="numberOfLicensesButton" ng-disabled="!hasStdSelections() ||  numberOfStdLicenses == null ||  numberOfStdLicenses.length == 0 " class="btn btn-info btn-sm" type="button" ng-click="setNumberOfStdLicenses()">Apply</button>
+						</span>						
+						<input ng-disabled="!hasStdSelections()" type="number" class="form-control fs-m" placeholder="Number of standard licenses" ng-model="numberOfStdLicenses">
+					</div><!-- /input-group -->					
+					<br/>
+				</div>					
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</div>
+
+
+ <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+ 
+ </script>
+

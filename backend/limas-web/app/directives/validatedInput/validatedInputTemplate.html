@@ -1,0 +1,19 @@
+     <div class="form-group" ng-class="{'has-error' : form.input{{id}}.$invalid}">
+    
+     <label id="label{{id}}" for="input{{id}}" class="col-md-3 control-label">{{label}}</label>
+
+     <div class="col-md-9">
+     	<label ng-show="form.input{{id}}.$invalid"  id="controlLabel{{id}}" class="control-label" style="font-size:10px" for="input{{id}}">
+				{{getErrorMessage()}}
+     	</label>
+       <input ng-attr-focus="hasfocus" type="{{type}}" name="input{{id}}" class="form-control" id="input{{id}}" ng-model="modelElement" ng-disabled="disable == true"
+       				required 
+       			    ng-minlength="{{minlength}}"
+       				ng-maxlength="{{maxlength}}"
+       				ng-pattern="{{pattern}}">
+       				
+       				
+     </div>
+   </div>
+  
+

@@ -1,0 +1,316 @@
+<div class="modal fade" ng-controller="applicationSettingsCtrl"  id="applicationSettingsCtrl" data-backdrop="static" >
+    <div class="modal-dialog" style="width:80%">
+        <div class="modal-content">
+            <div class="modal-header-kpit">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">x</button>
+                <h4 class="modal-title">Application Settings</h4>
+            </div>
+            <div class="modal-body">
+			 <div class="row" style="height:600px;">
+			  <div class="col-sm-2 kpit-yellow-background" style="height:100%">
+			    <div class="sidebar-nav">
+			      <div class="navbar navbar-default" role="navigation" style="height:100%; background-color: #D7DF00;color: black;">
+			        <div class="navbar-header">
+			          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".sidebar-navbar-collapse">
+			            <span class="sr-only">Toggle navigation</span>
+			            <span class="icon-bar"></span>
+			            <span class="icon-bar"></span>
+			            <span class="icon-bar"></span>
+			          </button>
+			          <span class="visible-xs navbar-brand">Sidebar menu</span>
+			        </div>
+			        <div class="navbar-collapse collapse sidebar-navbar-collapse">
+			          <ul class="nav navbar-nav">
+			            <!-- li ng-class="{'active' : activeMenu == 0}"><a id="menuDatabase" ng-click="activeMenu = 0">Database</a></li-->
+			            <li ng-class="{'active' : activeMenu == 1}"><a id="menuUpdate" ng-click="activeMenu = 1">Update</a></li>
+			            <li ng-class="{'active' : activeMenu == 2}"><a id="menuEmail" ng-click="activeMenu = 2">Email</a></li>
+			            <li ng-class="{'active' : activeMenu == 3}"><a id="menuKeys" ng-click="activeMenu = 3">Keys</a></li>
+			            <li ng-class="{'active' : activeMenu == 4}"><a id="menuLogin" ng-click="activeMenu = 4">Login</a></li>
+			            <li ng-class="{'active' : activeMenu == 5}"><a id="menuReports" ng-click="activeMenu = 5">Reports</a></li>
+			            <li ng-class="{'active' : activeMenu == 6}"><a id="menuGdpr" ng-click="activeMenu = 6">Gdpr</a></li>
+						<li ng-class="{'active' : activeMenu == 7}"><a id="menuSymmetricKey" ng-click="activeMenu = 7" ng-show="isConnectorSyncEnabled">SymmetricKey</a></li>
+			          </ul>
+			          
+			        </div><!--/.nav-collapse -->
+			      </div>
+			    </div>
+			  </div>
+			  <div class="col-sm-10" ng-switch="activeMenu">
+
+				<!-- Database -->			  
+			  	<div ng-switch-when="0">
+			  	   <form class="form-horizontal" name="databaseForm" novalidate style="color:black">
+			  		<fieldset>
+					    <legend style="padding-top:5px">Database</legend>
+					    <div class="form-group">	
+						   <label for="dbTypeSelect" class="col-md-3 control-label">Type</label>
+									
+						     <div class="col-md-9">
+						       <select ng-options="db.id as db.value for db in databases" ng-model="applicationSettings.database.type"></select>
+						     </div>
+						</div>
+					    <validated-input id="dbhostname" type="text" form="databaseForm" model-element="applicationSettings.database.hostname" label="Hostname"></validated-input>
+					    <validated-input id="dbport" type="number" form="databaseForm" model-element="applicationSettings.database.port" label="Database port"></validated-input>
+					    <validated-input id="dbname" type="text" form="databaseForm" model-element="applicationSettings.database.dbName" label="Database name"></validated-input>
+					    <validated-input id="dblogin" type="text" form="databaseForm" model-element="applicationSettings.database.loginName" label="Login name"></validated-input>
+					    <validated-input id="dbpassword" type="password" form="databaseForm" model-element="applicationSettings.database.password" label="Password"></validated-input>			    
+				    </fieldset>
+				    </form>
+				    
+				    <br>
+				    <br>
+				    <br>
+				    <p class="text-danger">Note: Restart the server to apply new database settings!</p>
+			  	</div>
+
+				<!-- Update -->			  
+			  	<div ng-switch-when="1">
+			  	   <form class="form-horizontal" name="updateForm" novalidate style="color:black">
+			  		<fieldset>
+					    <legend style="padding-top:5px">Update</legend>
+							<div class="col-md-offset-1 col-md-14">
+						          <label class="labelSettings">
+						            <input type="checkbox" ng-model="applicationSettings.updateConfig.squirrelUpdateServer"> Update through Squirrel server
+						          </label>
+ 					        </div>  		
+						<div ng-if="!applicationSettings.updateConfig.squirrelUpdateServer" style="margin-top:25px">
+						    <validated-input id="directory" type="text" form="updateForm" model-element="applicationSettings.updateConfig.directory" label="Directory"></validated-input>			    
+						    <validated-input id="dataSubDirectory" type="text" form="updateForm" model-element="applicationSettings.updateConfig.dataSubDirectory" label="Data Subdirectory"></validated-input>			    
+						    <validated-input id="applicationSubDirectory" type="text" form="updateForm" model-element="applicationSettings.updateConfig.applicationSubDirectory" label="Application Subdirectory"></validated-input>			    
+				    	</div>
+				    	<div ng-if="applicationSettings.updateConfig.squirrelUpdateServer" style="margin-top:15px" class="form-group">
+				    		<!-- <div class="form-group"> -->
+								<div class="col-md-offset-2 col-md-10">
+							          <label class="labelSettings">
+							            <input id="repositoryType1" type="radio" ng-model="applicationSettings.updateConfig.repositoryType" value="artifactory"> Artifactory
+							          </label>
+	 					        </div>	
+	 					        <!-- <div class="col-md-offset-2 col-md-10">
+							          <label>
+							            <input id="repositoryType2" type="radio" ng-model="applicationSettings.updateConfig.repositoryType" value="github"> GitHub
+							          </label>
+	 					        </div> -->
+	 					        <div class="col-md-offset-2 col-md-10">
+							          <label class="labelSettings">
+							            <input id="repositoryType3" type="radio" ng-model="applicationSettings.updateConfig.repositoryType" value="aws"> AWS CDN
+							          </label>
+	 					        </div>	
+	 					        <div class="col-md-offset-2 col-md-10">
+							          <label class="labelSettings">
+							            <input id="repositoryType4" type="radio" ng-model="applicationSettings.updateConfig.repositoryType" value="filesystem"> File System
+							          </label>
+	 					        </div>
+	 					        <div class="col-md-offset-2 col-md-10">
+							          <label class="labelSettings">
+							            <input id="repositoryType5" type="radio" ng-model="applicationSettings.updateConfig.repositoryType" value="azure"> Azure CDN
+							          </label>
+	 					        </div>	
+ 					        </div>	      					    
+				    	<!-- </div> -->
+				    </fieldset>
+				    </form>
+			  	</div>
+
+			   	<!-- Email -->			  
+			  	<div ng-switch-when="2">
+			  	   <form class="form-horizontal" name="emailForm" novalidate style="color:black">
+			  		<fieldset>
+					    <legend style="padding-top:5px">EMail</legend>
+					    <validated-input id="smtpServer" type="text" form="emailForm" model-element="applicationSettings.emailConfig.smtpServer" label="SMTP Server"></validated-input>			    
+					    <validated-input id="smtpServerPort" type="number" form="emailForm" model-element="applicationSettings.emailConfig.smtpServerPort" label="SMTP Server Port"></validated-input>
+					    
+				    	<div class="form-group">
+							<div class="col-md-offset-2 col-md-10 checkbox">
+						          <label>
+						            <input id="smtpServerAuthentication" type="checkbox" ng-model="applicationSettings.emailConfig.smtpServerAuthentication"> SMTP Server Authentication
+						          </label>
+ 					        </div>		      				
+						</div>					    
+
+						<div class="form-group">
+							<div class="col-md-offset-2 col-md-10 checkbox">
+						          <label>
+						            <input id="smtpServerSslTls" type="checkbox" ng-model="applicationSettings.emailConfig.smtpServerSslTls"> SMTP Server SSL/TLS
+						          </label>
+ 					        </div>		      				
+						</div>		
+	
+					    <validated-input id="smtpAccountName" type="text" form="emailForm" model-element="applicationSettings.emailConfig.smtpAccountName" label="SMTP Account"></validated-input>
+					    <validated-input id="smtpAccountPassword" type="password" form="emailForm" model-element="applicationSettings.emailConfig.smtpAccountPassword" label="SMTP Password"></validated-input>
+					    <validated-input id="senderAddress" type="email" form="emailForm" model-element="applicationSettings.emailConfig.senderAdress" label="Sender address"></validated-input>
+					    
+				    </fieldset>
+				    </form>
+			  	</div>
+			  	
+			  	<!-- Keys -->			  
+			  	<div ng-switch-when="3" style="overflow:auto; max-height:600px">
+			  		<legend style="padding-top:5px">Keys</legend>
+			  		<a id="createNewKey" class="pull-right" ng-click="createNewKeyPair()" data-toggle="tooltip" data-placement="bottom" title="Create new key pair"><i class="fa fa-plus fa-lg" style="color:black"></i></a>
+						<table class="table table-striped table-hover">
+							<thead >
+								<tr >
+									<td >
+										<a style="color:black" ng-click="sortType = 'name'; sortReverse = !sortReverse">
+								            ID 
+								            <span ng-show="sortType == 'name' && !sortReverse" class="fa fa-caret-down"></span>
+				        					<span ng-show="sortType == 'name' && sortReverse"  class="fa fa-caret-up"></span>
+							          	</a>
+									</td>
+									<td >
+										<a style="color:black" ng-click="sortType = 'publicKey'; sortReverse = !sortReverse">
+								            Public Key 
+								            <span ng-show="sortType == 'publicKey' && !sortReverse" class="fa fa-caret-down"></span>
+				        					<span ng-show="sortType == 'publicKey' && sortReverse"  class="fa fa-caret-up"></span>
+							          	</a>
+									</td>
+									<td>
+										<a style="color:black" ng-click="sortType = 'privateKey'; sortReverse = !sortReverse">
+								            Private Key 
+								            <span ng-show="sortType == 'privateKey' && !sortReverse" class="fa fa-caret-down"></span>
+				        					<span ng-show="sortType == 'privateKey' && sortReverse"  class="fa fa-caret-up"></span>
+							          	</a>
+									</td>					
+									<td>
+									<a style="color:black">Status
+									</a>
+									</td>
+									<th></th>
+								</tr>
+							</thead>
+								<tbody>
+									<tr 
+										ng-repeat="keyPair in applicationSettings.keyPairs 
+													 | orderBy:'name'">
+										<td><input type="text" class="form-control"	ng-readonly="trueFalse(keyPair)" ng-model="keyPair.name" /></td>
+										<td><input type="text" class="form-control"	ng-readonly="trueFalse(keyPair)" ng-model="keyPair.publicKey" /></td>
+										<td><input type="text" class="form-control"	ng-readonly="trueFalse(keyPair)" ng-model="keyPair.privateKey" /></td>
+										<td><a ng-class="keyPair.active ? 'btn btn-sm btn-success btn-fab btn-fab-kpit pull-left' : ' btn btn-sm btn-danger btn-fab btn-fab-kpit pull-left'"
+											style="margin-right: 10px" ng-click="updateKeyPair(keyPair)"
+											data-toggle="tooltip" data-placement="bottom"
+											title="Enable/disable key pair"> <i
+												ng-class="keyPair.active ? 'fa fa-check' : 'fa  fa-close'"></i>
+										</a></td>
+										<td><a ng-click="deleteKeyPair(keyPair)"
+											data-toggle="tooltip" data-placement="bottom"
+											title="Delete key pair"><i class="fa fa-trash-o "
+												style="color: black"></i></a></td>
+									</tr>
+								</tbody>
+							</table>			  		
+			  		
+			  	</div>
+			  	
+			  	<!-- Login -->			  
+			  	<div ng-switch-when="4">
+			  		<form class="form-horizontal" name="defaultLoginForm" novalidate style="color:black">
+			  		<fieldset>
+					    <legend style="padding-top:5px">Default-login</legend>
+				    	<!-- div class="form-group">
+							<div class="col-md-offset-2 col-md-10 checkbox">
+						          <label>
+						            <input id="defaultLoginEnabled" type="checkbox" ng-model="applicationSettings.defaultLogin.enabled"> Default-login activated
+						          </label>
+ 					        </div>		      				
+						</div-->					    
+
+					    <validated-input id="defaultLoginName" type="text" form="defaultLoginForm" model-element="applicationSettings.defaultLoginConfig.userName" label="Default user name"></validated-input>			    
+					    <validated-input id="defaultLoginPassword" type="password" form="defaultLoginForm" model-element="applicationSettings.defaultLoginConfig.password" label="Default user password"></validated-input>
+				    </fieldset>
+				    </form>
+			  	</div>
+			  	<!-- Reports -->
+			    <div ng-switch-when="5">
+			  		<div class="checkbox">
+			  		<form class="form-horizontal" name="ReportsConfigForm" novalidate style="color:black">
+			  		<fieldset>
+					    <legend style="padding-top:5px">Reports Configurations</legend>
+					    <div class="form-group">
+							<div class="col-md-offset-2 col-md-10 checkbox">
+						          <label>
+						            <input id="systemUserAuthorization" type="checkbox" ng-model="applicationSettings.reportsConfig.systemUserAuthorized">  Authorize System Users
+						          </label>
+ 					        </div>		      				
+						</div>
+					</fieldset>
+				    </form>		        
+					</div>
+			  	</div>
+			  	<!-- GDPR -->
+			  	<div ng-switch-when="6">
+					<div>
+						<form class="form-horizontal" name="gdprConfigForm" novalidate
+							style="color: black">
+							<fieldset>
+								<legend style="padding-top: 5px">GDPR Compliance
+									Configurations</legend>
+								<div class="form-group">
+									<div class="col-md-offset-1 col-md-10 checkbox">
+										<label> <input id="gdpr" type="checkbox"
+											ng-model="applicationSettings.gdprConfig.gdprComplianceRequired">
+											Enable GDPR (General Data Protection Regulations)
+											Compliance
+										</label>
+									</div>
+									<br> <br> <br>
+									<div class="col-md-offset-1 col-md-10">
+										<input style="display: inline" type="file" id="file"
+											name="file" file-model="setSelectedFile" /> <span
+											ng-show="selectedFile != null"> <a
+											ng-click="import()" data-toggle="tooltip"
+											data-placement="bottom" title="Import Gdpr License">
+												<i class="fa fa-download fa-2x"></i>
+										</a>
+										</span>
+									</div>
+									<br> <br>
+									<div class="row" style="height: 450px;">
+										<div class="col-md-offset-1 col-md-9" style="height: 100%; overflow-y: scroll;">
+												<ng-bind-html ng-bind-html="applicationSettings.gdprConfig.gdprLicense"> </ng-bind-html>
+										</div>
+									</div>	
+								
+							</fieldset>
+						</form>
+					</div>
+				</div>
+				<!-- SymmtericKey Gneratrion  -->
+				<div ng-switch-when="7">
+					<form class="form-horizontal" name="symmtericKey" novalidate style="color:black">
+					<fieldset>
+					  <legend style="padding-top:5px">Generate SymmtericKey</legend>
+					  <button id="GenerateButton" type="button" class="btn btn-info" data-dismiss="modal" ng-click="generateSymmtericKey()" >Generate</button>
+					  </fieldset>
+				  </form>
+				</div>
+			  </div>
+			</div>
+           </div>
+           
+            <div class="modal-footer">
+                <button id="cancelButtonApplicSettings" type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button id="applyButtonApplicSettings" type="button" class="btn btn-info" data-dismiss="modal" ng-click="applySettings()" 
+                	ng-disabled="databaseForm.$invalid || updateForm.$invalid || emailForm.$invalid || defaultLoginForm.$invalid ">Apply</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+ <script>
+  
+      $(document).ready(function() {
+          // This command is used to initialize some elements and make them work properly
+          $.material.init();
+      });
+      
+
+      
+      //triggered when modal 'editSuperuserCtrl' is about to be shown
+      $('#applicationSettingsCtrl').on('show.bs.modal', function(e) {
+    	  angular.element('#applicationSettingsCtrl').scope().loadApplicationSettings();
+  
+
+      });
+        
+
+  </script>  

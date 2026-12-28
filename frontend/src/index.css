@@ -1,0 +1,361 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base colors - KPIT Light Mode */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 14%;
+
+    /* Card */
+    --card: 0 0% 99%;
+    --card-foreground: 0 0% 14%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 14%;
+
+    /* Primary - KPIT Green (60% usage) */
+    --primary: 82 100% 64%;
+    --primary-foreground: 0 0% 14%;
+    --primary-hover: 89 98% 26%;
+    --primary-light: 82 100% 80%;
+
+    /* Secondary - KPIT Purple (<10% usage) */
+    --secondary: 0 0% 87%;
+    --secondary-foreground: 0 0% 14%;
+
+    /* Muted */
+    --muted: 0 0% 87%;
+    --muted-foreground: 0 0% 53%;
+
+    /* Accent - KPIT Purple for highlights */
+    --accent: 254 100% 62%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive/Error */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Dark Green */
+    --success: 89 98% 26%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 82 100% 95%;
+
+    /* Warning - Bright Yellow */
+    --warning: 45 100% 49%;
+    --warning-foreground: 0 0% 14%;
+    --warning-light: 45 100% 95%;
+
+    /* Info - Bright Purple/Blue */
+    --info: 216 89% 71%;
+    --info-foreground: 0 0% 14%;
+    --info-light: 216 89% 95%;
+
+    /* Border & Input */
+    --border: 0 0% 87%;
+    --input: 0 0% 87%;
+    --ring: 82 100% 64%;
+
+    /* Radius */
+    --radius: 0.5rem;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 14%;
+    --sidebar-primary: 82 100% 64%;
+    --sidebar-primary-foreground: 0 0% 14%;
+    --sidebar-accent: 0 0% 87%;
+    --sidebar-accent-foreground: 0 0% 14%;
+    --sidebar-border: 0 0% 87%;
+    --sidebar-ring: 82 100% 64%;
+
+    /* Status Colors */
+    --status-active: 89 98% 26%;
+    --status-expired: 0 84% 60%;
+    --status-expiring: 45 100% 49%;
+  }
+
+  .dark {
+    /* Base colors - KPIT Dark Mode */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    /* Card */
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 100%;
+
+    /* Popover */
+    --popover: 0 0% 27%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Primary - KPIT Green (60% usage) */
+    --primary: 82 100% 64%;
+    --primary-foreground: 0 0% 14%;
+    --primary-hover: 89 98% 30%;
+    --primary-light: 89 98% 30%;
+
+    /* Secondary */
+    --secondary: 0 0% 27%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted */
+    --muted: 0 0% 27%;
+    --muted-foreground: 0 0% 53%;
+
+    /* Accent - KPIT Purple for highlights */
+    --accent: 254 100% 62%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive/Error */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Dark Green */
+    --success: 89 98% 26%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 89 98% 20%;
+
+    /* Warning - Bright Yellow */
+    --warning: 45 100% 49%;
+    --warning-foreground: 0 0% 14%;
+    --warning-light: 45 100% 20%;
+
+    /* Info - Bright Purple/Blue */
+    --info: 216 89% 71%;
+    --info-foreground: 0 0% 14%;
+    --info-light: 216 89% 20%;
+
+    /* Border & Input */
+    --border: 0 0% 35%;
+    --input: 0 0% 35%;
+    --ring: 82 100% 64%;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 0%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 82 100% 64%;
+    --sidebar-primary-foreground: 0 0% 14%;
+    --sidebar-accent: 0 0% 27%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 27%;
+    --sidebar-ring: 82 100% 64%;
+
+    /* Status Colors */
+    --status-active: 89 98% 26%;
+    --status-expired: 0 84% 60%;
+    --status-expiring: 45 100% 49%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Work Sans', sans-serif;
+  }
+}
+
+/* ─── Sidebar solid theme backgrounds ────────────────────────────────────────
+   Light mode: solid KPIT lime. Dark mode: solid KPIT purple.
+   The `background` shorthand sets bg-color and bg-image together so the
+   Tailwind `bg-sidebar` class cannot clear or override the lime/purple.
+   Hover/active surfaces and their text colors are scoped to the sidebar via
+   the sidebar accent tokens, flipping per theme; overrides are local only.
+──────────────────────────────────────────────────────────────────────────── */
+
+[data-sidebar="sidebar"] {
+  position: relative;
+  overflow: hidden;
+  background: #a8e600;
+  --sidebar-accent: 254 65% 56%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 0 0% 27%;
+}
+
+.dark [data-sidebar="sidebar"] {
+  background: #6d45d9;
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-accent: 76 100% 45%;
+  --sidebar-accent-foreground: 0 0% 14%;
+  --sidebar-border: 0 0% 60%;
+  --sidebar-ring: 0 0% 100%;
+}
+
+/* Decorative highlight sweeping over the sidebar background (light theme):
+   a clearly visible but faded purple wash traveling over the solid lime base.
+   The pseudo-element is a full-height layer ~85% of the sidebar width whose
+   only animated properties are transform and opacity (scoped purely to this
+   decorative layer). It sits above the sidebar's own background paint but
+   below the navigation content. */
+[data-sidebar="sidebar"]::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 85%;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(109, 69, 217, 0.10) 12%,
+    rgba(109, 69, 217, 0.32) 35%,
+    rgba(109, 69, 217, 0.48) 50%,
+    rgba(109, 69, 217, 0.32) 65%,
+    rgba(109, 69, 217, 0.10) 88%,
+    transparent 100%
+  );
+  animation: sidebar-highlight 6s linear infinite;
+}
+
+/* Decorative highlight (dark theme): a clearly visible but faded lime wash
+   traveling over the solid purple base. */
+.dark [data-sidebar="sidebar"]::before {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(168, 230, 0, 0.10) 12%,
+    rgba(168, 230, 0, 0.30) 35%,
+    rgba(168, 230, 0, 0.45) 50%,
+    rgba(168, 230, 0, 0.30) 65%,
+    rgba(168, 230, 0, 0.10) 88%,
+    transparent 100%
+  );
+}
+
+/* Keep the nav content above the decorative sweep. */
+[data-sidebar="sidebar"] > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* The wash is visible for most of each cycle: it fades in from the extreme
+   left, sweeps across, and fades out fully through the right before looping. */
+@keyframes sidebar-highlight {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(20%);
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(130%);
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: drop the sweep entirely, leaving only the solid theme
+   background. */
+@media (prefers-reduced-motion: reduce) {
+  [data-sidebar="sidebar"]::before {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ─── Server License overview manual collapse/expand ──────────────────────────
+   The arrow toggle button in ServerLicensing.tsx adds/removes
+   .server-license-overview-collapsed on the shell.
+   No scroll listeners, no container-type — fully supported cross-browser.
+──────────────────────────────────────────────────────────────────────────── */
+.server-license-overview-shell {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    grid-template-rows 300ms ease-in-out,
+    opacity            220ms ease-in-out,
+    translate          300ms ease-in-out;
+}
+
+/* Collapsed state — added by JS when arrow is clicked */
+.server-license-overview-collapsed {
+  grid-template-rows: minmax(0, 0fr);
+  opacity: 0;
+  translate: 0 -0.5rem;
+  margin-block-end: 0;
+  padding-block: 0;
+  min-block-size: 0;
+  pointer-events: none;
+}
+
+.server-license-overview-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.server-license-overview-content {
+  min-height: 0;
+}
+
+/* Toggle row — compact strip, always visible, right-aligned */
+.server-license-overview-toggle-row {
+  block-size: 1.75rem;
+  min-block-size: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: 0.5rem;
+  padding-block: 0;
+  margin: 0 0 0.25rem;
+}
+
+/* Reduced motion: remove all transitions */
+@media (prefers-reduced-motion: reduce) {
+  .server-license-overview-shell {
+    transition: none;
+  }
+}
+
+.scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--primary)) transparent;
+}
+
+.scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary));
+  border-radius: 9999px;
+}
+
+.scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary-hover));
+}
+
+.scrollbar::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
